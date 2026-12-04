@@ -1,42 +1,49 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Base styles for the redesigned pages (tokens live in tokens.css).
+   Element rules use :where() so they carry zero specificity and any
+   component (CSS module) rule overrides them regardless of load order. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
+:where(*, *::before, *::after) {
   box-sizing: border-box;
-  padding: 0;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ink);
+  color: #fff;
+  font:
+    16px/1.55 var(--font-sans),
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a) {
+  color: inherit;
+}
+
+:where(img, video, canvas, svg) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(p, figure, blockquote) {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+:where(h1, h2, h3) {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+:where(h2) {
+  font-size: var(--fs-h2);
 }

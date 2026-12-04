@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 40px) var(--gutter) 60px;
+  text-align: center;
+}
+
+.page h1 {
+  max-width: 14ch;
+  font-size: var(--fs-h2);
+}
+
+.code {
+  color: var(--orange);
+  font:
+    italic 400 clamp(72px, 12vw, 160px) / 1 var(--font-serif),
+    Georgia,
+    serif;
+}
+
+.text {
+  max-width: 440px;
+  margin-bottom: 12px;
+  color: var(--mute);
+}

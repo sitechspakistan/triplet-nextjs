@@ -1,0 +1,93 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.lede {
+  margin: 18px 0 0;
+  color: var(--mute);
+  font-size: var(--fs-lead);
+}
+
+.points {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #d6d6d6;
+}
+
+.points li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--ink-2);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  color: #d6d6d6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font:
+    16px var(--font-sans),
+    sans-serif;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--coral);
+}
+
+.note {
+  margin: 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.status {
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.success {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.error {
+  border: 1px solid var(--coral);
+  color: #ffb4a8;
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

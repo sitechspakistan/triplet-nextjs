@@ -1,0 +1,45 @@
+.backers {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.label {
+  flex: none;
+  padding-left: var(--edge);
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.viewport {
+  flex: 1;
+  overflow: hidden;
+  mask: linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  width: max-content;
+  opacity: 0.6;
+  animation: marquee 34s linear infinite;
+}
+
+.track img {
+  width: auto;
+  height: 26px;
+}
+
+@keyframes marquee {
+  to {
+    /* -50% plus half a gap keeps the loop seamless. */
+    transform: translateX(calc(-50% - 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

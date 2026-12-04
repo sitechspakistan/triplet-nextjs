@@ -1,0 +1,26 @@
+.cta {
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: clamp(40px, 6vw, 88px);
+}
+
+.actions {
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.contact {
+  margin-top: 22px;
+  color: var(--mute);
+}
+
+.contact a {
+  text-decoration: none;
+}
+
+.contact a:hover {
+  color: var(--orange);
+}

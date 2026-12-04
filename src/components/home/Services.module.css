@@ -1,0 +1,127 @@
+.services {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  padding-top: calc(var(--header-h) + clamp(20px, 4vh, 56px));
+}
+
+/* Ruler, playhead and the strip, centred in the space under the heading so
+   the layout holds on short laptop screens and tall monitors alike. */
+.timeline {
+  position: relative;
+  margin-block: auto;
+  padding-top: 40px;
+  padding-bottom: clamp(24px, 6vh, 80px);
+}
+
+.ruler {
+  height: 14px;
+  margin-bottom: clamp(18px, 3vh, 32px);
+  background: repeating-linear-gradient(90deg, #3a3a3a 0 1px, transparent 1px 24px);
+}
+
+.playhead {
+  position: absolute;
+  z-index: 3;
+  top: 34px; /* ruler top (timeline padding) minus 6px */
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--orange);
+}
+
+.playhead span {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.track {
+  display: flex;
+  gap: clamp(14px, 1.2vw, 24px);
+  width: max-content;
+  margin: 0;
+  padding: 0 0 0 50vw;
+  list-style: none;
+  will-change: transform;
+}
+
+.clip {
+  flex: none;
+  /* Scales with viewport height so the card always fits under the heading. */
+  width: clamp(250px, 44vh, 480px);
+  max-width: 74vw;
+  padding: clamp(16px, 2.2vh, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ink-2);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+.clip small {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.clip b {
+  display: block;
+  font-size: clamp(17px, 0.5vw + 13px, 22px);
+  line-height: 1.25;
+}
+
+.clip p {
+  margin: 6px 0 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 10px 0 14px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.thumb img {
+  object-fit: cover;
+}
+
+.thumb img.contain {
+  padding: 8px;
+  object-fit: contain;
+}
+
+.active {
+  border-color: var(--orange);
+  background: #1b1b1b;
+}
+
+/* Without scroll-driven motion the strip becomes a swipeable row. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    padding: 0 var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .clip {
+    scroll-snap-align: center;
+  }
+  .playhead,
+  .ruler {
+    display: none;
+  }
+}

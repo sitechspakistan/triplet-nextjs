@@ -1,0 +1,31 @@
+/* Design tokens shared by every root layout (redesign, legacy and the 404).
+   Custom properties only: no element styles, so legacy pages are unaffected. */
+
+:root {
+  --ink: #0b0b0b;
+  --ink-2: #141414;
+  --line: #262626;
+  --paper: #f6f6f4;
+  --mute: #a8a8a8;
+  --teal: #00b5bc;
+  --coral: #f15b42;
+  --orange: #f99e1c;
+  --navy: #28245f;
+  --red: #c93a22;
+
+  /* Layout. Content width grows with the screen: ~1120px on a 13" laptop,
+     ~1440px on a 22"+ monitor. --edge is the distance from the viewport edge
+     to the content column, for full-bleed or absolutely positioned pieces
+     that must line up with .wrap content. */
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: clamp(1120px, 75vw, 1480px);
+  --edge: max(var(--gutter), (100vw - var(--max)) / 2);
+  --header-h: 72px;
+
+  /* Fluid type */
+  --fs-h1: clamp(34px, 3.2vw + 16px, 76px);
+  --fs-h2: clamp(30px, 2.6vw + 20px, 68px);
+  --fs-lead: clamp(16px, 0.35vw + 13px, 20px);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,163 @@
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A full-viewport section that GSAP pins while its animation scrubs. */
+.scene {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+/* Calm, unpinned content band. */
+.band {
+  padding: clamp(72px, 7vw + 20px, 160px) 0;
+}
+
+.light {
+  background: var(--paper);
+  color: #4a4a4a;
+}
+
+.light h2,
+.light h3 {
+  color: var(--ink);
+}
+
+.light .serif {
+  color: var(--red);
+}
+
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.block {
+  display: block;
+}
+
+.teal {
+  color: var(--teal);
+}
+.coral {
+  color: var(--coral);
+}
+.orange {
+  color: var(--orange);
+}
+.red {
+  color: var(--red);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font:
+    600 15px/1 var(--font-sans),
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.hot {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+
+.hot:hover {
+  border-color: #f47a65;
+  background: #f47a65;
+  color: #fff;
+}
+
+@media (max-width: 400px) {
+  .btn {
+    padding: 0 18px;
+  }
+}
+
+.small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Pill label, e.g. hero tags and case-study tags. */
+.tag {
+  display: inline-block;
+  padding: 5px 13px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  color: #d6d6d6;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lead {
+  max-width: 620px;
+  color: #bdbdbd;
+  font-size: var(--fs-lead);
+}
+
+/* Section heading with a short note or button pushed to the right. */
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.headRow > p {
+  max-width: 420px;
+  color: var(--mute);
+}
+
+/* Light-section variant of the ghost button. */
+.light .btn:not(.hot) {
+  border-color: #cfcfcf;
+  color: var(--ink);
+}
+
+.light .btn:not(.hot):hover {
+  border-color: var(--red);
+  color: var(--red);
+}

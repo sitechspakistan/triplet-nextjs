@@ -1,0 +1,126 @@
+.cases {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  padding-top: calc(var(--header-h) + clamp(20px, 4vh, 56px));
+}
+
+/* Takes the remaining height and centres the rail in it. */
+.stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.rail {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(16px, 1.6vw, 28px);
+  width: max-content;
+  padding: 0 var(--edge);
+  will-change: transform;
+}
+
+.card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 16px);
+  /* Height-driven width keeps every card inside short laptop viewports. */
+  width: clamp(250px, 40vh, 460px);
+  max-width: 82vw;
+  padding: clamp(18px, 2.4vh, 28px);
+  border-radius: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card h3 {
+  margin-top: 4px;
+  font-size: clamp(22px, 0.8vw + 16px, 32px);
+}
+
+.card strong {
+  display: block;
+  font-size: clamp(40px, 2.4vw + 18px, 72px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.card p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.sector {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0002;
+}
+
+.thumb img,
+.featuredImage img {
+  object-fit: cover;
+}
+
+.featured {
+  gap: 0;
+  width: clamp(300px, 62vh, 720px);
+  max-width: 88vw;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: #fff;
+}
+
+.featuredImage {
+  position: relative;
+  aspect-ratio: 2 / 1;
+}
+
+.featuredBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: clamp(16px, 2.4vh, 26px);
+}
+
+.featured h3 {
+  font-size: clamp(20px, 0.9vw + 14px, 30px);
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 10px;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  color: #d6d6d6;
+  font-size: 12px;
+}
+
+/* Without scroll-driven motion the rail becomes a swipeable row. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .card {
+    scroll-snap-align: start;
+  }
+}

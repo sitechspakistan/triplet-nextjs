@@ -1,0 +1,97 @@
+/* Self-contained (own margins, fonts, colours) so it matches on legacy pages too. */
+
+.footer {
+  padding: clamp(48px, 4vw, 72px) 0 40px;
+  border-top: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--mute);
+  font:
+    14px/1.6 var(--font-sans),
+    system-ui,
+    sans-serif;
+}
+
+.inner {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.brand p {
+  max-width: 300px;
+  margin: 16px 0 0;
+}
+
+.brand address {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin: 16px 0 0;
+  font-style: normal;
+}
+
+.footer h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font:
+    600 13px/1.4 var(--font-sans),
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+
+.footer ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--coral);
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.copy {
+  margin: 40px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
