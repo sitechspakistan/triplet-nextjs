@@ -1,15 +1,3 @@
-/* Scroll track: the hero sticks for 140% of a screen while the showreel grows. */
-@media (prefers-reduced-motion: no-preference) {
-  .track {
-    height: 240vh;
-    height: 240svh;
-  }
-  .track .hero {
-    position: sticky;
-    top: 0;
-  }
-}
-
 .inner {
   position: relative;
   display: flex;
@@ -34,8 +22,6 @@
   font-size: var(--fs-lead);
 }
 
-/* Centred with margin-block:auto rather than a transform: GSAP tweens this
-   box's size and position on scroll and must not inherit a CSS transform. */
 .video {
   /* Half the content column, but never taller than the space under the header. */
   --frame-w: min(calc(var(--max) * 0.5), 50vw - var(--edge), (100svh - var(--header-h) - 200px) * 16 / 9);
@@ -81,8 +67,7 @@
   inset: auto 0 26px;
 }
 
-/* Entrance. Uses the individual `translate`/`scale` properties so it never
-   fights GSAP, which owns `transform` once the user scrolls. */
+/* Entrance */
 @media (prefers-reduced-motion: no-preference) {
   .copy > * {
     animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;

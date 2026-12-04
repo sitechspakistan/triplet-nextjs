@@ -22,6 +22,15 @@ export const BACKERS = [
   { name: "General Catalyst", src: "/images/home/backers/general-catalyst.png", width: 363, height: 127 },
 ];
 
+// Bouncing-ball scene: the ball lands on each stat in turn. `count` animates
+// the number from 0 with an optional prefix/suffix; stats without it show as-is.
+export const BOUNCE_STATS = [
+  { value: "$850M+", count: { to: 850, prefix: "$", suffix: "M+" }, label: "raised by our clients" },
+  { value: "5.0", count: { to: 5, suffix: ".0" }, label: "on Clutch, 15 reviews" },
+  { value: "Seed → D", label: "plus Fortune 500 teams" },
+  { value: "100%", count: { to: 100, suffix: "%" }, label: "in-house, no freelancers" },
+];
+
 export const PROCESS_STEPS = [
   {
     tone: "teal",
@@ -114,54 +123,57 @@ export const ORDER_CAPTIONS = [
   { lead: "So people", accent: "press play.", tone: "coral", text: "And invest, buy or sign up when it ends." },
 ];
 
-export const FEATURED_CASE = {
-  href: "https://creativetriplet.com/work/ldj-construction-explainer-video/",
-  image: "/images/home/ldj-frame.webp",
-  alt: "LDJ explainer frame: illustrated house frame with planning stages",
-  tags: ["Construction", "2D animated explainer", "New case study"],
-  title: "LDJ: explaining construction contracts and project planning",
-  accent: "through animation",
-};
-
+// Case study cards. `accent` colours the headline number.
 export const CASES = [
   {
-    sector: "Biotech, Series D",
+    client: "LDJ",
+    tags: ["Construction", "2D animated explainer", "New case study"],
+    // TODO: replace with a real LDJ result once available; "2D" is the video format.
+    stat: "2D",
+    text: "Construction contracts and project planning, explained through character animation.",
+    accent: "var(--orange)",
+    image: "/images/home/ldj-frame.webp",
+    alt: "LDJ explainer frame: illustrated house frame with planning stages",
+    href: "https://creativetriplet.com/work/ldj-construction-explainer-video/",
+  },
+  {
     client: "BillionToOne",
+    tags: ["Biotech", "Series D"],
     stat: "$130M",
     text: "An oversubscribed round, with our video featured in the Series D deck.",
-    bg: "var(--teal)",
+    accent: "var(--teal)",
     image: "/images/home/cases/billiontoone.webp",
   },
   {
-    sector: "Healthtech",
     client: "Neura Health",
+    tags: ["Healthtech"],
     stat: "2.6x ROI",
     text: "In ER savings, explained to employers, health plans and patients.",
-    bg: "var(--orange)",
+    accent: "var(--orange)",
     image: "/images/home/cases/neura-health.webp",
   },
   {
-    sector: "Learning SaaS",
     client: "Schoox",
+    tags: ["Learning SaaS"],
     stat: "3,500+",
     text: "Clients worldwide learning with AI skills mapping and microlearning.",
-    bg: "var(--coral)",
+    accent: "var(--coral)",
     image: "/images/home/cases/schoox.webp",
   },
   {
-    sector: "Energy AI",
     client: "Novi Labs",
+    tags: ["Energy AI"],
     stat: "$35M",
     text: "Raised after enterprise deals with Shell and Fidelity.",
-    bg: "var(--paper)",
+    accent: "var(--paper)",
     image: "/images/home/cases/novi-labs.webp",
   },
   {
-    sector: "Nonprofit SaaS",
     client: "Fundmetric",
+    tags: ["Nonprofit SaaS"],
     stat: "+20%",
     text: "More donations for the nonprofits using its platform.",
-    bg: "#5B7BFB",
+    accent: "#7b93fc",
     image: "/images/home/cases/fundmetric.webp",
   },
 ];

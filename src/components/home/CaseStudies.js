@@ -7,7 +7,7 @@ import Accent from "@/components/ui/Accent";
 import ui from "@/components/ui/ui.module.css";
 import { MEDIA, gsap, useGSAP } from "@/lib/gsap";
 import { cx } from "@/lib/cx";
-import { CASES, FEATURED_CASE } from "@/data/home";
+import { CASES } from "@/data/home";
 import s from "./CaseStudies.module.css";
 
 /** Case cards ride a curved rail as the section scrolls sideways. */
@@ -68,41 +68,27 @@ export default function CaseStudies() {
 
       <div className={s.stage}>
         <div ref={rail} className={s.rail}>
-          <a ref={addCard(0)} className={cx(s.card, s.featured)} href={FEATURED_CASE.href}>
-            <div className={s.featuredImage}>
-              <Image src={FEATURED_CASE.image} alt={FEATURED_CASE.alt} fill sizes="(max-width: 820px) 88vw, 720px" />
-            </div>
-            <div className={s.featuredBody}>
-              <div>
-                {FEATURED_CASE.tags.map((tag) => (
-                  <span key={tag} className={s.tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h3>
-                {FEATURED_CASE.title} <Accent tone="orange">{FEATURED_CASE.accent}</Accent>
-              </h3>
-            </div>
-          </a>
-
-          {CASES.map(({ sector, client, stat, text, bg, image }, i) => (
-            <Link key={client} ref={addCard(i + 1)} href="/portfolio" className={s.card} style={{ background: bg }}>
-              <div>
-                <span className={s.sector}>{sector}</span>
-                <h3>{client}</h3>
-              </div>
-              <div className={s.thumb}>
+          {CASES.map(({ client, tags, stat, text, accent, image, alt, href = "/portfolio" }, i) => (
+            <Link key={client} ref={addCard(i)} href={href} className={s.card}>
+              <div className={s.image}>
                 <Image
                   src={image}
-                  alt={`${client} explainer video frame`}
+                  alt={alt ?? `${client} explainer video frame`}
                   fill
-                  sizes="(max-width: 820px) 76vw, 420px"
+                  sizes="(max-width: 820px) 82vw, 520px"
                 />
               </div>
-              <div>
-                <strong>{stat}</strong>
-                <p>{text}</p>
+              <div className={s.body}>
+                <ul className={s.tags}>
+                  {tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                <h3>{client}</h3>
+                <div className={s.result}>
+                  <strong style={{ color: accent }}>{stat}</strong>
+                  <p>{text}</p>
+                </div>
               </div>
             </Link>
           ))}
