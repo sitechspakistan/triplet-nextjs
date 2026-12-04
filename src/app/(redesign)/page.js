@@ -1,7 +1,5 @@
 import Hero from "@/components/home/Hero";
 import BouncingBall from "@/components/home/BouncingBall";
-// Hidden for now: "One C. Three strokes. Our whole process."
-// import Process from "@/components/home/Process";
 import Services from "@/components/home/Services";
 import ChaosToOrder from "@/components/home/ChaosToOrder";
 import CaseStudies from "@/components/home/CaseStudies";
@@ -20,8 +18,6 @@ export default function HomePage() {
       {/* Pinned, scroll-scrubbed scenes */}
       <Hero />
       <BouncingBall />
-      {/* Hidden for now: "One C. Three strokes. Our whole process." */}
-      {/* <Process /> */}
       <Services />
       <ChaosToOrder />
       <CaseStudies />

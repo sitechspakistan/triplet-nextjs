@@ -5,13 +5,13 @@ import { STUDIO } from "@/data/services";
 import ContactForm from "./ContactForm";
 import s from "./Contact.module.css";
 
-export default function ContactSection({ accent, text, brief, service }) {
+export default function ContactSection({ title = "Let's make your", accent, text, brief, service }) {
   return (
     <section id="contact" className={cx(ui.band, s.section)} aria-labelledby="contact-title">
       <div className={cx(ui.wrap, s.grid)}>
         <div>
           <h2 id="contact-title" data-reveal>
-            Let&apos;s make your <Accent tone="orange">{accent}</Accent>
+            {title} <Accent tone="orange">{accent}</Accent>
           </h2>
           <p className={s.text}>{text}</p>
           <address className={s.address}>
