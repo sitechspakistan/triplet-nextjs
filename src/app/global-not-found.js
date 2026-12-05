@@ -3,6 +3,8 @@
 import { fontVariables } from "@/lib/fonts";
 import Button from "@/components/ui/Button";
 import SiteHeader from "@/components/site/SiteHeader";
+import ChatBot from "@/components/site/ChatBot";
+import FloatingActions from "@/components/site/FloatingActions";
 import "./tokens.css";
 import "./globals.css";
 import s from "./not-found.module.css";
@@ -25,6 +27,8 @@ export default function GlobalNotFound() {
             Back to the homepage
           </Button>
         </main>
+        <FloatingActions />
+        <ChatBot />
       </body>
     </html>
   );

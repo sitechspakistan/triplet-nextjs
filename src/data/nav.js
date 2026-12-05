@@ -9,7 +9,7 @@ export const MAIN_NAV = [
     href: "/services",
     children: SERVICE_LINKS.map(({ label, href }) => ({ label, href })),
   },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Work", href: "/work" },
   { label: "Process", href: "/process" },
   { label: "About us", href: "/about-us" },
   { label: "Reviews", href: "/reviews" },
@@ -20,7 +20,7 @@ export const FOOTER_NAV = [
   {
     title: "Company",
     links: [
-      { label: "Portfolio", href: "/portfolio" },
+      { label: "Work", href: "/work" },
       { label: "Process", href: "/process" },
       { label: "About us", href: "/about-us" },
       { label: "Reviews", href: "/reviews" },

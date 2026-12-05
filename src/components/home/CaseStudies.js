@@ -68,7 +68,7 @@ export default function CaseStudies() {
 
       <div className={s.stage}>
         <div ref={rail} className={s.rail}>
-          {CASES.map(({ client, tags, stat, text, accent, image, alt, href = "/portfolio" }, i) => (
+          {CASES.map(({ client, tags, stat, text, accent, image, alt, href = "/work" }, i) => (
             <Link key={client} ref={addCard(i)} href={href} className={s.card}>
               <div className={s.image}>
                 <Image

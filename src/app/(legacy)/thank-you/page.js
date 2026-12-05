@@ -9,7 +9,7 @@ function page() {
                         <div className='success-msg'>
                             <h1> Awesome! We’ve Got It.</h1>
                             <p>Thank you for taking the time to share your project brief with us.</p>
-                            <a className='req-quote' href='/portfolio'>Our Portfolio</a>
+                            <a className='req-quote' href='/work'>See our work</a>
                         </div>
                     </div>
                 </div>

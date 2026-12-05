@@ -3,7 +3,6 @@
 // share the new site header and footer (which only need the design tokens).
 // Move a page into (redesign) once it has its new design; when this group is
 // empty, delete it along with src/components/legacy and src/styles.
-import Link from "next/link";
 import Script from "next/script";
 import "@/styles/bootstrap.min.css";
 import "@/styles/custom.css";
@@ -11,9 +10,9 @@ import "../tokens.css";
 import { fontVariables } from "@/lib/fonts";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import ChatBot from "@/components/legacy/ChatBot";
+import ChatBot from "@/components/site/ChatBot";
+import FloatingActions from "@/components/site/FloatingActions";
 import ScrollToTop from "@/components/legacy/ScrollToTop";
-import { CONTACT } from "@/data/home";
 
 export const metadata = {
   title: "Backed by Top VCs. Loved by Founders. Built by Us.",
@@ -38,24 +37,9 @@ export default function LegacyLayout({ children }) {
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <FloatingActions />
         <ChatBot />
         <ScrollToTop />
-
-        <div className="side-bars hidden-phone" style={{ zIndex: 10 }}>
-          <div className="s-bar bar-number normal-n">
-            <a className="lchat normal-n" title="Call Now" href={CONTACT.phoneHref}>
-              <span className="sidebar-icon two call"> </span>
-              Call Now: <span> {CONTACT.phone} </span>
-            </a>
-          </div>
-          <div className="s-bar">
-            <Link href="/book-a-metting" className="d-flex align-items-center text-decoration-none">
-              <span className="sidebar-icon two"></span>
-              <span className="ms-2">Book a Meeting</span>
-            </Link>
-            <div className="clear"></div>
-          </div>
-        </div>
 
         <Script src="https://player.vimeo.com/api/player.js" strategy="afterInteractive" />
         <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />

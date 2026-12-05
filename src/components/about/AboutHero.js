@@ -86,7 +86,7 @@ export default function AboutHero({ tags, title, accent, lead, image, stats }) {
               <Button href="#contact" variant="hot">
                 Partner with us
               </Button>
-              <Button href="/portfolio">See our work</Button>
+              <Button href="/work">See our work</Button>
             </div>
           </div>
 

@@ -9,7 +9,7 @@ export default function Faq({ title, accent, items }) {
   return (
     <section id="faq" className={ui.band} aria-labelledby="faq-title">
       <div className={cx(ui.wrap, s.grid)}>
-        <div>
+        <div className={s.side}>
           <h2 id="faq-title" data-reveal>
             {title} <Accent tone="orange">{accent}</Accent>
           </h2>

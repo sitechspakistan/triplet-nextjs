@@ -71,7 +71,7 @@ const training = {
     title: "Training videos",
     accent: "that changed behaviour.",
     featured: {
-      href: "/portfolio",
+      href: "/work",
       image: "/images/home/cases/schoox.webp",
       alt: "Frame from the Schoox video: an infinity loop linking content, engagement and learning",
       tags: ["Learning SaaS", "Motion graphics", "Microlearning"],

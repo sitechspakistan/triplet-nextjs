@@ -1,3 +1,261 @@
+/* Chatbot widget. Every rule is scoped to .wb-* classes so it is safe to load
+   on both the redesigned and the legacy pages. */
+
+.wb-chat-teaser {
+    position: fixed;
+    text-align: center;
+    background: #fff;
+    border-radius: 24px;
+    width: 280px;
+    padding: 25px;
+    box-shadow: 0 20px 60px #0000001f;
+    bottom: 40px;
+    right: 88px;
+    z-index: 1111;
+    font-family: var(--font-sans, "Be Vietnam Pro"), sans-serif;
+}
+
+.wb-gift img {
+    width: 60px;
+    border-radius: 50px;
+}
+
+.wb-avatar img {
+    width: 60px;
+    border-radius: 50px;
+}
+
+.wb-chat-teaser .wb-close {
+    float: right;
+    color: #000;
+}
+
+.wb-gift {
+    font-size: 40px;
+    margin-bottom: 0px;
+}
+
+.wb-chat-teaser h4 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #222;
+    font-family: var(--font-sans, "Be Vietnam Pro"), sans-serif;
+}
+
+.wb-chat-teaser p {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.wb-chat-btn {
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    height: 52px;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: 600;
+    background: #f29e1e;
+    display: block;
+}
+
+.wb-chat-box {
+    width: 380px;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .12);
+}
+
+.wb-header {
+    padding: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-evenly;
+
+    background: #49b1b7;
+}
+
+/* "Online" dot (drawn in CSS so the widget needs no icon font). */
+.wb-header span i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #4bfc62;
+    vertical-align: middle;
+}
+
+.wb-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.wb-header h4 {
+    color: #fff;
+    margin: 0;
+    font-size: 28px;
+    line-height: unset;
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -1px;
+}
+
+.wb-header span {
+    color: #d1fae5;
+    font-size: 13px;
+}
+
+.wb-message {
+    padding: 20px;
+}
+
+.wb-message p {
+    background: #f7f7f7;
+    padding: 14px;
+    border-radius: 15px;
+}
+
+.wb-services {
+    padding: 0 20px 20px;
+}
+
+.wb-services button {
+    cursor: pointer;
+    text-align: left;
+    color: #000;
+    background: #fafafa;
+    border: 1px solid #e8eaf0;
+    border-radius: 14px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    padding-left: 18px;
+    font-weight: 600;
+    transition: all .25s;
+    display: block;
+}
+
+.wb-services button:hover {
+    background: #f2ebff;
+}
+
+.wb-chat-window {
+    background: #fff;
+    border-radius: 24px;
+    flex-direction: column;
+    width: 400px;
+    height: 650px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #00000026;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 99999;
+}
+
+.wb-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #fafafa;
+    font-family: var(--font-sans, "Be Vietnam Pro"), sans-serif;
+}
+
+.wb-bot {
+    max-width: 80%;
+    background: #fff;
+    padding: 14px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.wb-user {
+    max-width: 80%;
+    margin-left: auto;
+    background: #49b1b7;
+    color: #fff;
+    padding: 14px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+}
+
+.wb-suggestions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wb-suggestions button {
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 50px;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: #000;
+}
+
+.wb-footer {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+}
+
+.wb-footer input {
+    flex: 1;
+    height: 50px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    padding: 0 20px;
+}
+
+.wb-footer button {
+    width: 50px;
+    height: 50px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    background: #f29e1e;
+    display: block;
+}
+
+.wb-minimized {
+    z-index: 1111;
+    position: fixed;
+    bottom: 30px;
+    right: 78px;
+    box-shadow: 0 4px 8px #0000004d;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 1s, _ 1s;
+}
+
+.wb-minimized:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(53, 53, 53, 0.4);
+}
+
+.wb-minimized img {
+    border-radius: 80px;
+    width: 50px;
+}
+
+.wb-close {
+    cursor: pointer;
+}
+
 /* ── Webefy Chatbot: Minimal additions only ── */
 
 /* Typing indicator */
@@ -196,5 +454,15 @@
     .wb-chat-teaser {
         bottom: 10px;
         right: 8px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .wb-header h4 {
+        font-size: 24px;
+    }
+
+    .wb-chat-teaser {
+        z-index: 11111;
     }
 }

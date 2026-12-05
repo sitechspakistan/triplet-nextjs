@@ -14,7 +14,7 @@ export default function ServiceCases({ title, accent, featured, results }) {
           <h2 id="work-title" data-reveal>
             {title} <Accent tone="orange">{accent}</Accent>
           </h2>
-          <Button href="/portfolio">See all work</Button>
+          <Button href="/work">See all work</Button>
         </div>
 
         <div className={s.grid}>
@@ -41,7 +41,7 @@ export default function ServiceCases({ title, accent, featured, results }) {
           {results.map(({ sector, client, stat, text, bg }) => (
             <Link
               key={client}
-              href="/portfolio"
+              href="/work"
               className={cx(s.card, s.result)}
               style={{ background: bg }}
               data-reveal

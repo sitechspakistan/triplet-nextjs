@@ -1,0 +1,177 @@
+/* Hero layout */
+.hero {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(36px, 5vw, 72px)) 0 clamp(64px, 6vw, 112px);
+  overflow: hidden;
+}
+
+/* Soft brand glow behind the form. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(closest-side, #f15b4224, #f99e1c10 55%, transparent);
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  gap: 36px clamp(40px, 5vw, 96px);
+  align-items: start;
+  align-content: start;
+}
+
+/* Desktop: intro and "what happens next" stacked on the left, the form on the right.
+   Phones: the form comes straight after the headline. */
+.intro {
+  grid-area: 1 / 1;
+}
+
+.formCol {
+  grid-area: 1 / 2 / span 2;
+}
+
+.more {
+  grid-area: 2 / 1;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: #555;
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--coral);
+}
+
+.intro h1 {
+  font-size: clamp(44px, 3.6vw + 16px, 88px);
+}
+
+.lead {
+  margin-top: 22px;
+}
+
+.nextTitle {
+  margin-bottom: 18px;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.next {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+}
+
+.next li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  column-gap: 14px;
+  counter-increment: next;
+}
+
+.next li::before {
+  content: counter(next);
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.next b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.next span {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.trust a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.trust a:hover {
+  color: var(--coral);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.stars svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--orange);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro,
+  .formCol,
+  .more {
+    grid-area: auto;
+  }
+}

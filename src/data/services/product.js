@@ -71,7 +71,7 @@ const product = {
     title: "Product videos",
     accent: "that moved the needle.",
     featured: {
-      href: "/portfolio",
+      href: "/work",
       image: "/images/home/services/deep-tech.webp",
       alt: "Illustrated scientist in a lab with an mRNA document, microscope and test tubes",
       tags: ["Biotech", "Deep tech visualisation", "Character animation"],

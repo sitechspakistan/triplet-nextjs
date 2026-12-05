@@ -71,7 +71,7 @@ const appDemo = {
     title: "App demo videos",
     accent: "that did their job.",
     featured: {
-      href: "/portfolio",
+      href: "/work",
       image: "/images/home/cases/fundmetric.webp",
       alt: "Frame from the Fundmetric video: an illustrated city skyline in the brand's teal and purple",
       tags: ["Nonprofit SaaS", "Product story", "Motion graphics"],
