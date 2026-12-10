@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import QuoteButton from "@/components/site/QuoteButton";
+import Button from "@/components/ui/Button";
 import { TONES } from "@/components/service/Icon";
 import ui from "@/components/ui/ui.module.css";
 import { MEDIA, gsap, useGSAP } from "@/lib/gsap";
@@ -111,9 +111,9 @@ export default function ClientWall({ eyebrow, title, accent, lead, sectors, logo
             <p>
               Your logo <b>next?</b>
             </p>
-            <QuoteButton variant="hot">
+            <Button href="/get-a-quote" variant="hot">
               Start a project <span aria-hidden="true">→</span>
-            </QuoteButton>
+            </Button>
           </div>
         </div>
       </div>

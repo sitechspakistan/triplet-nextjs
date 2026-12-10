@@ -54,32 +54,6 @@
   white-space: nowrap;
 }
 
-/* The original's buttons: dark teal pill with a brand-coloured outline. */
-.cbtn.cbtn {
-  justify-content: center;
-  padding: 16px 30px;
-  border: 1px solid var(--coral);
-  border-radius: 20px;
-  background: #184341;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  transition:
-    background-color 0.25s,
-    translate 0.25s;
-}
-
-.cbtn.cbtnAlt {
-  border-color: var(--orange);
-}
-
-.cbtn.cbtn:hover {
-  background: #1f5652;
-  translate: 0 -2px;
-}
-
 /* Hero */
 .hero {
   position: relative;
@@ -122,86 +96,57 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 40px;
-  margin-top: 34px;
+  gap: 16px 36px;
+  margin-top: 30px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
 }
 
 .trustpilot {
-  display: grid;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
 }
 
 .tpLogo {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 15px;
-  font-weight: 600;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .tpLogo svg {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   fill: #00b67a;
 }
 
-.tpStars,
-.clutchStars {
+.tpStars {
   display: flex;
-  gap: 3px;
+  gap: 2px;
 }
 
 .tpStars > span {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   background: #00b67a;
 }
 
 .tpStars svg {
-  width: 17px;
-  height: 17px;
+  width: 14px;
+  height: 14px;
   fill: #fff;
-}
-
-.clutch {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.clutchMark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 3px solid #ef4335;
-  border-radius: 50%;
-  color: #fff;
-  font-family: var(--font-display), sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.clutch small {
-  display: block;
-  margin-top: 4px;
-  color: var(--mute);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.clutchStars svg {
-  width: 16px;
-  height: 16px;
-  fill: #ef4335;
-}
-
-.clutch:hover small {
-  color: #fff;
 }
 
 .heroMedia video {
@@ -212,29 +157,11 @@
   object-fit: contain;
 }
 
+/* Scrolling "Our clients are backed by" marquee, as on /option-1. */
 .backers {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 24px clamp(20px, 3vw, 48px);
-  align-items: center;
-  margin: clamp(32px, 4vw, 56px) 0 0;
-  padding: 32px 0 40px;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: 24px 0 32px;
   border-top: 1px solid #ffffff14;
-  list-style: none;
-}
-
-.backers li {
-  display: grid;
-  place-items: center;
-}
-
-/* All white, as on the original (some source files are dark). */
-.backers img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 44px;
-  filter: brightness(0) invert(1);
 }
 
 /* Looping Vimeo previews */
@@ -404,7 +331,7 @@
 .logoWall {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 28px 24px;
+  gap: 14px 10px;
   align-items: center;
   margin: 32px 0 0;
   padding: 0;
@@ -414,6 +341,7 @@
 .logoWall li {
   display: grid;
   place-items: center;
+  height: 56px;
 }
 
 /* The source logos are in colour; the original shows them in white. */
@@ -423,7 +351,24 @@
   max-width: 100%;
   max-height: 40px;
   filter: brightness(0) invert(1);
-  opacity: 0.92;
+  opacity: 0.85;
+  transition:
+    filter 0.35s,
+    opacity 0.35s,
+    scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Hover: the logo shows in its real colours and grows slightly. */
+.logoWall li:hover img {
+  filter: none;
+  opacity: 1;
+  scale: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoWall img {
+    transition: none;
+  }
 }
 
 /* Steps */
@@ -556,9 +501,6 @@
   .steps {
     grid-template-columns: 1fr;
     gap: 48px;
-  }
-  .backers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

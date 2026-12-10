@@ -18,15 +18,19 @@ export async function POST(req) {
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 254);
-  if (!name || !isEmail(email)) {
-    return Response.json({ success: false, error: "Please add your name and a valid email." }, { status: 400 });
+  const budget = clean(body.budget, 80);
+  if (!name || !isEmail(email) || !budget) {
+    return Response.json(
+      { success: false, error: "Please add your name, a valid email and your budget." },
+      { status: 400 }
+    );
   }
 
   const data = {
     name,
     email,
     phone: clean(body.phone, 40),
-    budget: clean(body.budget, 80),
+    budget,
     service: clean(body.service, 120),
     message: clean(body.message, 5000),
     source: clean(body.source, 80) || "Contact form",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Button from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import { STUDIO } from "@/data/services";
+import quotePage from "@/data/quote";
 import s from "./Contact.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,9 +22,14 @@ export default function ContactForm({ service, brief }) {
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
 
-    if (!data.name.trim() || !EMAIL_PATTERN.test(data.email)) {
+    const missing = [
+      !data.name.trim() && "name",
+      !EMAIL_PATTERN.test(data.email) && "email",
+      !data.budget && "budget",
+    ].filter(Boolean);
+    if (missing.length) {
       setStatus("invalid");
-      (data.name.trim() ? form.elements.email : form.elements.name).focus();
+      form.elements[missing[0]].focus();
       return;
     }
 
@@ -69,8 +75,15 @@ export default function ContactForm({ service, brief }) {
         <input name="phone" type="tel" autoComplete="tel" />
       </label>
       <label>
-        Budget (optional)
-        <input name="budget" placeholder="Your rough budget" />
+        Budget
+        <select name="budget" required defaultValue="" aria-invalid={invalid}>
+          <option value="" disabled>
+            Select your budget
+          </option>
+          {quotePage.budgets.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
       </label>
       <label className={s.full}>
         Brief
@@ -79,7 +92,7 @@ export default function ContactForm({ service, brief }) {
 
       {invalid && (
         <p className={cx(s.full, s.note)} role="alert">
-          Please add your name and a valid work email.
+          Please add your name, a valid work email and your budget.
         </p>
       )}
 
@@ -87,7 +100,6 @@ export default function ContactForm({ service, brief }) {
         <Button type="submit" variant="hot" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message"}
         </Button>
-        <Button href="/book-a-meeting">Book a meeting</Button>
       </div>
 
       {status === "failed" && (

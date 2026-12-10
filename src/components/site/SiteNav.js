@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Button from "@/components/ui/Button";
-import QuoteButton from "@/components/site/QuoteButton";
 import { TONES } from "@/components/service/Icon";
 import { cx } from "@/lib/cx";
 import { MAIN_NAV } from "@/data/nav";
@@ -195,9 +194,9 @@ export default function SiteNav() {
 
         <div className={s.panelFoot}>
           <div className={s.panelCtas}>
-            <QuoteButton variant="hot" onClick={close}>
+            <Button href="/get-a-quote" variant="hot" onClick={close}>
               Get a quote
-            </QuoteButton>
+            </Button>
             <Button href="/book-a-meeting" onClick={close}>
               Book a call
             </Button>

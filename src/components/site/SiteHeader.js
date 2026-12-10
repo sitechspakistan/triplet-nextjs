@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
-import QuoteButton from "@/components/site/QuoteButton";
 import { cx } from "@/lib/cx";
 import ScrollProgressMark from "./ScrollProgressMark";
 import SiteNav from "./SiteNav";
@@ -34,14 +33,14 @@ export default function SiteHeader() {
         <Button href="/book-a-meeting" className={s.call}>
           Book a call
         </Button>
-        <QuoteButton variant="hot" className={s.quote}>
+        <Button href="/get-a-quote" variant="hot" className={s.quote}>
           Get a quote
           <span className={s.arrow} aria-hidden="true">
             <svg viewBox="0 0 16 16">
               <path d="M4 12 12 4M5.5 4H12v6.5" />
             </svg>
           </span>
-        </QuoteButton>
+        </Button>
       </div>
     </header>
   );

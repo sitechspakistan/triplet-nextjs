@@ -11,9 +11,9 @@ const STAR = "M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.
 /** Pass `clutchHref` to add a "Read all reviews" button under the quotes. */
 export default function Reviews({ clutchHref }) {
   return (
-    <section id="reviews" className={cx(ui.band, ui.light)}>
+    <section id="reviews" className={cx(ui.band, ui.light, s.section)}>
       <div className={cx(ui.wrap, s.grid)}>
-        <div>
+        <div className={s.side}>
           <h2 data-reveal>
             Rated 5.0 <Accent tone="red">on Clutch.</Accent>
           </h2>

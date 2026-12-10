@@ -7,10 +7,14 @@ export const STUDIO = {
   email: "info@creativetriplet.com",
   phones: [{ label: "+1 (817) 753 4447", href: "tel:+18177534447", schema: "+1-817-753-4447" }],
   city: "Fort Worth, Texas, USA",
+  // `icon` names an icon in components/site/SocialIcons.js.
   social: [
-    { label: "YouTube", href: "https://www.youtube.com/@CreativeTriplet" },
-    { label: "Vimeo", href: "https://vimeo.com/creativetriplet" },
-    { label: "Clutch", href: "https://clutch.co/profile/creative-triplet" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/creativetriplet/" },
+    { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/creativetriplet/" },
+    { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/creativetriplet/" },
+    { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@CreativeTriplet" },
+    { label: "Vimeo", icon: "vimeo", href: "https://vimeo.com/creativetriplet" },
+    { label: "Clutch", icon: "clutch", href: "https://clutch.co/profile/creative-triplet" },
   ],
   clutch: "https://clutch.co/profile/creative-triplet",
 };

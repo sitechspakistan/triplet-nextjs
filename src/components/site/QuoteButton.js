@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 
 /**
- * "Get a quote" everywhere on the site: smooth-scrolls to the page's own form
- * section (#contact). Pages without one send the visitor to the home page form.
+ * In-page "Get a quote" (work and pricing pages): smooth-scrolls to the page's
+ * own form section (#contact), or opens /get-a-quote if the page has none.
+ * The header, mobile menu and home page link straight to /get-a-quote.
  */
 export default function QuoteButton({ children = "Get a quote", onClick, ...props }) {
   const router = useRouter();
@@ -24,7 +25,7 @@ export default function QuoteButton({ children = "Get a quote", onClick, ...prop
       );
       history.replaceState(null, "", "#contact");
     } else {
-      router.push("/#contact");
+      router.push("/get-a-quote");
     }
   };
 

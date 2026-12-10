@@ -1,9 +1,3 @@
-// PARKED: the /get-a-quote page is switched off for now. The leading "_" makes
-// this a private folder, so Next.js does not route it; /get-a-quote redirects
-// to the home page form (see next.config.mjs) and every "Get a quote" button
-// scrolls to the #contact form on its own page. Rename the folder back to
-// "get-a-quote" and remove the redirect to bring the page back.
-
 import Reviews from "@/components/home/Reviews";
 import ScrollStage from "@/components/home/ScrollStage";
 import QuoteHero from "@/components/quote/QuoteHero";

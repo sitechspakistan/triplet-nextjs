@@ -5,22 +5,37 @@
   overflow: hidden;
 }
 
-/* Soft brand glow behind the form. */
-.hero::before {
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
-  top: 10%;
-  right: -10%;
-  width: 60vw;
-  height: 60vw;
-  max-width: 900px;
-  max-height: 900px;
-  background: radial-gradient(closest-side, #f15b4224, #f99e1c10 55%, transparent);
   pointer-events: none;
+}
+
+/* Same background as the pricing page hero: a faint grid that fades out... */
+.hero::before {
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask: radial-gradient(70% 80% at 70% 30%, #000, transparent 75%);
+}
+
+/* ...and a navy glow behind the form with a touch of teal at its edge. */
+.hero::after {
+  top: -10%;
+  right: -12%;
+  width: min(1000px, 85vw);
+  aspect-ratio: 1.3;
+  background:
+    radial-gradient(closest-side at 55% 45%, #28245fcc, transparent 70%),
+    radial-gradient(closest-side at 30% 75%, #00b5bc1a, transparent 70%);
+  filter: blur(20px);
 }
 
 .grid {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   grid-template-rows: auto 1fr;

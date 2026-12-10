@@ -1,6 +1,5 @@
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
-import QuoteButton from "@/components/site/QuoteButton";
 import ui from "@/components/ui/ui.module.css";
 import { cx } from "@/lib/cx";
 import { CONTACT } from "@/data/home";
@@ -14,7 +13,9 @@ export default function ClosingCta() {
           Got a product that&apos;s hard to explain? <Accent tone="orange">Let&apos;s animate it.</Accent>
         </h2>
         <div className={cx(ui.btnRow, s.actions)}>
-          <QuoteButton variant="hot">Get a quote</QuoteButton>
+          <Button href="/get-a-quote" variant="hot">
+            Get a quote
+          </Button>
           <Button href="/book-a-meeting">Book a meeting</Button>
         </div>
         <p className={s.contact}>

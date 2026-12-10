@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
-import QuoteButton from "@/components/site/QuoteButton";
 import { cx } from "@/lib/cx";
 import VimeoLoop from "./VimeoLoop";
 import s from "./Classic.module.css";
@@ -108,13 +107,7 @@ export function ClassicCases({ items }) {
                     <li key={r}>{rich(r)}</li>
                   ))}
                 </ul>
-                {href ? (
-                  <Button href={href} className={s.cbtn}>
-                    {cta}
-                  </Button>
-                ) : (
-                  <QuoteButton className={s.cbtn}>{cta}</QuoteButton>
-                )}
+                {href ? <Button href={href}>{cta}</Button> : <Button href="/get-a-quote">{cta}</Button>}
               </div>
             </article>
           ))}

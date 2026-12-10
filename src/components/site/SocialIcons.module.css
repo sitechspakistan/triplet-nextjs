@@ -1,0 +1,77 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Round outline buttons that fill with the network's own colour on hover. */
+.link {
+  --brand: var(--coral);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  background: #ffffff08;
+  color: #fff;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    translate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.link svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--brand);
+  background: var(--brand);
+  translate: 0 -3px;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.link[data-brand="linkedin"] {
+  --brand: #0a66c2;
+}
+.link[data-brand="instagram"] {
+  --brand: #e1306c;
+}
+.link[data-brand="facebook"] {
+  --brand: #1877f2;
+}
+.link[data-brand="youtube"] {
+  --brand: #ff0000;
+}
+.link[data-brand="vimeo"] {
+  --brand: #1ab7ea;
+}
+.link[data-brand="clutch"] {
+  --brand: #ef4335;
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

@@ -8,6 +8,8 @@ import { cx } from "@/lib/cx";
 import s from "./QuoteForm.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Off-screen "website" field that only bots fill in; the API ignores those submissions.
+const HONEYPOT = { position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 };
 const STAR = "M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z";
 
 const STEPS = [
@@ -75,10 +77,13 @@ export default function QuoteForm({ types, budgets }) {
   async function handleSubmit(event) {
     event.preventDefault();
     if (step === 0) return service && go(1);
-    if (step === 1) return go(2);
+    if (step === 1) {
+      if (!budget) return setStatus("noBudget");
+      return go(2);
+    }
 
     const form = event.currentTarget;
-    const { name, email, phone } = Object.fromEntries(new FormData(form));
+    const { name, email, phone, website } = Object.fromEntries(new FormData(form));
     if (!name.trim() || !EMAIL_PATTERN.test(email)) {
       setStatus("invalid");
       (name.trim() ? form.elements.email : form.elements.name).focus();
@@ -98,6 +103,7 @@ export default function QuoteForm({ types, budgets }) {
           budget,
           message: message.trim() || "No brief provided.",
           source: "Get a quote page",
+          website,
           page: location.pathname,
         }),
       });
@@ -113,29 +119,43 @@ export default function QuoteForm({ types, budgets }) {
 
   return (
     <form className={s.card} onSubmit={handleSubmit} noValidate aria-labelledby="quote-form-title">
+      {/* Spam trap: hidden from people, filled in by bots. */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT} />
       <header className={s.head}>
-        <span className={s.offer}>
-          <span className={s.live} aria-hidden="true" />
-          Free quote + free script
-        </span>
-        <h2 id="quote-form-title">Get your custom video plan</h2>
-        <p>3 quick questions · under a minute · no commitment</p>
-      </header>
-
-      <div className={s.body}>
-        <ol className={s.progress} style={{ "--at": step / (STEPS.length - 1) }}>
+        <div className={s.headRow}>
+          <span className={s.formIcon} aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 4h6M9 3h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
+              <path d="M16 4.5h1.5A1.5 1.5 0 0 1 19 6v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V6a1.5 1.5 0 0 1 1.5-1.5H8" />
+              <path d="m8.5 13 2.2 2.2L15.5 10.5" />
+            </svg>
+          </span>
+          <div className={s.headText}>
+            <h2 id="quote-form-title">Request your free quote</h2>
+            <p>Under a minute · no commitment</p>
+          </div>
+          <span className={s.stepCount} aria-live="polite">
+            Step <b>{step + 1}</b> of {STEPS.length}
+          </span>
+        </div>
+        <ol className={s.progress}>
           {STEPS.map(({ label }, i) => (
             <li
               key={label}
               className={cx(i < step && s.done, i === step && s.now)}
               aria-current={i === step ? "step" : undefined}
             >
-              <span className={s.dot}>{i < step ? "✓" : i + 1}</span>
-              <span className={s.stepLabel}>{label}</span>
+              <span className={s.bar} aria-hidden="true" />
+              <span className={s.stepLabel}>
+                {i < step && <span aria-hidden="true">✓ </span>}
+                {label}
+              </span>
             </li>
           ))}
         </ol>
+      </header>
 
+      <div className={s.body}>
         <p className={s.cheer} aria-live="polite">
           {STEPS[step].cheer}
         </p>
@@ -184,13 +204,21 @@ export default function QuoteForm({ types, budgets }) {
                         name="budget"
                         value={value}
                         checked={budget === value}
-                        onChange={() => setBudget(value)}
+                        onChange={() => {
+                          setBudget(value);
+                          setStatus("idle");
+                        }}
                       />
                       <span>{value}</span>
                     </label>
                   ))}
                 </div>
               </fieldset>
+              {status === "noBudget" && (
+                <p className={s.alert} role="alert">
+                  Please pick a budget range to continue.
+                </p>
+              )}
               <Field
                 label="Tell us about your project"
                 optional

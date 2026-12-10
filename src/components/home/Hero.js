@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
-import QuoteButton from "@/components/site/QuoteButton";
 import ui from "@/components/ui/ui.module.css";
 import { cx } from "@/lib/cx";
 import { SHOWREEL } from "@/data/home";
@@ -66,7 +65,9 @@ export default function Hero({ overlay = null, backers }) {
             adoption with videos built to convert, not just impress.
           </p>
           <div className={ui.btnRow}>
-            <QuoteButton variant="hot">Get a quote</QuoteButton>
+            <Button href="/get-a-quote" variant="hot">
+              Get a quote
+            </Button>
             <Button onClick={watchShowreel}>Watch the showreel</Button>
           </div>
         </div>
