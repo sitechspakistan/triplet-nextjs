@@ -5,6 +5,8 @@ import ClosingCta from "@/components/home/ClosingCta";
 import LeadKit from "@/components/home/LeadKit";
 import Reviews from "@/components/home/Reviews";
 import ScrollStage from "@/components/home/ScrollStage";
+import ContactSection from "@/components/service/ContactSection";
+import overview from "@/data/services/overview";
 import ClientWall from "@/components/option2/ClientWall";
 import FeaturedProjects from "@/components/option2/FeaturedProjects";
 import HowWeWork from "@/components/option2/HowWeWork";
@@ -31,6 +33,7 @@ export default function HomeOptionTwo() {
       <Reviews />
       <LeadKit />
       <ClosingCta />
+      <ContactSection {...overview.contact} service="Not sure yet" />
     </ScrollStage>
   );
 }

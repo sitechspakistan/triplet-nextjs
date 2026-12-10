@@ -26,7 +26,7 @@ export default function ServicesPage() {
         {...hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         primary={{ href: "#contact", label: "Get a quote" }}
-        secondary={{ href: "/book-a-metting", label: "Free creative session" }}
+        secondary={{ href: "/book-a-meeting", label: "Free creative session" }}
       />
       <ServiceGrid {...grid} links={SERVICE_LINKS} />
       <WhyUs {...WHY} />

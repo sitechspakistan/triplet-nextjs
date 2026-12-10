@@ -24,7 +24,7 @@ export const FOOTER_NAV = [
       { label: "Process", href: "/process" },
       { label: "About us", href: "/about-us" },
       { label: "Reviews", href: "/reviews" },
-      { label: "Book a meeting", href: "/book-a-metting" },
+      { label: "Book a meeting", href: "/book-a-meeting" },
     ],
   },
   { title: "Follow", links: STUDIO.social, external: true },

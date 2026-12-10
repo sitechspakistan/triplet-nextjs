@@ -8,6 +8,9 @@ import s from "./LeadKit.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Off-screen "website" field that only bots fill in; the API ignores those submissions.
+const HONEYPOT = { position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 };
+
 export default function KitForm() {
   // idle | invalid | sending | sent | failed
   const [status, setStatus] = useState("idle");
@@ -24,15 +27,10 @@ export default function KitForm() {
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/kit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          service: data.topic,
-          message: "Demo Script Kit request from the home page.",
-        }),
+        body: JSON.stringify({ ...data, page: location.pathname }),
       });
       setStatus(res.ok ? "sent" : "failed");
     } catch {
@@ -52,6 +50,8 @@ export default function KitForm() {
 
   return (
     <form className={s.form} onSubmit={handleSubmit} noValidate>
+      {/* Spam trap: hidden from people, filled in by bots. */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT} />
       <label className={s.field}>
         First name
         <input name="name" autoComplete="given-name" required />

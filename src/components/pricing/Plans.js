@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
+import QuoteButton from "@/components/site/QuoteButton";
 import { TONES } from "@/components/service/Icon";
 import ui from "@/components/ui/ui.module.css";
 import { cx } from "@/lib/cx";
@@ -58,9 +59,9 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
                   {annual ? `${money(monthly * 12)} billed yearly` : "Billed monthly, cancel anytime"}
                 </p>
                 <p className={s.summary}>{summary}</p>
-                <Button href={`/get-a-quote?plan=${id}`} variant={popular ? "hot" : undefined} className={s.planCta}>
+                <QuoteButton variant={popular ? "hot" : undefined} className={s.planCta}>
                   Start {name}
-                </Button>
+                </QuoteButton>
                 <ul className={s.features}>
                   {features.map((f) => (
                     <li key={f}>
@@ -87,7 +88,7 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
               </li>
             ))}
           </ul>
-          <Button href="/book-a-metting" variant="hot">
+          <Button href="/book-a-meeting" variant="hot">
             Contact us
           </Button>
         </div>
@@ -117,9 +118,7 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
             <strong>{single.price}</strong>
             <span>one video</span>
           </p>
-          <Button href="/get-a-quote?plan=single" variant="hot">
-            Get one video
-          </Button>
+          <QuoteButton variant="hot">Get one video</QuoteButton>
         </div>
       </div>
     </section>

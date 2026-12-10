@@ -3,7 +3,8 @@
 import { fontVariables } from "@/lib/fonts";
 import Button from "@/components/ui/Button";
 import SiteHeader from "@/components/site/SiteHeader";
-import ChatBot from "@/components/site/ChatBot";
+// Chatbot switched off for now; uncomment this and <ChatBot /> below to bring it back.
+// import ChatBot from "@/components/site/ChatBot";
 import FloatingActions from "@/components/site/FloatingActions";
 import "./tokens.css";
 import "./globals.css";
@@ -28,7 +29,7 @@ export default function GlobalNotFound() {
           </Button>
         </main>
         <FloatingActions />
-        <ChatBot />
+        {/* <ChatBot /> */}
       </body>
     </html>
   );

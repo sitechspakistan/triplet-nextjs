@@ -1,4 +1,5 @@
-import CaseStudies from "@/components/home/CaseStudies";
+// Case studies ("Nothing moves in a straight line…") hidden on inner pages for now.
+// import CaseStudies from "@/components/home/CaseStudies";
 import ScrollStage from "@/components/home/ScrollStage";
 import ClutchReviews from "@/components/reviews/ClutchReviews";
 import ReviewQuotes from "@/components/reviews/ReviewQuotes";
@@ -20,7 +21,7 @@ export default function ReviewsPage() {
     <ScrollStage>
       <ReviewsHero {...hero} />
       <ReviewQuotes {...quotes} />
-      <CaseStudies />
+      {/* <CaseStudies /> */}
       <ClutchReviews {...clutch} />
       <ContactSection {...contact} service="Not sure yet" />
     </ScrollStage>

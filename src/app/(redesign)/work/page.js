@@ -1,4 +1,5 @@
-import CaseStudies from "@/components/home/CaseStudies";
+// Case studies ("Nothing moves in a straight line…") hidden on inner pages for now.
+// import CaseStudies from "@/components/home/CaseStudies";
 import Reviews from "@/components/home/Reviews";
 import ScrollStage from "@/components/home/ScrollStage";
 import ContactSection from "@/components/service/ContactSection";
@@ -21,7 +22,7 @@ export default function WorkPage() {
     <ScrollStage>
       <WorkHero {...hero} />
       <WorkGallery {...gallery} />
-      <CaseStudies />
+      {/* <CaseStudies /> */}
       <Reviews clutchHref={STUDIO.clutch} />
       <ContactSection {...contact} service="Not sure yet" />
     </ScrollStage>

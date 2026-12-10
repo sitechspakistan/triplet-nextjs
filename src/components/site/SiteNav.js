@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Button from "@/components/ui/Button";
+import QuoteButton from "@/components/site/QuoteButton";
 import { TONES } from "@/components/service/Icon";
 import { cx } from "@/lib/cx";
 import { MAIN_NAV } from "@/data/nav";
@@ -129,7 +130,7 @@ export default function SiteNav() {
                         Tell us what you need the video to do. We&apos;ll suggest the format, length and style in one
                         free call.
                       </p>
-                      <Button href="/book-a-metting" variant="hot" size="sm" onClick={close}>
+                      <Button href="/book-a-meeting" variant="hot" size="sm" onClick={close}>
                         Book a free consultation
                       </Button>
                       <Link href={href} onClick={close} className={s.megaAll}>
@@ -194,10 +195,10 @@ export default function SiteNav() {
 
         <div className={s.panelFoot}>
           <div className={s.panelCtas}>
-            <Button href="/get-a-quote" variant="hot" onClick={close}>
+            <QuoteButton variant="hot" onClick={close}>
               Get a quote
-            </Button>
-            <Button href="/book-a-metting" onClick={close}>
+            </QuoteButton>
+            <Button href="/book-a-meeting" onClick={close}>
               Book a call
             </Button>
           </div>

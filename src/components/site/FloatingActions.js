@@ -24,7 +24,7 @@ export default function FloatingActions() {
         </span>
       </a>
 
-      <Link className={`${s.tab} ${s.meet}`} href="/book-a-metting">
+      <Link className={`${s.tab} ${s.meet}`} href="/book-a-meeting">
         <span className={s.icon} aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round">
             <rect x="3.5" y="5" width="17" height="15.5" rx="3" />

@@ -10,7 +10,8 @@ import "../tokens.css";
 import { fontVariables } from "@/lib/fonts";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import ChatBot from "@/components/site/ChatBot";
+// Chatbot switched off for now; uncomment this and <ChatBot /> below to bring it back.
+// import ChatBot from "@/components/site/ChatBot";
 import FloatingActions from "@/components/site/FloatingActions";
 import ScrollToTop from "@/components/legacy/ScrollToTop";
 
@@ -39,7 +40,7 @@ export default function LegacyLayout({ children }) {
         <main style={{ paddingTop: "var(--header-h)" }}>{children}</main>
         <SiteFooter />
         <FloatingActions />
-        <ChatBot />
+        {/* <ChatBot /> */}
         <ScrollToTop />
 
         <Script src="https://player.vimeo.com/api/player.js" strategy="afterInteractive" />

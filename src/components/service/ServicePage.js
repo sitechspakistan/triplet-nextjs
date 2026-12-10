@@ -23,7 +23,7 @@ export default function ServicePage({ page }) {
           {...page.hero}
           crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: page.name }]}
           primary={{ href: "#contact", label: "Get a quote" }}
-          secondary={{ href: "/book-a-metting", label: "Free creative session" }}
+          secondary={{ href: "/book-a-meeting", label: "Free creative session" }}
         />
         <WhatIs {...page.what} />
         <ServiceTypes {...page.types} />

@@ -1,12 +1,24 @@
-import Hero from "@/components/home/Hero";
-import BouncingBall from "@/components/home/BouncingBall";
-import Services from "@/components/home/Services";
-import ChaosToOrder from "@/components/home/ChaosToOrder";
-import CaseStudies from "@/components/home/CaseStudies";
-import Reviews from "@/components/home/Reviews";
-import LeadKit from "@/components/home/LeadKit";
-import ClosingCta from "@/components/home/ClosingCta";
+// Home page: the original creativetriplet.com home page, rebuilt with the new
+// header/footer, reviews, FAQs, closing CTA and contact form.
+// The redesigned home page that used to live here is kept at /option-1.
 import ScrollStage from "@/components/home/ScrollStage";
+import Reviews from "@/components/home/Reviews";
+import ClosingCta from "@/components/home/ClosingCta";
+import Faq from "@/components/service/Faq";
+import ContactSection from "@/components/service/ContactSection";
+import ClassicHero from "@/components/classic/ClassicHero";
+import ClassicProjects from "@/components/classic/ClassicProjects";
+import { ClassicCases, ClassicClients, ClassicSteps, ClassicUseCases } from "@/components/classic/ClassicSections";
+import {
+  CLASSIC_CASES,
+  CLASSIC_CLIENTS,
+  CLASSIC_HERO,
+  CLASSIC_PROJECTS,
+  CLASSIC_STEPS,
+  CLASSIC_USE_CASES,
+} from "@/data/classic-home";
+import { STUDIO } from "@/data/services";
+import overview from "@/data/services/overview";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -15,17 +27,16 @@ export const metadata = {
 export default function HomePage() {
   return (
     <ScrollStage>
-      {/* Pinned, scroll-scrubbed scenes */}
-      <Hero />
-      <BouncingBall />
-      <Services />
-      <ChaosToOrder />
-      <CaseStudies />
-
-      {/* Calm content bands */}
-      <Reviews />
-      <LeadKit />
+      <ClassicHero {...CLASSIC_HERO} />
+      <ClassicUseCases {...CLASSIC_USE_CASES} />
+      <Reviews clutchHref={STUDIO.clutch} />
+      <ClassicProjects {...CLASSIC_PROJECTS} />
+      <ClassicClients {...CLASSIC_CLIENTS} />
+      <ClassicSteps steps={CLASSIC_STEPS} />
+      <ClassicCases items={CLASSIC_CASES} />
+      <Faq {...overview.faq} />
       <ClosingCta />
+      <ContactSection {...overview.contact} service="Not sure yet" />
     </ScrollStage>
   );
 }

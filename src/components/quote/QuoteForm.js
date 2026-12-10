@@ -97,7 +97,8 @@ export default function QuoteForm({ types, budgets }) {
           service,
           budget,
           message: message.trim() || "No brief provided.",
-          source: "Get a Quote Page",
+          source: "Get a quote page",
+          page: location.pathname,
         }),
       });
       if (!res.ok) throw new Error(res.statusText);

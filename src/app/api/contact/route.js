@@ -1,43 +1,74 @@
-import nodemailer from "nodemailer";
+// Quote / contact form: emails the studio (MAIL_TO) and sends the visitor a
+// "thanks, we'll be in touch" auto-reply. SMTP settings live in .env.
+import { quoteAutoReply, teamEmail } from "@/lib/email-templates";
+import { clean, clientIp, isEmail, sendToTeam, sendToVisitor } from "@/lib/mailer";
+
+export const runtime = "nodejs";
 
 export async function POST(req) {
-    try {
-        const { name, email, message, budget, phone, service } = await req.json();
-        const transporter = nodemailer.createTransport({
-            host: process.env.host,
-            port: 465,
-            secure: true,
-            auth: {
-                user: process.env.user,
-                pass: process.env.pass,
-            },
-        });
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ success: false, error: "Invalid request." }, { status: 400 });
+  }
 
-        const finalBudget = budget && budget.trim() !== "" ? budget : "Not Specified";
-        const finalService = service && service.trim() !== "" ? service : "Not Specified";
+  // Hidden "website" field: people never see it, spam bots fill it in. Pretend it worked.
+  if (clean(body.website)) return Response.json({ success: true });
 
-        await transporter.sendMail({
-            from: `"Webefy Today" <noreply@webefytoday.com>`,
-            to: "webefytoday@gmail.com",
-            replyTo: email,
-            subject: "New Message from Contact Form",
-            html: `
-                <p><strong>Name:</strong> ${name}</p>
-                <p><strong>Email:</strong> ${email}</p>
-                <p><strong>Service:</strong> ${finalService}</p>
-                <p><strong>Budget:</strong> ${finalBudget}</p>
-                <p><strong>Message:</strong> ${message}</p>
-                <p><strong>Phone Number:</strong> ${phone || "Not Provided"}</p>
-            `,
-        });
+  const name = clean(body.name, 120);
+  const email = clean(body.email, 254);
+  if (!name || !isEmail(email)) {
+    return Response.json({ success: false, error: "Please add your name and a valid email." }, { status: 400 });
+  }
 
-        return Response.json({ success: true });
+  const data = {
+    name,
+    email,
+    phone: clean(body.phone, 40),
+    budget: clean(body.budget, 80),
+    service: clean(body.service, 120),
+    message: clean(body.message, 5000),
+    source: clean(body.source, 80) || "Contact form",
+    page: clean(body.page, 300),
+  };
 
-    } catch (error) {
-        console.error("Nodemailer Error:", error);
-        return Response.json(
-            { success: false, error: error.message },
-            { status: 500 }
-        );
-    }
+  const team = teamEmail({
+    title: `${data.name}${data.service ? ` · ${data.service}` : ""}`,
+    intro: `${data.name} sent a quote request from the ${data.source.toLowerCase()}.`,
+    fields: [
+      ["Name", data.name],
+      ["Email", data.email],
+      ["Phone", data.phone],
+      ["Interested in", data.service],
+      ["Budget", data.budget],
+    ],
+    long: { label: "Brief", value: data.message },
+    replyEmail: data.email,
+    meta: [
+      ["Page", data.page],
+      ["IP", clientIp(req)],
+      ["Sent", new Date().toUTCString()],
+    ],
+  });
+
+  try {
+    await sendToTeam({
+      subject: `New enquiry: ${data.name}${data.service ? ` (${data.service})` : ""}`,
+      replyTo: { name: data.name, address: data.email },
+      ...team,
+    });
+  } catch (error) {
+    console.error("[contact] Could not email the team:", error);
+    return Response.json({ success: false, error: "We couldn't send your message." }, { status: 500 });
+  }
+
+  // The lead is safe once the team has it; a failed auto-reply shouldn't show an error.
+  try {
+    await sendToVisitor({ to: { name: data.name, address: data.email }, ...quoteAutoReply(data) });
+  } catch (error) {
+    console.error("[contact] Auto-reply failed:", error);
+  }
+
+  return Response.json({ success: true });
 }

@@ -8,7 +8,10 @@ import s from "./Contact.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Quote request form. Posts to /api/contact, which emails the studio. */
+// Off-screen "website" field that only bots fill in; the API ignores those submissions.
+const HONEYPOT = { position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 };
+
+/** Quote request form. Posts to /api/contact, which emails the studio and auto-replies to the visitor. */
 export default function ContactForm({ service, brief }) {
   // idle | invalid | sending | sent | failed
   const [status, setStatus] = useState("idle");
@@ -29,7 +32,7 @@ export default function ContactForm({ service, brief }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, service, message: data.message || "No brief provided." }),
+        body: JSON.stringify({ ...data, service, page: location.pathname, source: "Contact form" }),
       });
       setStatus(res.ok ? "sent" : "failed");
     } catch {
@@ -51,6 +54,8 @@ export default function ContactForm({ service, brief }) {
 
   return (
     <form className={s.form} onSubmit={handleSubmit} noValidate aria-label="Request a quote">
+      {/* Spam trap: hidden from people, filled in by bots. */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT} />
       <label>
         Name
         <input name="name" autoComplete="name" required aria-invalid={invalid} />
@@ -82,7 +87,7 @@ export default function ContactForm({ service, brief }) {
         <Button type="submit" variant="hot" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message"}
         </Button>
-        <Button href="/book-a-metting">Book a meeting</Button>
+        <Button href="/book-a-meeting">Book a meeting</Button>
       </div>
 
       {status === "failed" && (

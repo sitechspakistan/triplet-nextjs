@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
+import QuoteButton from "@/components/site/QuoteButton";
 import Icon, { TONES } from "@/components/service/Icon";
 import ui from "@/components/ui/ui.module.css";
 import { MEDIA, ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
@@ -124,9 +125,7 @@ export default function HowWeWork({ title, accent, lead, steps }) {
           </div>
 
           <div className={ui.btnRow}>
-            <Button href="/get-a-quote" variant="hot">
-              Start step one
-            </Button>
+            <QuoteButton variant="hot">Start step one</QuoteButton>
             <Button href="/process">See the full process</Button>
           </div>
         </div>

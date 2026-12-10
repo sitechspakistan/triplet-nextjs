@@ -1,22 +1,32 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
+import QuoteButton from "@/components/site/QuoteButton";
 import ui from "@/components/ui/ui.module.css";
-import { SHOWREEL } from "@/data/home";
+import { CLASSIC_HERO } from "@/data/classic-home";
 import { MEDIA, SplitText, gsap, useGSAP } from "@/lib/gsap";
 import { cx } from "@/lib/cx";
-import VideoPlayer from "./VideoPlayer";
 import s from "./Work.module.css";
 
-/** Title, stats and the showreel, which plays in the lightbox. */
+/** Title, stats and the home page hero animation, looping silently. */
 export default function WorkHero({ tags, title, accent, lead, stats }) {
   const root = useRef(null);
   const heading = useRef(null);
-  const [playing, setPlaying] = useState(false);
+  const reel = useRef(null);
+
+  // Only play the animation while it is on screen.
+  useEffect(() => {
+    const el = reel.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -82,19 +92,23 @@ export default function WorkHero({ tags, title, accent, lead, stats }) {
               <Button href="#videos" variant="hot">
                 Browse the work
               </Button>
-              <Button href="/get-a-quote">Get a quote</Button>
+              <QuoteButton>Get a quote</QuoteButton>
             </div>
           </div>
 
-          <button type="button" className={s.reel} onClick={() => setPlaying(true)} data-reel>
-            <Image src={SHOWREEL.poster} alt="" fill priority sizes="(max-width: 900px) 100vw, 46vw" />
-            <span className={s.reelPlay} aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M8 5.5v13l11-6.5z" />
-              </svg>
-            </span>
-            <span className={s.reelLabel}>Watch our showreel</span>
-          </button>
+          <div className={s.reelLoop} data-reel>
+            <video
+              ref={reel}
+              src={CLASSIC_HERO.video.src}
+              poster={CLASSIC_HERO.video.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+            />
+          </div>
         </div>
 
         <ul className={s.stats}>
@@ -106,12 +120,6 @@ export default function WorkHero({ tags, title, accent, lead, stats }) {
           ))}
         </ul>
       </div>
-
-      <VideoPlayer
-        item={playing ? { src: SHOWREEL.src, poster: SHOWREEL.poster } : null}
-        label="Creative Triplet showreel"
-        onClose={() => setPlaying(false)}
-      />
     </section>
   );
 }
