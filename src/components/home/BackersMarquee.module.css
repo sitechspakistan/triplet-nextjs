@@ -31,6 +31,17 @@
   height: 26px;
 }
 
+.colored {
+  opacity: 1;
+}
+
+.tinted {
+  flex: none;
+  height: 26px;
+  background: var(--color);
+  mask: var(--logo) center / contain no-repeat;
+}
+
 @keyframes marquee {
   to {
     /* -50% plus half a gap keeps the loop seamless. */

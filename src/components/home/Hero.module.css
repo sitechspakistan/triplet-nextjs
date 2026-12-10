@@ -22,7 +22,8 @@
   font-size: var(--fs-lead);
 }
 
-.video {
+.video,
+.overlay {
   /* Half the content column, but never taller than the space under the header. */
   --frame-w: min(calc(var(--max) * 0.5), 50vw - var(--edge), (100svh - var(--header-h) - 200px) * 16 / 9);
   position: absolute;
@@ -32,10 +33,19 @@
   width: var(--frame-w);
   height: calc(var(--frame-w) * 9 / 16);
   margin-block: auto;
+}
+
+.video {
   overflow: hidden;
   border-radius: 18px;
   background: #111;
   box-shadow: 0 40px 80px -40px #000;
+}
+
+/* Sits exactly on the showreel frame, above it, without clipping. */
+.overlay {
+  z-index: 5;
+  pointer-events: none;
 }
 
 .video video {
@@ -112,7 +122,8 @@
     margin: 16px 0 22px;
     font-size: 16px;
   }
-  .video {
+  .video,
+  .overlay {
     --frame-w: calc(100vw - 40px);
     inset: auto 20px 84px;
     margin: 0;

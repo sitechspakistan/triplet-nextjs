@@ -225,3 +225,8 @@
     transition: none;
   }
 }
+
+/* Out of the way while the mobile menu is open. */
+:global(html:has(#mobile-menu:not([hidden]))) .dock {
+  visibility: hidden;
+}

@@ -20,7 +20,8 @@
   --gutter: clamp(20px, 4vw, 64px);
   --max: clamp(1120px, 75vw, 1480px);
   --edge: max(var(--gutter), (100vw - var(--max)) / 2);
-  --header-h: 72px;
+  /* Taller on desktop so the menu reads and clicks comfortably. */
+  --header-h: 80px;
 
   /* Fluid type */
   --fs-h1: clamp(34px, 3.2vw + 16px, 76px);
@@ -28,4 +29,10 @@
   --fs-lead: clamp(16px, 0.35vw + 13px, 20px);
 
   color-scheme: dark;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --header-h: 72px;
+  }
 }

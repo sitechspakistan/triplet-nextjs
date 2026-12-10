@@ -1,0 +1,341 @@
+.band {
+  position: relative;
+  overflow: clip;
+  border-top: 1px solid var(--line);
+}
+
+/* One glow per step; the active one fades in, so the colour shifts as you scroll. */
+.glow {
+  position: absolute;
+  top: 10%;
+  left: -15%;
+  width: min(900px, 80vw);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 22%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.9s;
+  pointer-events: none;
+}
+
+.glowOn {
+  opacity: 1;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 112px);
+  align-items: start;
+}
+
+/* Left panel stays in view while the cards scroll. */
+.panel {
+  position: sticky;
+  top: calc(var(--header-h) + 40px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--tone);
+  transition: background-color 0.5s;
+}
+
+.lead {
+  max-width: 30em;
+  margin-top: 20px;
+  color: #bdbdbd;
+  font-size: var(--fs-lead);
+}
+
+/* Odometer: the digits roll to the active step. */
+.counter {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 36px 0 24px;
+}
+
+.digits {
+  display: grid;
+  height: 1em;
+  overflow: hidden;
+  color: transparent;
+  font-size: clamp(88px, 6vw + 30px, 150px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  -webkit-text-stroke: 2px var(--tone);
+  transition: -webkit-text-stroke-color 0.5s;
+}
+
+.digits span {
+  display: block;
+  height: 1em;
+  translate: 0 calc(var(--at) * -100%);
+  transition: translate 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.of {
+  margin-bottom: 0.9em;
+  color: var(--mute);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Step names with a line that fills between them. */
+.track {
+  position: relative;
+  margin: 0 0 36px;
+}
+
+.trackList {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track::before,
+.trackFill {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  left: 7px;
+  height: 2px;
+  background: #333;
+}
+
+.trackFill {
+  background: linear-gradient(90deg, var(--teal), var(--coral), var(--orange));
+  transform-origin: left;
+}
+
+.track li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #6b6b6b;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.4s;
+}
+
+.track li:first-of-type {
+  justify-items: start;
+}
+
+.track li:last-of-type {
+  justify-items: end;
+}
+
+.trackDot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #444;
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    scale 0.4s;
+}
+
+.trackOn,
+.trackDone {
+  color: #fff;
+}
+
+.trackOn .trackDot {
+  border-color: var(--step);
+  background: var(--step);
+  scale: 1.35;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--step) 25%, transparent);
+}
+
+.trackDone .trackDot {
+  border-color: var(--step);
+  background: var(--step);
+}
+
+/* Step cards */
+.cards {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  padding: clamp(28px, 3vw, 48px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--ink-2);
+  opacity: 0.45;
+  transition:
+    opacity 0.5s,
+    border-color 0.5s,
+    box-shadow 0.5s,
+    scale 0.5s;
+  scale: 0.97;
+}
+
+.cardOn {
+  border-color: color-mix(in srgb, var(--step) 60%, transparent);
+  box-shadow: 0 40px 80px -50px color-mix(in srgb, var(--step) 70%, transparent);
+  opacity: 1;
+  scale: 1;
+}
+
+/* A coloured bar along the top edge of the active card. */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--step);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.cardOn::before {
+  transform: scaleX(1);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--step) 14%, transparent);
+}
+
+.cardIcon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.cardNum {
+  margin: -24px -6px 0 0;
+  color: transparent;
+  font-size: 120px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--step) 55%, transparent);
+}
+
+.kicker {
+  margin-top: 18px;
+  color: var(--step);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  margin: 8px 0 14px;
+  font-size: clamp(26px, 1vw + 18px, 36px);
+}
+
+.text {
+  color: #bdbdbd;
+}
+
+.points {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.points svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--step);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    position: static;
+  }
+
+  /* The odometer and track only make sense beside the cards. */
+  .counter,
+  .track {
+    display: none;
+  }
+
+  .lead {
+    margin-bottom: 28px;
+  }
+
+  .cards {
+    padding: 0;
+  }
+
+  .card {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    scale: 1;
+  }
+}

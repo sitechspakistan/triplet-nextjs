@@ -10,7 +10,11 @@ import { SHOWREEL } from "@/data/home";
 import BackersMarquee from "./BackersMarquee";
 import s from "./Hero.module.css";
 
-export default function Hero() {
+/**
+ * Home hero. `overlay` is drawn over the showreel frame without being clipped
+ * by it; `backers` swaps in another logo list (e.g. one with brand colours).
+ */
+export default function Hero({ overlay = null, backers }) {
   preload(SHOWREEL.poster, { as: "image", fetchPriority: "high" });
 
   const video = useRef(null);
@@ -88,8 +92,10 @@ export default function Hero() {
         </div>
       </div>
 
+      {overlay && <div className={s.overlay}>{overlay}</div>}
+
       <div className={s.backers}>
-        <BackersMarquee />
+        <BackersMarquee logos={backers} />
       </div>
     </section>
   );

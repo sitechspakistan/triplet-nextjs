@@ -1,0 +1,53 @@
+/* Light sections set --head-mute, --head-line and --head-text. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 6vw, 120px);
+  align-items: end;
+  margin-bottom: clamp(40px, 4vw, 72px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--head-mute, var(--mute));
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--coral);
+}
+
+/* Supporting text sits against a hairline so it reads as part of the heading. */
+.side {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding: 4px 0 6px clamp(20px, 2vw, 32px);
+  border-left: 1px solid var(--head-line, var(--line));
+}
+
+.side p {
+  max-width: 34em;
+  color: var(--head-text, #bdbdbd);
+  font-size: var(--fs-lead);
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .side {
+    padding: 0;
+    border: 0;
+  }
+}

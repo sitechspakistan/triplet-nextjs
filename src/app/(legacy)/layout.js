@@ -35,7 +35,8 @@ export default function LegacyLayout({ children }) {
       </head>
       <body>
         <SiteHeader />
-        <main>{children}</main>
+        {/* Content starts below the fixed site header. */}
+        <main style={{ paddingTop: "var(--header-h)" }}>{children}</main>
         <SiteFooter />
         <FloatingActions />
         <ChatBot />

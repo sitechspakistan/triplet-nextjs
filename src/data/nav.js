@@ -7,7 +7,7 @@ export const MAIN_NAV = [
   {
     label: "Services",
     href: "/services",
-    children: SERVICE_LINKS.map(({ label, href }) => ({ label, href })),
+    children: SERVICE_LINKS.map(({ label, href, image, text, tone }) => ({ label, href, image, text, tone })),
   },
   { label: "Work", href: "/work" },
   { label: "Process", href: "/process" },
