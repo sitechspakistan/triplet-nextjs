@@ -195,6 +195,27 @@
   z-index: 1;
 }
 
+/* The "Quick answer" card, laid out as a wide band under the hero. */
+.answerBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  margin-top: clamp(40px, 4vw, 64px);
+}
+
+.answerBand::before {
+  grid-column: 1 / -1;
+}
+
+.answerBand .figures {
+  border-top: 0;
+  border-left: 1px solid #ffffff12;
+}
+
+.answerBand .figures li {
+  align-content: center;
+}
+
 /* Plans */
 .plansBand {
   border-top: 1px solid var(--line);
@@ -694,6 +715,13 @@
 }
 
 @media (max-width: 900px) {
+  .answerBand {
+    grid-template-columns: 1fr;
+  }
+  .answerBand .figures {
+    border-top: 1px solid #ffffff12;
+    border-left: 0;
+  }
   .heroGrid,
   .creditsGrid,
   .terms {

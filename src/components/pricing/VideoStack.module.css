@@ -1,0 +1,61 @@
+/* Column of cards, faded out at the top and bottom edges. */
+.stack {
+  position: relative;
+  z-index: 1;
+  height: clamp(440px, 38vw, 600px);
+  mask: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 16px;
+  background: #111;
+  box-shadow: 0 30px 60px -30px #000;
+  /* Each step down the column is 70% of a card's height, so neighbours overlap. */
+  transform: translateY(calc(-50% + var(--d) * 70%)) scale(var(--scale));
+  filter: blur(var(--blur)) brightness(var(--dim));
+  transition:
+    transform 0.9s cubic-bezier(0.65, 0, 0.25, 1),
+    filter 0.9s,
+    opacity 0.9s;
+}
+
+.current {
+  border-color: #ffffff33;
+  filter: none;
+  box-shadow:
+    0 40px 80px -30px #000,
+    0 0 0 1px #00b5bc26,
+    0 30px 90px -40px #28245f;
+}
+
+/* A card wrapping from the top to the bottom jumps there and only fades in. */
+.entering {
+  transition: opacity 0.9s;
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.poster img {
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .stack {
+    height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

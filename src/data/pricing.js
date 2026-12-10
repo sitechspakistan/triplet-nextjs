@@ -12,6 +12,12 @@ export const HERO = {
   title: "Explainer video pricing,",
   accent: "without the guesswork.",
   lead: "Order a single video for $497, or keep fresh video coming every month on a plan from $1,499. Every video is directed and signed off by our in-house creative team.",
+  // Looping reel on the right of the hero (Vimeo id + privacy hash).
+  videos: [
+    { id: "1254300617", hash: "d605e59624", title: "SongwritersDB" },
+    { id: "1254300618", hash: "3a05f361d1", title: "MediWeb" },
+    { id: "1254300619", hash: "a4dd239f61", title: "Opius AI" },
+  ],
   answer: {
     question: "How much does an explainer video cost?",
     text: "With Creative Triplet, a single AI-assisted explainer video up to 60 seconds costs $497 and arrives in 48 hours. For a steady flow of video, our monthly plans bring that down to $300–$375 per video, with script, storyboard, voiceover and revisions always included.",
