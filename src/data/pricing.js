@@ -1,0 +1,217 @@
+// Explainer video pricing landing page (/explainer-video-cost). Sent in
+// emails only, so nothing in the site navigation links here.
+
+export const SEO = {
+  title: "Explainer Video Cost: $497 per Video or Plans from $1,499/mo | Creative Triplet",
+  description:
+    "What does an explainer video cost? At Creative Triplet a single video is $497, or get 4 to 25 videos a month on a plan from $1,499/mo. Script, storyboard, voiceover and revisions included.",
+};
+
+export const HERO = {
+  tag: "Video on subscription",
+  title: "Explainer video pricing,",
+  accent: "without the guesswork.",
+  lead: "Order a single video for $497, or keep fresh video coming every month on a plan from $1,499. Every video is directed and signed off by our in-house creative team.",
+  answer: {
+    question: "How much does an explainer video cost?",
+    text: "With Creative Triplet, a single AI-assisted explainer video up to 60 seconds costs $497 and arrives in 48 hours. For a steady flow of video, our monthly plans bring that down to $300–$375 per video, with script, storyboard, voiceover and revisions always included.",
+    figures: [
+      { value: "$497", label: "one video, up to 60 seconds", tone: "teal" },
+      { value: "$1,499", label: "a month, plans from 4 videos", tone: "coral" },
+      { value: "$300–$375", label: "per video on a plan", tone: "orange" },
+    ],
+  },
+};
+
+// Annual billing = 10 months for 12 ("2 months free").
+export const ANNUAL_MONTHS = 10;
+
+export const PLANS = [
+  {
+    id: "launch",
+    name: "Launch",
+    tone: "teal",
+    who: "For seed-stage startups and small teams putting out regular video for the first time.",
+    price: 1499,
+    summary: "4 videos a month · 5 business days",
+    features: [
+      "4 video credits every month",
+      "Delivered in 5 business days",
+      "1 language, AI or human-style voiceover",
+      "Your brand kit set up once and reused on every video",
+      "Every video reviewed by a creative director",
+      "Send requests by email",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    tone: "coral",
+    popular: true,
+    who: "For SaaS and B2B teams shipping features, campaigns and onboarding every month.",
+    price: 3499,
+    summary: "10 videos a month · 48 hours",
+    features: [
+      "10 video credits every month",
+      "Delivered in 48 hours",
+      "3 languages included",
+      "Every video cut to 16:9, 9:16 and 1:1",
+      "AI avatar of your founder or spokesperson",
+      "Release notes turned into product update videos",
+      "Custom 2D hero explainers available",
+      "Your own creative director and a shared Slack channel",
+    ],
+  },
+  {
+    id: "scale",
+    name: "Scale",
+    tone: "orange",
+    who: "For scale-ups and marketing teams running always-on ads and launches in several markets.",
+    price: 7499,
+    summary: "25 videos a month · 24 hours",
+    features: [
+      "25 video credits every month",
+      "Delivered in 24 hours, priority queue",
+      "10 languages included",
+      "Everything in Growth",
+      "3D hero explainers available",
+      "Monthly creative strategy call",
+    ],
+  },
+];
+
+export const ENTERPRISE = {
+  kicker: "Enterprise · 25+ videos a month",
+  title: "Need more than 25 videos a month? We'll build a team around you.",
+  points: [
+    "More than 25 custom videos a month at volume pricing",
+    "A dedicated production team and creative director",
+    "Priority turnaround and localisation for every market",
+    "Custom contract, invoicing and security review",
+  ],
+};
+
+export const TERMS = {
+  guarantee:
+    "First-video guarantee: if you're not happy with your first video after its revision rounds, we refund your first month.",
+  billing:
+    "Billed monthly and cancel anytime before your next billing date. Prefer a break? Pause your plan for one month a year instead. Pay annually and get 2 months free. Unused credits roll over for two months.",
+};
+
+export const SINGLE = {
+  kicker: "Not ready for a plan?",
+  title: "Try one video first.",
+  price: "$497",
+  points: ["Up to 60 seconds", "Delivered in 48 hours", "2 rounds of revisions"],
+};
+
+// Rows for the plan comparison table: [label, launch, growth, scale].
+// `true` renders a tick, `false` a dash.
+export const COMPARE = [
+  ["Price per month", "$1,499", "$3,499", "$7,499"],
+  ["Video credits per month", "4", "10", "25"],
+  ["Effective price per video", "$374.75", "$349.90", "$299.96"],
+  ["Turnaround", "5 business days", "48 hours", "24 hours"],
+  ["Languages included", "1", "3", "10"],
+  ["16:9, 9:16 and 1:1 cuts", false, true, true],
+  ["AI avatar of your founder", "Add-on", true, true],
+  ["Release notes → update videos", false, true, true],
+  ["Custom 2D hero explainers", false, true, true],
+  ["3D hero explainers", false, false, true],
+  ["Creative director", "Shared", "Dedicated", "Dedicated"],
+  ["Shared Slack channel", false, true, true],
+  ["Monthly strategy call", false, false, true],
+];
+
+export const CREDITS = {
+  title: "What one credit",
+  accent: "gets you.",
+  lead: "Credits keep things simple: pick the kind of video, spend the credits, and we take it from brief to final file.",
+  items: [
+    {
+      credits: 1,
+      title: "Any video up to 90 seconds",
+      text: "Explainer, product demo, feature update, ad or onboarding clip.",
+      tone: "teal",
+    },
+    {
+      credits: 4,
+      title: "Custom 2D hero explainer",
+      text: "Bespoke illustration and character animation. Growth and Scale.",
+      tone: "coral",
+    },
+    {
+      credits: 8,
+      title: "3D hero explainer",
+      text: "Modelled, lit and rendered in full 3D. Scale only.",
+      tone: "orange",
+    },
+  ],
+  addOns: [
+    { label: "Extra credit", price: "$375" },
+    { label: "Extra language", price: "$99 per video" },
+    { label: "AI avatar setup on Launch", price: "$500 one-time" },
+  ],
+};
+
+export const VERSUS = {
+  title: "How we compare to",
+  accent: "freelancers and agencies.",
+  columns: ["Creative Triplet", "Freelancers", "Traditional agency"],
+  rows: [
+    ["Price per video", "$300–$375 on a plan (up to 90s) · $497 single (up to 60s)", "$500–$5,000", "$5,000–$50,000+"],
+    ["Turnaround", "24 hours to 5 business days", "1–3 weeks", "4–10 weeks"],
+    ["Script, storyboard, voiceover", "Included", "Often extra", "Included"],
+    ["Human creative review", "Every video", "Depends on the seller", "Yes"],
+    ["Consistent brand across videos", "Brand kit reused every time", "Varies", "Yes"],
+  ],
+};
+
+export const FAQ = {
+  title: "Pricing",
+  accent: "questions.",
+  items: [
+    {
+      q: "How much does an explainer video cost?",
+      a: "A single AI-assisted explainer video up to 60 seconds is $497, delivered in 48 hours. For ongoing video, our plans are Launch ($1,499/mo for 4 videos), Growth ($3,499/mo for 10 videos in 48 hours) and Scale ($7,499/mo for 25 videos), which works out at $300–$375 per video. Script, storyboard, voiceover and revisions are always included, and a creative director reviews every video. By comparison, freelancers usually charge $500–$5,000 per video and traditional agencies $5,000–$50,000 or more.",
+    },
+    {
+      q: "What is a video credit?",
+      a: "One credit buys one finished video up to 90 seconds: an explainer, product demo, feature update, ad or onboarding clip. Bigger pieces use more credits: a custom 2D hero explainer is 4 credits and a 3D hero explainer is 8.",
+    },
+    {
+      q: "How fast will I get my videos?",
+      a: "5 business days on Launch, 48 hours on Growth and 24 hours on Scale, counted from when we have your request and anything it needs. Hero explainers take longer, and we agree the delivery date with you up front.",
+    },
+    {
+      q: "Is this just AI video?",
+      a: "No. AI speeds up the groundwork, such as script drafts, storyboards, animation and voice, which is what keeps the price low and the turnaround fast. Every video is still directed and approved by our in-house creative team, and custom 2D and 3D hero explainers are animated by hand.",
+    },
+    {
+      q: "Can I cancel?",
+      a: "Yes. Plans are billed monthly and you can cancel any time before your next billing date, or pause for one month a year instead. Annual plans get 2 months free and can be cancelled within 90 days for a refund of the unused months. Unused credits roll over for two months.",
+    },
+    {
+      q: "Can I get a refund?",
+      a: "Yes. If you're not happy with your first video after its revision rounds, we refund your first month. You can also get a full refund within 7 days of your first monthly payment (14 days on annual) if no credits have been used. A single video is refunded if you cancel before production starts or if we deliver late.",
+    },
+    {
+      q: "Can I try you before subscribing?",
+      a: "Yes, in two ways. Ask for 3 free video concepts for your product, each in the style that suits it, sent by email within 24 hours. Or order a single video up to 60 seconds for $497, delivered in 48 hours.",
+    },
+    {
+      q: "Do you still make custom explainer videos?",
+      a: "Yes, as part of a plan. Custom 2D hero explainers (4 credits) are available on Growth and Scale, and 3D hero explainers (8 credits) on Scale.",
+    },
+    {
+      q: "Who owns the videos?",
+      a: "You do. Every finished video is yours outright to use anywhere: your website, ads, social channels and sales decks, with no extra licensing fees.",
+    },
+  ],
+};
+
+export const CONTACT = {
+  title: "Get your 3",
+  accent: "free concepts.",
+  text: "Tell us about your product and who it's for. Within 24 hours we'll email three video concepts, each in the style that fits it best, with no obligation to buy.",
+};

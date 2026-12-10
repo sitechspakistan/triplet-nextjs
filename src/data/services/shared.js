@@ -5,10 +5,7 @@ export const SITE_URL = "https://creativetriplet.com";
 
 export const STUDIO = {
   email: "info@creativetriplet.com",
-  phones: [
-    { label: "+1 (817) 753 4447", href: "tel:+18177534447", schema: "+1-817-753-4447" },
-    { label: "+1 (480) 409 1758", href: "tel:+14804091758", schema: "+1-480-409-1758" },
-  ],
+  phones: [{ label: "+1 (817) 753 4447", href: "tel:+18177534447", schema: "+1-817-753-4447" }],
   city: "Fort Worth, Texas, USA",
   social: [
     { label: "YouTube", href: "https://www.youtube.com/@CreativeTriplet" },
