@@ -12,10 +12,12 @@ export default function SiteFooter() {
           <div className={s.brand}>
             <Image src="/images/home/logo.png" alt="Creative Triplet" width={92} height={44} />
             <p>Animated explainer, app demo, product and training videos. {STUDIO.city}.</p>
+            {/* Email and phone hidden for now.
             <address>
               <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>
               <a href={STUDIO.phones[0].href}>{STUDIO.phones[0].label}</a>
             </address>
+            */}
           </div>
 
           {FOOTER_NAV.map(({ title, links, external }) => (

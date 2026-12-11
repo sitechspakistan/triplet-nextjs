@@ -9,8 +9,8 @@ export const SEO = {
 
 export const HERO = {
   tag: "Video on subscription",
-  title: "Explainer video pricing,",
-  accent: "without the guesswork.",
+  title: "Tell us idea.",
+  accent: "Watch it in 48 hours.",
   lead: "Order a single video for $497, or keep fresh video coming every month on a plan from $1,499. Every video is directed and signed off by our in-house creative team.",
   // Looping reel on the right of the hero (Vimeo id + privacy hash).
   videos: [

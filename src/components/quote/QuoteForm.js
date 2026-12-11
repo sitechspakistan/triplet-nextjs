@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Icon, { TONES } from "@/components/service/Icon";
+import FlipText from "@/components/ui/FlipText";
 import { STUDIO } from "@/data/services";
 import { cx } from "@/lib/cx";
 import s from "./QuoteForm.module.css";
@@ -51,7 +52,7 @@ export default function QuoteForm({ types, budgets }) {
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
-  // idle | invalid | sending | failed
+  // idle | noBudget | noMessage | invalid | sending | failed
   const [status, setStatus] = useState("idle");
 
   // Move focus to the new step's question so keyboard and screen reader users follow along.
@@ -79,6 +80,11 @@ export default function QuoteForm({ types, budgets }) {
     if (step === 0) return service && go(1);
     if (step === 1) {
       if (!budget) return setStatus("noBudget");
+      if (!message.trim()) {
+        setStatus("noMessage");
+        event.currentTarget.elements.message.focus();
+        return;
+      }
       return go(2);
     }
 
@@ -101,7 +107,7 @@ export default function QuoteForm({ types, budgets }) {
           phone,
           service,
           budget,
-          message: message.trim() || "No brief provided.",
+          message: message.trim(),
           source: "Get a quote page",
           website,
           page: location.pathname,
@@ -221,13 +227,22 @@ export default function QuoteForm({ types, budgets }) {
               )}
               <Field
                 label="Tell us about your project"
-                optional
+                required
+                aria-invalid={status === "noMessage"}
                 wide
                 multiline
                 name="message"
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (status === "noMessage") setStatus("idle");
+                }}
               />
+              {status === "noMessage" && (
+                <p className={s.alert} role="alert">
+                  Please tell us a little about your project to continue.
+                </p>
+              )}
               <p className={s.tip}>Tip: what you&apos;re explaining, who it&apos;s for and when you need it.</p>
             </>
           )}
@@ -260,12 +275,12 @@ export default function QuoteForm({ types, budgets }) {
 
         <div className={s.actions}>
           <button type="submit" className={s.cta} disabled={!service || status === "sending"}>
-            {step === 0 && !service ? "Pick a video type to continue" : cta}
+            <FlipText>{step === 0 && !service ? "Pick a video type to continue" : cta}</FlipText>
             <Arrow />
           </button>
           {step > 0 && (
             <button type="button" className={s.back} onClick={() => go(step - 1)}>
-              ← Back
+              <FlipText>← Back</FlipText>
             </button>
           )}
         </div>
@@ -281,11 +296,11 @@ export default function QuoteForm({ types, budgets }) {
           <div className={s.picked}>
             <span>Your choices:</span>
             <button type="button" onClick={() => go(0)} aria-label={`Video type: ${service}. Change`}>
-              {service}
+              <FlipText>{service}</FlipText>
             </button>
             {budget && step > 1 && (
               <button type="button" onClick={() => go(1)} aria-label={`Budget: ${budget}. Change`}>
-                {budget}
+                <FlipText>{budget}</FlipText>
               </button>
             )}
           </div>

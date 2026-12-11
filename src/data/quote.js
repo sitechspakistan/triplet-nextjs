@@ -27,6 +27,15 @@ const quotePage = {
     { value: "Not sure, suggest one", icon: "spark", tone: "orange", text: "We'll recommend a format" },
   ],
   budgets: ["$1,500 – $3,000", "$3,000 – $7,000", "$7,000 – $10,000", "$10,000+", "Not sure yet"],
+  // Budget dropdown in the contact form at the bottom of pages.
+  contactBudgets: [
+    "$1,500 – $3,000",
+    "$3,000 – $5,000",
+    "$5,000 – $7,000",
+    "$7,000 – $10,000",
+    "$10,000+",
+    "Not sure yet",
+  ],
 };
 
 export default quotePage;

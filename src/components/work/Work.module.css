@@ -164,7 +164,7 @@
     color 0.2s;
 }
 
-.filters button span {
+.filters button .count {
   min-width: 26px;
   padding: 1px 7px;
   border-radius: 999px;
@@ -175,7 +175,14 @@
 }
 
 .filters button:hover {
-  border-color: var(--orange);
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+
+.filters button:hover .count {
+  background: #0003;
+  color: #fff;
 }
 
 .filters button[aria-pressed="true"] {
@@ -184,7 +191,7 @@
   color: #fff;
 }
 
-.filters button[aria-pressed="true"] span {
+.filters button[aria-pressed="true"] .count {
   background: #0003;
   color: #fff;
 }
@@ -321,10 +328,14 @@
   gap: 12px;
 }
 
-.more button span {
+.more button .count {
   color: var(--mute);
   font-size: 13px;
   font-weight: 500;
+}
+
+.more button:hover .count {
+  color: inherit;
 }
 
 /* Lightbox player */

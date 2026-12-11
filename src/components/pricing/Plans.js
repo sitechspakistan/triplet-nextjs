@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Accent from "@/components/ui/Accent";
+import FlipText from "@/components/ui/FlipText";
 import Button from "@/components/ui/Button";
 import QuoteButton from "@/components/site/QuoteButton";
 import { TONES } from "@/components/service/Icon";
@@ -20,8 +21,8 @@ function Tick() {
 }
 
 /**
- * The three monthly plans with a monthly/annual switch, then the enterprise
- * offer, the guarantee and billing terms, and the single-video option.
+ * The three monthly plans with a monthly/annual switch, then the
+ * single-video option, the enterprise offer, and the guarantee and billing terms.
  */
 export default function Plans({ plans, annualMonths, enterprise, terms, single }) {
   const [annual, setAnnual] = useState(false);
@@ -35,10 +36,10 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
           </h2>
           <div className={s.billing} role="group" aria-label="Billing period">
             <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>
-              Monthly
+              <FlipText>Monthly</FlipText>
             </button>
             <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>
-              Annual <span>2 months free</span>
+              <FlipText>Annual</FlipText> <span className={s.save}>2 months free</span>
             </button>
           </div>
         </div>
@@ -75,6 +76,23 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
           })}
         </ul>
 
+        <div className={s.single} data-reveal>
+          <div>
+            <p className={s.kicker}>{single.kicker}</p>
+            <h3>{single.title}</h3>
+            <ul>
+              {single.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+          <p className={s.singlePrice}>
+            <strong>{single.price}</strong>
+            <span>one video</span>
+          </p>
+          <QuoteButton variant="hot">Get one video</QuoteButton>
+        </div>
+
         <div className={s.enterprise} data-reveal>
           <div>
             <p className={s.kicker}>{enterprise.kicker}</p>
@@ -102,23 +120,6 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
             {terms.guarantee}
           </p>
           <p>{terms.billing}</p>
-        </div>
-
-        <div className={s.single} data-reveal>
-          <div>
-            <p className={s.kicker}>{single.kicker}</p>
-            <h3>{single.title}</h3>
-            <ul>
-              {single.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </div>
-          <p className={s.singlePrice}>
-            <strong>{single.price}</strong>
-            <span>one video</span>
-          </p>
-          <QuoteButton variant="hot">Get one video</QuoteButton>
         </div>
       </div>
     </section>

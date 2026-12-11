@@ -92,9 +92,11 @@ export default function QuoteHero({ title, accent, lead, next, types, budgets })
               </span>
               <b>5.0</b> on Clutch
             </a>
+            {/* Phone hidden for now.
             <span>
               Prefer to talk? <a href={STUDIO.phones[0].href}>{STUDIO.phones[0].label}</a>
             </span>
+            */}
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import Accent from "@/components/ui/Accent";
+import FlipText from "@/components/ui/FlipText";
 import ui from "@/components/ui/ui.module.css";
 import { cx } from "@/lib/cx";
 import VideoPlayer from "./VideoPlayer";
@@ -50,8 +51,8 @@ export default function WorkGallery({ title, accent, filters, videos }) {
           <div className={s.filters} role="group" aria-label="Filter videos by industry">
             {["All", ...filters].map((f) => (
               <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)}>
-                {f}
-                <span>{f === "All" ? videos.length : counts[f]}</span>
+                <FlipText>{f}</FlipText>
+                <span className={s.count}>{f === "All" ? videos.length : counts[f]}</span>
               </button>
             ))}
           </div>
@@ -88,8 +89,8 @@ export default function WorkGallery({ title, accent, filters, videos }) {
         {shown < list.length && (
           <div className={s.more}>
             <button type="button" className={cx(ui.btn)} onClick={() => setShown((n) => n + PAGE)}>
-              Load more videos
-              <span>
+              <FlipText>Load more videos</FlipText>
+              <span className={s.count}>
                 {Math.min(shown, list.length)} of {list.length}
               </span>
             </button>

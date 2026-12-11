@@ -26,6 +26,11 @@ export async function POST(req) {
     );
   }
 
+  // The brief is required on the quote page, optional in the contact form.
+  if (body.source === "Get a quote page" && !clean(body.message, 5000)) {
+    return Response.json({ success: false, error: "Please tell us about your project." }, { status: 400 });
+  }
+
   const data = {
     name,
     email,

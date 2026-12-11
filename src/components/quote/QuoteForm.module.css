@@ -303,8 +303,13 @@
     scale 0.2s;
 }
 
-.budget:hover span {
-  border-color: var(--coral);
+/* Solid on hover, like the site's buttons; touch screens skip it so a tap isn't left looking picked. */
+@media (hover: hover) {
+  .budget:hover span {
+    border-color: var(--coral);
+    background: var(--coral);
+    color: #fff;
+  }
 }
 
 .budget :checked + span {
@@ -535,6 +540,8 @@
 
 .picked button:hover {
   border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
 }
 
 /* Trust strip */
