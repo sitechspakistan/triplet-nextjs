@@ -19,6 +19,7 @@ import {
 } from "@/data/classic-home";
 import { STUDIO } from "@/data/services";
 import overview from "@/data/services/overview";
+import s from "@/components/classic/Classic.module.css";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -34,9 +35,11 @@ export default function HomePage() {
       <ClassicClients {...CLASSIC_CLIENTS} />
       <ClassicSteps steps={CLASSIC_STEPS} />
       <ClassicCases items={CLASSIC_CASES} />
-      <Faq {...overview.faq} />
-      <ClosingCta />
-      <ContactSection {...overview.contact} service="Not sure yet" />
+      <div className={s.closing}>
+        <Faq {...overview.faq} />
+        <ClosingCta />
+        <ContactSection {...overview.contact} service="Not sure yet" />
+      </div>
     </ScrollStage>
   );
 }

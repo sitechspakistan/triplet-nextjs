@@ -80,7 +80,7 @@ export default function ContactForm({ service, brief }) {
           <option value="" disabled>
             Select your budget
           </option>
-          {quotePage.contactBudgets.map((value) => (
+          {quotePage.budgets.map((value) => (
             <option key={value}>{value}</option>
           ))}
         </select>

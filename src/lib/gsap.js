@@ -23,4 +23,17 @@ export const MEDIA = {
   motion: "(prefers-reduced-motion: no-preference)",
 };
 
+/**
+ * Hero headline entrance: each word rises into place from behind a mask.
+ * SplitText's masks fit the line height exactly, which cuts off "g", "y" and the
+ * slant of italic letters, so each one is padded out (negative margins keep the
+ * layout the same). Returns the split so the caller can revert it.
+ */
+export function revealWords(heading) {
+  const split = SplitText.create(heading, { type: "words", mask: "words" });
+  gsap.set(split.masks, { padding: "0.15em 0.2em 0.3em", margin: "-0.15em -0.2em -0.3em" });
+  gsap.from(split.words, { yPercent: 150, duration: 0.9, stagger: 0.04, ease: "power4.out" });
+  return split;
+}
+
 export { gsap, ScrollTrigger, SplitText, useGSAP };

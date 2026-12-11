@@ -7,8 +7,13 @@
 }
 
 .band {
-  padding: clamp(64px, 7vw, 120px) 0;
+  padding: clamp(52px, 5vw, 84px) 0;
   background: #000;
+}
+
+/* Tighter spacing for the shared sections that close the home page. */
+.closing {
+  --band-pad: clamp(52px, 5vw, 84px);
 }
 
 .h2 {
@@ -159,6 +164,8 @@
 
 /* Scrolling "Our clients are backed by" marquee, as on /option-1. */
 .backers {
+  /* Already inside .wrap, so the label needs no page-edge offset. */
+  --edge: 0px;
   margin-top: clamp(32px, 4vw, 56px);
   padding: 24px 0 32px;
   border-top: 1px solid #ffffff14;
@@ -176,12 +183,15 @@
   object-fit: cover;
 }
 
+/* color-scheme matches Vimeo's page: when it differs from ours (dark), Chrome
+   paints the player solid white. The 2px overhang hides half-pixel edges. */
 .loop iframe {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
   border: 0;
+  color-scheme: light;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.6s;

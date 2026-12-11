@@ -11,7 +11,13 @@ const explainer = {
     title: "Explainer videos that don't just explain.",
     accent: "They engage and convert.",
     lead: "Creative Triplet is an animated explainer video company. We script, storyboard and animate custom explainer videos that turn complex products, services and ideas into short stories people understand, remember and act on.",
-    reelLabel: "Explainer showreel",
+    // Looping reel in the hero (Vimeo id + privacy hash).
+    videos: [
+      { id: "1254682580", hash: "36264ea600", title: "SCHS" },
+      { id: "1254683498", hash: "5b0af1bd7d", title: "Thrive" },
+      { id: "1254682581", hash: "57a40395fa", title: "Physics for Food" },
+      { id: "1254690721", hash: "9fd5e6bb43", title: "AEIR" },
+    ],
   },
   what: {
     shape: "bulb",
@@ -104,7 +110,7 @@ const explainer = {
       },
       {
         q: "How long does it take to make an explainer video?",
-        a: "Our standard turnaround is 4 to 6 weeks, from brainstorming to final animation. If you have an urgent deadline, tell us upfront and we will plan the schedule around it.",
+        a: "Our standard turnaround is 3 to 4 weeks, from brainstorming to final animation. If you have an urgent deadline, tell us upfront and we will plan the schedule around it.",
       },
       {
         q: "Do you create custom animated explainer videos?",

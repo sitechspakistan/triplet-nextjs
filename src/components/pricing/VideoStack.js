@@ -15,9 +15,10 @@ const STEP_MS = 3500;
 /**
  * Vertical reel of looping videos: the middle card is sharp and full size,
  * the ones above and below shrink and blur, and every few seconds the column
- * moves up one card. The list is shown twice so the column is always full.
- * Only the middle card and its two neighbours load a Vimeo player; the rest
- * show the saved poster, which keeps the hero light.
+ * moves up one card. The list is shown twice so the column is always full
+ * (needs at least three videos).
+ * Players load two steps before a card reaches the middle, as Vimeo needs a few
+ * seconds to start; cards that have moved past show the saved poster again.
  */
 export default function VideoStack({ videos, label }) {
   const cards = [...videos, ...videos];
@@ -35,11 +36,11 @@ export default function VideoStack({ videos, label }) {
   return (
     <div className={s.stack} role="group" aria-label={label}>
       {cards.map((video, i) => {
-        // Offset from the middle: -3 (leaving at the top) … 0 (middle) … 2 (bottom).
+        // Offset from the middle: -3 (hidden above the top) … 0 (middle) … 2 (bottom).
         let d = (i - active + n) % n;
-        if (d > 2) d -= n;
+        if (d > 2) d = Math.max(d - n, -3);
         const far = Math.abs(d);
-        const entering = d === 2 && n > 5;
+        const entering = d === 2;
 
         return (
           <div
@@ -55,7 +56,7 @@ export default function VideoStack({ videos, label }) {
             }}
             aria-hidden={d !== 0}
           >
-            {far <= 1 ? (
+            {d >= -1 ? (
               <VimeoLoop video={video} title={video.title} sizes="(max-width: 900px) 90vw, 40vw" />
             ) : (
               <div className={s.poster}>

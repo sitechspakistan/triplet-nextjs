@@ -11,7 +11,13 @@ const training = {
     title: "Training videos that make learning fun.",
     accent: "And make it stick.",
     lead: "We turn dry training manuals and yawn-inducing slide decks into animated training videos that educate, engage and inspire action. Your team will actually enjoy learning, and you'll see the difference in how they perform.",
-    reelLabel: "Training showreel",
+    // Looping reel in the hero (Vimeo id + privacy hash).
+    videos: [
+      { id: "1254691561", hash: "0a5f80e74c", title: "Welcome Back to the Office" },
+      { id: "1254692177", hash: "0201574ee3", title: "Master Production Schedule, P&G" },
+      { id: "1254692988", hash: "3817499415", title: "4DX, Bridgestone" },
+      { id: "1254693153", hash: "ca186edd1d", title: "HCPs, J&J" },
+    ],
   },
   what: {
     shape: "book",
@@ -108,7 +114,7 @@ const training = {
       },
       {
         q: "How long does it take to create a training video?",
-        a: "It depends on the scope, but we typically deliver within 4 to 6 weeks. For a series, we'll plan a schedule that releases lessons as they're ready.",
+        a: "It depends on the scope, but we typically deliver within 3 to 4 weeks. For a series, we'll plan a schedule that releases lessons as they're ready.",
       },
       {
         q: "We've never made a training video. Can you guide us?",

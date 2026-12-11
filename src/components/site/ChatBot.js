@@ -146,7 +146,7 @@ const ChatBot = () => {
     setInputValue("");
     setAwaitingInput(false);
 
-    pushUser(val || "—");
+    pushUser(val || "Skipped");
     recordAnswer(currentQ.id, val);
 
     setMessages((prev) => prev.map((m) => (m.questionId === currentQ.id ? { ...m, answered: true } : m)));
@@ -381,7 +381,7 @@ const MessageBubble = ({ msg, onServiceSelect, onQuickReply }) => {
           Thanks for reaching out. Our team will review your details and get back to you within{" "}
           <strong>24 hours</strong>.
         </p>
-        <p className="wb-success-sub">Check your inbox — we may send a quick confirmation email.</p>
+        <p className="wb-success-sub">Check your inbox. We may send a quick confirmation email.</p>
       </div>
     );
   }

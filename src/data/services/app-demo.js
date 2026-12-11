@@ -11,7 +11,13 @@ const appDemo = {
     title: "App demo videos that get downloads.",
     accent: "And keep users coming back.",
     lead: "We turn your app into a short, clear story. Custom scripts, animated UI and real use cases show people what your app does, why it beats the alternatives and how to get started, in under a minute.",
-    reelLabel: "App demo showreel",
+    // Looping reel in the hero (Vimeo id + privacy hash).
+    videos: [
+      { id: "1254687803", hash: "f9434aeb5f", title: "Tou" },
+      { id: "1254683516", hash: "940296efce", title: "Media Scale" },
+      { id: "1254689048", hash: "bccee34458", title: "Lens AI" },
+      { id: "1254689294", hash: "9e345c8351", title: "Cast Magic" },
+    ],
   },
   what: {
     shape: "phone",
@@ -108,7 +114,7 @@ const appDemo = {
       },
       {
         q: "What's the process for creating an app demo video?",
-        a: "We start with a free consultation to understand your goals and your app. Then we write the script and storyboard for your approval. Once you're happy, our team animates, edits and delivers the final video, usually in 4 to 6 weeks.",
+        a: "We start with a free consultation to understand your goals and your app. Then we write the script and storyboard for your approval. Once you're happy, our team animates, edits and delivers the final video, usually in 3 to 4 weeks.",
       },
       {
         q: "I'm not sure which style would work best for my app. Can you help?",

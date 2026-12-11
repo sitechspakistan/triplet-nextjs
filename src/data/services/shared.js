@@ -86,7 +86,7 @@ export const WHY = {
 };
 
 export const PROCESS = {
-  turnaround: "4 to 6 weeks",
+  turnaround: "3 to 4 weeks",
   text: "We handle every step for you. You stay in control at each review, and nothing gets animated until you've signed off.",
   steps: [
     {

@@ -13,9 +13,9 @@ function Cell({ value }) {
     );
   if (value === false)
     return (
-      <span className={s.no} role="img" aria-label="Not included">
-        —
-      </span>
+      <svg className={s.no} viewBox="0 0 24 24" role="img" aria-label="Not included">
+        <path d="M7 7l10 10M17 7L7 17" />
+      </svg>
     );
   return value;
 }

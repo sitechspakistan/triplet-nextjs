@@ -11,7 +11,13 @@ const product = {
     title: "Product videos that don't just show.",
     accent: "They sell, convert and grow.",
     lead: "We turn your product's story into a video that leaves viewers wanting more. Complex features become bite-sized, visual stories that show your product's value clearly, so buyers understand it faster and are ready to take the next step.",
-    reelLabel: "Product showreel",
+    // Looping reel in the hero (Vimeo id + privacy hash).
+    videos: [
+      { id: "1254694986", hash: "55c8ff2adc", title: "Live Care" },
+      { id: "1254695438", hash: "9baeb0f8df", title: "Verisense" },
+      { id: "1254695956", hash: "30c2140397", title: "Backup Brush" },
+      { id: "1254696484", hash: "fdc850562e", title: "Iron Dure" },
+    ],
   },
   what: {
     shape: "cube",
@@ -108,7 +114,7 @@ const product = {
       },
       {
         q: "How long does it take to make a product video?",
-        a: "Our standard turnaround is 4 to 6 weeks, from brainstorming to final animation. If you're working towards a launch date, tell us upfront and we'll plan around it.",
+        a: "Our standard turnaround is 3 to 4 weeks, from brainstorming to final animation. If you're working towards a launch date, tell us upfront and we'll plan around it.",
       },
       {
         q: "How much does a product video cost?",

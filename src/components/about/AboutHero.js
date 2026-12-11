@@ -6,7 +6,7 @@ import Link from "next/link";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
 import ui from "@/components/ui/ui.module.css";
-import { MEDIA, SplitText, gsap, useGSAP } from "@/lib/gsap";
+import { MEDIA, gsap, revealWords, useGSAP } from "@/lib/gsap";
 import { cx } from "@/lib/cx";
 import s from "./About.module.css";
 
@@ -18,8 +18,7 @@ export default function AboutHero({ tags, title, accent, lead, image, stats }) {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MEDIA.motion, () => {
-        const split = SplitText.create(heading.current, { type: "words", mask: "words" });
-        gsap.from(split.words, { yPercent: 110, duration: 0.9, stagger: 0.04, ease: "power4.out" });
+        const split = revealWords(heading.current);
         gsap.from("[data-hero-fade]", {
           y: 24,
           autoAlpha: 0,

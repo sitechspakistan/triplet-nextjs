@@ -16,7 +16,7 @@
 
 /* Calm, unpinned content band. */
 .band {
-  padding: clamp(72px, 7vw + 20px, 160px) 0;
+  padding: var(--band-pad, clamp(72px, 7vw + 20px, 160px)) 0;
 }
 
 .light {

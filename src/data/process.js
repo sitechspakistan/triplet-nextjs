@@ -6,10 +6,10 @@ const processPage = {
   seo: {
     title: "Our Video Production Process | Creative Triplet",
     description:
-      "Sit back and watch your animated video come to life. Our simple, seven-step process takes you from first idea to final frame in 4 to 6 weeks, with your sign-off at every stage.",
+      "Sit back and watch your animated video come to life. Our simple, seven-step process takes you from first idea to final frame in 3 to 4 weeks, with your sign-off at every stage.",
   },
   hero: {
-    tags: ["7 steps", "4 to 6 weeks", "Your sign-off at every stage"],
+    tags: ["7 steps", "3-4 weeks", "Your sign-off at every stage"],
     title: "Sit back and watch your video",
     accent: "come to life.",
     lead: "Making awesome videos doesn't have to be complicated. Our simple, step-by-step process turns your ideas into reality, and keeps you in control from the first call to the final frame.",
@@ -112,7 +112,7 @@ const processPage = {
     },
   ],
   promises: [
-    { value: "4–6", unit: "weeks", label: "from kickoff to final video" },
+    { value: "3-4", unit: "weeks", label: "from kickoff to final video" },
     { value: "7", unit: "check-ins", label: "you approve every stage" },
     { value: "100%", unit: "in-house", label: "no freelancers, no hand-offs" },
   ],
@@ -122,7 +122,7 @@ const processPage = {
     items: [
       {
         q: "How long does the whole process take?",
-        a: "Most videos take 4 to 6 weeks from kickoff to final delivery, depending on length and complexity. If you have a launch date, tell us upfront and we'll plan the schedule around it.",
+        a: "Most videos take 3 to 4 weeks from kickoff to final delivery, depending on length and complexity. If you have a launch date, tell us upfront and we'll plan the schedule around it.",
       },
       {
         q: "How involved do I need to be?",

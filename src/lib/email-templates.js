@@ -1,6 +1,6 @@
 // HTML email templates for form submissions. Email clients ignore most CSS, so
 // these use tables and inline styles only, with a plain-text version of each.
-import { SITE_URL, escapeHtml } from "./mailer";
+import { LOGO_CID, SITE_URL, escapeHtml } from "./mailer";
 
 const BRAND = {
   ink: "#0b0b0b",
@@ -46,7 +46,7 @@ function layout({ preheader, body, footer }) {
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid ${BRAND.line};">
 <tr><td style="background:${BRAND.ink};padding:26px 32px;">
-<a href="${SITE_URL}" style="text-decoration:none;"><img src="${SITE_URL}/images/home/logo.png" width="104" height="50" alt="Creative Triplet" style="display:block;border:0;width:104px;height:auto;color:#ffffff;font-family:${FONT};font-size:20px;font-weight:700;"></a>
+<a href="${SITE_URL}" style="text-decoration:none;"><img src="cid:${LOGO_CID}" width="104" height="50" alt="Creative Triplet" style="display:block;border:0;width:104px;height:auto;color:#ffffff;font-family:${FONT};font-size:20px;font-weight:700;"></a>
 </td></tr>
 <tr><td style="height:4px;line-height:4px;font-size:0;background:linear-gradient(90deg,${BRAND.teal} 0 33%,${BRAND.coral} 33% 66%,${BRAND.orange} 66% 100%);background-color:${BRAND.coral};">&nbsp;</td></tr>
 <tr><td style="padding:36px 32px 32px;font-family:${FONT};font-size:16px;line-height:1.6;color:${BRAND.ink};">

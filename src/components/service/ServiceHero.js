@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
 import ui from "@/components/ui/ui.module.css";
-import { MEDIA, SplitText, gsap, useGSAP } from "@/lib/gsap";
+import { MEDIA, gsap, revealWords, useGSAP } from "@/lib/gsap";
 import { cx } from "@/lib/cx";
-import { BACKERS, SHOWREEL } from "@/data/home";
+import VideoStack from "@/components/pricing/VideoStack";
+import { CLASSIC_HERO } from "@/data/classic-home";
+import { BACKERS } from "@/data/home";
 import Stars from "./Stars";
 import s from "./ServiceHero.module.css";
 
@@ -21,21 +23,34 @@ const logoSize = ({ width, height }) => {
   return { width: w, height: Math.round(w / ratio) };
 };
 
-export default function ServiceHero({ crumbs, tags, title, accent, lead, reelLabel, primary, secondary }) {
-  preload(SHOWREEL.poster, { as: "image", fetchPriority: "high" });
+/**
+ * Hero for /services and each service page. With `videos` the right side is the
+ * looping Vimeo reel; without, it is the animated collage from the home page.
+ * `showTrust` is the strip below with the backers' logos and Clutch rating.
+ */
+export default function ServiceHero({
+  crumbs,
+  tags,
+  title,
+  accent,
+  lead,
+  videos,
+  primary,
+  secondary,
+  showTrust = true,
+}) {
+  if (!videos) preload(CLASSIC_HERO.video.poster, { as: "image", fetchPriority: "high" });
 
   const root = useRef(null);
   const heading = useRef(null);
   const video = useRef(null);
   const frame = useRef(null);
-  const [muted, setMuted] = useState(true);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MEDIA.motion, () => {
-        const split = SplitText.create(heading.current, { type: "words", mask: "words" });
-        gsap.from(split.words, { yPercent: 110, duration: 0.9, stagger: 0.04, ease: "power4.out" });
+        const split = revealWords(heading.current);
         gsap.from("[data-hero-fade]", {
           y: 24,
           autoAlpha: 0,
@@ -65,9 +80,10 @@ export default function ServiceHero({ crumbs, tags, title, accent, lead, reelLab
     { scope: root }
   );
 
-  // Only spend CPU on the showreel while it is on screen.
+  // Only play the collage while it is on screen.
   useEffect(() => {
     const el = video.current;
+    if (!el) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) el.play().catch(() => {});
       else el.pause();
@@ -75,16 +91,6 @@ export default function ServiceHero({ crumbs, tags, title, accent, lead, reelLab
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  const toggleSound = () => {
-    const el = video.current;
-    el.muted = !el.muted;
-    if (!el.muted) {
-      el.currentTime = 0;
-      el.play().catch(() => {});
-    }
-    setMuted(el.muted);
-  };
 
   return (
     <section ref={root} className={s.hero} aria-labelledby="hero-title">
@@ -125,41 +131,41 @@ export default function ServiceHero({ crumbs, tags, title, accent, lead, reelLab
             </div>
           </div>
 
-          <div ref={frame} className={s.video}>
-            <video
-              ref={video}
-              src={SHOWREEL.src}
-              poster={SHOWREEL.poster}
-              aria-label={`Creative Triplet ${reelLabel.toLowerCase()}`}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            />
-            <div className={s.videoBar}>
-              <span>{reelLabel}</span>
-              <Button variant="hot" size="sm" onClick={toggleSound} aria-pressed={!muted}>
-                {muted ? "Play with sound" : "Mute"}
-              </Button>
-            </div>
+          <div ref={frame} className={cx(!videos && s.loop)}>
+            {videos ? (
+              <VideoStack videos={videos} label="Examples of our work" />
+            ) : (
+              <video
+                ref={video}
+                src={CLASSIC_HERO.video.src}
+                poster={CLASSIC_HERO.video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+              />
+            )}
           </div>
         </div>
 
-        <div className={s.trust}>
-          <p>Our clients are backed by</p>
-          <ul className={s.logos}>
-            {BACKERS.map((logo) => (
-              <li key={logo.name}>
-                <Image src={logo.src} alt={logo.name} {...logoSize(logo)} />
-              </li>
-            ))}
-          </ul>
-          <p className={s.rating}>
-            <Stars size={16} />
-            Rated 5.0 on Clutch
-          </p>
-        </div>
+        {showTrust && (
+          <div className={s.trust}>
+            <p>Our clients are backed by</p>
+            <ul className={s.logos}>
+              {BACKERS.map((logo) => (
+                <li key={logo.name}>
+                  <Image src={logo.src} alt={logo.name} {...logoSize(logo)} />
+                </li>
+              ))}
+            </ul>
+            <p className={s.rating}>
+              <Stars size={16} />
+              Rated 5.0 on Clutch
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

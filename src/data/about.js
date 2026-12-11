@@ -83,7 +83,7 @@ const about = {
       },
       {
         q: "How long does it take to create an animated video?",
-        a: "Most videos take 4 to 6 weeks, depending on length and complexity. We'll give you a firm estimate once we understand your project.",
+        a: "Most videos take 3 to 4 weeks, depending on length and complexity. We'll give you a firm estimate once we understand your project.",
       },
       {
         q: "I have a specific style in mind. Can you match it?",

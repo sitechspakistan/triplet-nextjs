@@ -1,9 +1,29 @@
 // Server-only email helpers for the form API routes. Settings come from .env.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import nodemailer from "nodemailer";
 
 const env = (key, fallback = "") => (process.env[key] ?? fallback).trim();
 
 export const SITE_URL = env("SITE_URL", "https://creativetriplet.com").replace(/\/$/, "");
+
+// The logo travels inside each email (templates show it with src="cid:…"), so it
+// doesn't depend on the site's address or on a preview link being public.
+export const LOGO_CID = "logo@creativetriplet";
+let attachments;
+
+function logoAttachment() {
+  if (attachments) return attachments;
+  try {
+    const content = readFileSync(path.join(process.cwd(), "public/images/home/logo.png"));
+    attachments = [{ filename: "creative-triplet.png", content, cid: LOGO_CID, contentDisposition: "inline" }];
+  } catch (error) {
+    // Never lose an enquiry over the logo; the email shows "Creative Triplet" as text instead.
+    console.error("[mailer] Could not read the logo:", error);
+    attachments = [];
+  }
+  return attachments;
+}
 
 let transporter;
 
@@ -43,12 +63,23 @@ function from() {
 export async function sendToTeam({ subject, html, text, replyTo }) {
   const to = list(env("MAIL_TO"));
   if (!to.length) throw new Error("MAIL_TO is not set in .env.");
-  await getTransporter().sendMail({ from: from(), to, cc: list(env("MAIL_CC")), replyTo, subject, html, text });
+  const cc = list(env("MAIL_CC"));
+  await getTransporter().sendMail({
+    from: from(),
+    to,
+    cc,
+    replyTo,
+    subject,
+    html,
+    text,
+    attachments: logoAttachment(),
+  });
 }
 
 /** Auto-reply to the person who filled in the form. Replies go to the studio inbox. */
 export async function sendToVisitor({ to, subject, html, text }) {
-  await getTransporter().sendMail({ from: from(), to, replyTo: list(env("MAIL_TO"))[0], subject, html, text });
+  const replyTo = list(env("MAIL_TO"))[0];
+  await getTransporter().sendMail({ from: from(), to, replyTo, subject, html, text, attachments: logoAttachment() });
 }
 
 export const kitUrl = () => env("KIT_URL");

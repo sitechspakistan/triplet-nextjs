@@ -10,7 +10,6 @@ const overview = {
     title: "Videos that simply grow your business",
     accent: "and your impact.",
     lead: "We craft high-conversion video assets used in million-dollar pitch decks, high-stakes product launches and onboarding flows that drive real adoption, not vanity views.",
-    reelLabel: "Showreel 2026",
   },
   grid: {
     title: "Four ways we",
@@ -50,7 +49,7 @@ const overview = {
       },
       {
         q: "How long does it take to make an animated video?",
-        a: "Most projects take 4 to 6 weeks, depending on length and complexity. We'll give you a firm schedule once we understand your project.",
+        a: "Most projects take 3 to 4 weeks, depending on length and complexity. We'll give you a firm schedule once we understand your project.",
       },
       {
         q: "Can you match a specific style?",

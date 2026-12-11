@@ -120,7 +120,7 @@ export const PROJECTS = {
       image: "/images/option-2/projects/mono-vs-multi-repo.jpg",
     },
     {
-      title: "Zeil – Hero video",
+      title: "Zeil: Hero video",
       tags: ["IT", "VC-backed"],
       id: "1055320580",
       hash: "40a35618ce",

@@ -13,6 +13,10 @@ const nextConfig = {
       { source: "/book-a-metting", destination: "/book-a-meeting", permanent: true },
     ];
   },
+  // The form emails embed the logo, so ship the file with those server functions.
+  outputFileTracingIncludes: {
+    "/api/**": ["./public/images/home/logo.png"],
+  },
   experimental: {
     // Needed for the 404 page now that (legacy) and (redesign) each have their own root layout.
     globalNotFound: true,
