@@ -13,12 +13,11 @@ import HowWeWork from "@/components/option2/HowWeWork";
 import ShowreelChips from "@/components/option2/ShowreelChips";
 import UseCases from "@/components/option2/UseCases";
 import { CLIENTS, COLOR_BACKERS, HERO_CHIPS, HOW_WE_WORK, PROJECTS, USE_CASES } from "@/data/option-2";
+import { NO_INDEX } from "@/lib/seo";
 
 // A second take on the home page, kept alongside the current one for comparison.
-export const metadata = {
-  alternates: { canonical: "/" },
-  robots: { index: false },
-};
+// Never shown in search results.
+export const metadata = { robots: NO_INDEX };
 
 export default function HomeOptionTwo() {
   return (

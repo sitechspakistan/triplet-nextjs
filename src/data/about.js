@@ -2,9 +2,9 @@
 
 const about = {
   seo: {
-    title: "About Us | Creative Triplet",
+    title: "About Our Animated Video Studio | Creative Triplet",
     description:
-      "Creative Triplet is an animated video studio founded in 2016. A 30+ strong team of storytellers making explainer, demo, product and training videos for startups and brands like P&G, Huawei and Microsoft.",
+      "Meet Creative Triplet, an animated video studio founded in 2016. Our team of 30+ creatives makes explainer videos for startups and brands like Microsoft.",
   },
   hero: {
     tags: ["Since 2016", "30+ creatives", "Fort Worth, Texas"],

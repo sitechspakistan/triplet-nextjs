@@ -8,17 +8,23 @@ import ContactSection from "@/components/service/ContactSection";
 import Faq from "@/components/service/Faq";
 import { STUDIO } from "@/data/services";
 import about from "@/data/about";
+import { JsonLd, pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: { absolute: about.seo.title },
-  description: about.seo.description,
-  alternates: { canonical: "/about-us" },
-  openGraph: { title: about.seo.title, description: about.seo.description, url: "/about-us" },
-};
+export const metadata = pageMetadata({ ...about.seo, path: "/about-us" });
 
 export default function AboutPage() {
   return (
     <ScrollStage>
+      <JsonLd
+        data={pageSchema({
+          ...about.seo,
+          path: "/about-us",
+          type: "AboutPage",
+          crumbs: [{ name: "About us", path: "/about-us" }],
+          faq: about.faq.items,
+        })}
+      />
       <AboutHero {...about.hero} stats={about.stats} />
       <AboutStory {...about.story} />
       {/* "One C. Three strokes. Our whole process." (moved here from the home page) */}

@@ -9,12 +9,11 @@ import ClosingCta from "@/components/home/ClosingCta";
 import ScrollStage from "@/components/home/ScrollStage";
 import ContactSection from "@/components/service/ContactSection";
 import overview from "@/data/services/overview";
+import { NO_INDEX } from "@/lib/seo";
 
 // The previous home page, kept for comparison while / shows the classic layout.
-export const metadata = {
-  alternates: { canonical: "/" },
-  robots: { index: false },
-};
+// Never shown in search results.
+export const metadata = { robots: NO_INDEX };
 
 export default function HomeOptionOne() {
   return (

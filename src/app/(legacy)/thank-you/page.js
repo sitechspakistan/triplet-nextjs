@@ -1,4 +1,7 @@
 import React from 'react'
+import { NO_INDEX } from '@/lib/seo'
+
+export const metadata = { title: 'Thank You | Creative Triplet', robots: NO_INDEX }
 
 function page() {
     return (

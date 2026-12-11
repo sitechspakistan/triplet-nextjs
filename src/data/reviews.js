@@ -2,9 +2,9 @@ import { TESTIMONIALS } from "./home";
 
 const reviewsPage = {
   seo: {
-    title: "Client Reviews | Creative Triplet",
+    title: "Creative Triplet Reviews | Rated 5.0 on Clutch",
     description:
-      "Don't just take our word for it. Read verified Clutch reviews from clients about working with Creative Triplet and the impact our animated explainer videos had on their businesses.",
+      "Read verified Clutch reviews from clients of Creative Triplet and see how our animated explainer videos helped their businesses. Rated 5.0 out of 5.",
   },
   hero: {
     tags: ["5.0 on Clutch", "Verified reviews", "Top explainer studio"],

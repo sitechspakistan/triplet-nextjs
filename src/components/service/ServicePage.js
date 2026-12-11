@@ -11,7 +11,7 @@ import ServiceHero from "./ServiceHero";
 import ServiceTypes from "./ServiceTypes";
 import WhatIs from "./WhatIs";
 import WhyUs from "./WhyUs";
-import { JsonLd, serviceSchema } from "./serviceSchema";
+import { JsonLd, serviceSchema } from "@/lib/schema";
 
 /** One service page, built entirely from a SERVICE_PAGES entry. */
 export default function ServicePage({ page }) {
@@ -38,16 +38,4 @@ export default function ServicePage({ page }) {
       </ScrollStage>
     </>
   );
-}
-
-/** Next.js metadata for a service page. */
-export function serviceMetadata(page) {
-  const { title, description } = page.seo;
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: page.path },
-    openGraph: { title, description, url: page.path, type: "website", images: ["/images/home/ldj-frame.webp"] },
-    twitter: { card: "summary_large_image", title, description },
-  };
 }

@@ -8,6 +8,7 @@ import "@/styles/bootstrap.min.css";
 import "@/styles/custom.css";
 import "../tokens.css";
 import { fontVariables } from "@/lib/fonts";
+import Analytics from "@/components/site/Analytics";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 // Chatbot switched off for now; uncomment this and <ChatBot /> below to bring it back.
@@ -16,10 +17,7 @@ import FloatingActions from "@/components/site/FloatingActions";
 import ScrollToTop from "@/components/legacy/ScrollToTop";
 
 export const metadata = {
-  title: "Backed by Top VCs. Loved by Founders. Built by Us.",
-  description:
-    "Creative Triplet is the #1 animated explainer video production company that makes your message unforgettable with videos that drive action",
-  alternates: { canonical: "https://creativetriplet.com/" },
+  title: "Creative Triplet | Animated Explainer Video Company",
   icons: { icon: "/favicon.ico" },
 };
 
@@ -42,6 +40,7 @@ export default function LegacyLayout({ children }) {
         <FloatingActions />
         {/* <ChatBot /> */}
         <ScrollToTop />
+        <Analytics />
 
         <Script src="https://player.vimeo.com/api/player.js" strategy="afterInteractive" />
         <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />

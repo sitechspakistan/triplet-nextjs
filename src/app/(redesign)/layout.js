@@ -2,19 +2,20 @@
 // (legacy), so Next.js does a full page load between the two and the old
 // Bootstrap styles can never leak into the new design.
 import { fontVariables } from "@/lib/fonts";
+import Analytics from "@/components/site/Analytics";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 // Chatbot switched off for now; uncomment this and <ChatBot /> below to bring it back.
 // import ChatBot from "@/components/site/ChatBot";
 import FloatingActions from "@/components/site/FloatingActions";
+import { SITE_URL } from "@/data/services/shared";
 import "../tokens.css";
 import "../globals.css";
 
+// Defaults only; each page sets its own title and description with pageMetadata().
 export const metadata = {
-  metadataBase: new URL("https://creativetriplet.com"),
-  title: "Backed by Top VCs. Loved by Founders. Built by Us.",
-  description:
-    "Creative Triplet is the #1 animated explainer video production company that makes your message unforgettable with videos that drive action",
+  metadataBase: new URL(SITE_URL),
+  title: "Creative Triplet | Animated Explainer Video Company",
   icons: { icon: "/favicon.ico" },
 };
 
@@ -31,6 +32,7 @@ export default function RedesignLayout({ children }) {
         <SiteFooter />
         <FloatingActions />
         {/* <ChatBot /> */}
+        <Analytics />
       </body>
     </html>
   );

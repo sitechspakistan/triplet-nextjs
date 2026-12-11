@@ -3,7 +3,7 @@ const overview = {
   seo: {
     title: "Animated Video Production Services | Creative Triplet",
     description:
-      "Explainer, app demo, product and training videos for startups and growing brands. Custom animated videos that help you raise, sell and scale.",
+      "Explainer, app demo, product and training videos, scripted and animated in-house. Custom video production that helps startups and brands raise, sell and scale.",
   },
   hero: {
     tags: ["Explainer videos", "App demos", "Product videos", "Training videos"],
@@ -21,7 +21,7 @@ const overview = {
     title: "Videos",
     accent: "that did their job.",
     featured: {
-      href: "https://creativetriplet.com/work/ldj-construction-explainer-video/",
+      href: "/work",
       image: "/images/home/ldj-frame.webp",
       alt: "Frame from the LDJ construction explainer video showing a house under construction with planning stages labelled",
       tags: ["Construction", "2D animated explainer", "Character animation"],

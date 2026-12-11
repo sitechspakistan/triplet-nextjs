@@ -20,14 +20,21 @@ import {
 import { STUDIO } from "@/data/services";
 import overview from "@/data/services/overview";
 import s from "@/components/classic/Classic.module.css";
+import { JsonLd, pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  alternates: { canonical: "/" },
+const seo = {
+  title: "Explainer Video Company for Startups & Brands | Creative Triplet",
+  description:
+    "Creative Triplet makes custom animated explainer videos for startups and global brands. Script to final video in 3 to 4 weeks. Rated 5.0 on Clutch.",
 };
+
+export const metadata = pageMetadata({ ...seo, path: "/" });
 
 export default function HomePage() {
   return (
     <ScrollStage>
+      <JsonLd data={pageSchema({ ...seo, path: "/", faq: overview.faq.items })} />
       <ClassicHero {...CLASSIC_HERO} />
       <ClassicUseCases {...CLASSIC_USE_CASES} />
       <Reviews clutchHref={STUDIO.clutch} />

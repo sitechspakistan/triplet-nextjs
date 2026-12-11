@@ -2,9 +2,9 @@ const training = {
   slug: "training-videos",
   name: "Training videos",
   seo: {
-    title: "Animated Training Video Production Company | Creative Triplet",
+    title: "Animated Training Video Production | Creative Triplet",
     description:
-      "Animated training and onboarding videos that make learning engaging and effective. We turn dry manuals and slide decks into short lessons your team finishes and remembers.",
+      "Animated training and onboarding videos your team will finish and remember. We turn dry manuals and slide decks into short, engaging lessons.",
   },
   hero: {
     tags: ["Employee training", "Onboarding", "Microlearning", "Custom, never templates"],

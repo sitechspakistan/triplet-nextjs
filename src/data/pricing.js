@@ -2,9 +2,9 @@
 // emails only, so nothing in the site navigation links here.
 
 export const SEO = {
-  title: "Explainer Video Cost: $497 per Video or Plans from $1,499/mo | Creative Triplet",
+  title: "Explainer Video Cost: From $497 | Creative Triplet",
   description:
-    "What does an explainer video cost? At Creative Triplet a single video is $497, or get 4 to 25 videos a month on a plan from $1,499/mo. Script, storyboard, voiceover and revisions included.",
+    "How much does an explainer video cost? One video is $497, or get 4 to 25 a month on plans from $1,499. Script, storyboard, voiceover and revisions included.",
 };
 
 export const HERO = {

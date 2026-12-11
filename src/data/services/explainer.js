@@ -2,9 +2,9 @@ const explainer = {
   slug: "explainer-videos",
   name: "Explainer videos",
   seo: {
-    title: "Animated Explainer Video Company | Creative Triplet",
+    title: "Animated Explainer Video Services | Creative Triplet",
     description:
-      "Custom animated explainer videos for SaaS, startups and growing brands. We script, storyboard and animate short videos that make complex products easy to understand.",
+      "Custom animated explainer videos for SaaS, startups and growing brands. We script, storyboard and animate videos that make complex products easy to grasp.",
   },
   hero: {
     tags: ["2D animation", "Motion graphics", "Character animation", "Custom, never templates"],
@@ -77,7 +77,7 @@ const explainer = {
     title: "Explainer videos",
     accent: "that did their job.",
     featured: {
-      href: "https://creativetriplet.com/work/ldj-construction-explainer-video/",
+      href: "/work",
       image: "/images/home/ldj-frame.webp",
       alt: "Frame from the LDJ construction explainer video showing a house under construction with planning stages labelled",
       tags: ["Construction", "2D animated explainer", "Character animation"],

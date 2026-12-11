@@ -20,30 +20,33 @@ import {
   TERMS,
   VERSUS,
 } from "@/data/pricing";
+import { JsonLd, pageSchema, pricingSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+
+const PATH = "/explainer-video-cost";
 
 // Email landing page: deliberately not linked from the site navigation.
-export const metadata = {
-  title: { absolute: SEO.title },
-  description: SEO.description,
-  alternates: { canonical: "/explainer-video-cost" },
-  openGraph: { title: SEO.title, description: SEO.description, url: "/explainer-video-cost" },
-};
+export const metadata = pageMetadata({ ...SEO, path: PATH });
 
-// FAQ rich results for the pricing questions.
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.items.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
+const schema = pageSchema({
+  ...SEO,
+  path: PATH,
+  crumbs: [{ name: "Explainer video cost", path: PATH }],
+  faq: FAQ.items,
+  extra: [
+    pricingSchema({
+      path: PATH,
+      description: SEO.description,
+      plans: PLANS,
+      singlePrice: Number(SINGLE.price.replace(/\D/g, "")),
+    }),
+  ],
+});
 
 export default function ExplainerVideoCostPage() {
   return (
     <ScrollStage>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={schema} />
       <PricingHero {...HERO} />
       <Plans plans={PLANS} annualMonths={ANNUAL_MONTHS} enterprise={ENTERPRISE} terms={TERMS} single={SINGLE} />
       <ComparePlans plans={PLANS} rows={COMPARE} />

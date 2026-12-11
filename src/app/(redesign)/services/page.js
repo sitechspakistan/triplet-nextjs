@@ -9,19 +9,26 @@ import ServiceHero from "@/components/service/ServiceHero";
 import WhyUs from "@/components/service/WhyUs";
 import { PROCESS, RESULTS, SERVICE_LINKS, STUDIO, WHY } from "@/data/services";
 import overview from "@/data/services/overview";
+import { JsonLd, pageSchema, serviceListSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: { absolute: overview.seo.title },
-  description: overview.seo.description,
-  alternates: { canonical: "/services" },
-  openGraph: { title: overview.seo.title, description: overview.seo.description, url: "/services" },
-};
+export const metadata = pageMetadata({ ...overview.seo, path: "/services" });
 
 export default function ServicesPage() {
   const { hero, grid, cases, faq, contact } = overview;
 
   return (
     <ScrollStage>
+      <JsonLd
+        data={pageSchema({
+          ...overview.seo,
+          path: "/services",
+          type: "CollectionPage",
+          crumbs: [{ name: "Services", path: "/services" }],
+          faq: faq.items,
+          extra: [serviceListSchema(SERVICE_LINKS)],
+        })}
+      />
       <ServiceHero
         {...hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}

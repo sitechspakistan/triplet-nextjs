@@ -1,8 +1,8 @@
 const quotePage = {
   seo: {
-    title: "Get a Quote | Creative Triplet",
+    title: "Get a Free Explainer Video Quote | Creative Triplet",
     description:
-      "In need of video? Our production team can answer your questions and create a custom plan that fits your needs. We'll even write a script for your video, for free.",
+      "Tell us about your video and budget and get a custom quote within one business day, plus a free script. It takes under a minute, with no commitment.",
   },
   hero: {
     title: "In need of video?",

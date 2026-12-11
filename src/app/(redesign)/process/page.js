@@ -7,19 +7,24 @@ import ContactSection from "@/components/service/ContactSection";
 import Faq from "@/components/service/Faq";
 import { STUDIO } from "@/data/services";
 import processPage from "@/data/process";
+import { JsonLd, pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: { absolute: processPage.seo.title },
-  description: processPage.seo.description,
-  alternates: { canonical: "/process" },
-  openGraph: { title: processPage.seo.title, description: processPage.seo.description, url: "/process" },
-};
+export const metadata = pageMetadata({ ...processPage.seo, path: "/process" });
 
 export default function ProcessPage() {
   const { hero, steps, promises, faq, contact } = processPage;
 
   return (
     <ScrollStage>
+      <JsonLd
+        data={pageSchema({
+          ...processPage.seo,
+          path: "/process",
+          crumbs: [{ name: "Process", path: "/process" }],
+          faq: faq.items,
+        })}
+      />
       <ProcessHero {...hero} steps={steps} />
       <ProcessTimeline steps={steps} />
       <ProcessPromises items={promises} />

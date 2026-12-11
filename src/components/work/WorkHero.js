@@ -1,32 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
+import VimeoLoop from "@/components/classic/VimeoLoop";
 import QuoteButton from "@/components/site/QuoteButton";
 import ui from "@/components/ui/ui.module.css";
-import { CLASSIC_HERO } from "@/data/classic-home";
 import { MEDIA, gsap, revealWords, useGSAP } from "@/lib/gsap";
 import { cx } from "@/lib/cx";
 import s from "./Work.module.css";
 
-/** Title, stats and the home page hero animation, looping silently. */
-export default function WorkHero({ tags, title, accent, lead, stats }) {
+/** Title, stats and the showreel, looping silently. */
+export default function WorkHero({ tags, title, accent, lead, stats, video }) {
   const root = useRef(null);
   const heading = useRef(null);
-  const reel = useRef(null);
-
-  // Only play the animation while it is on screen.
-  useEffect(() => {
-    const el = reel.current;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) el.play().catch(() => {});
-      else el.pause();
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   useGSAP(
     () => {
@@ -96,17 +84,7 @@ export default function WorkHero({ tags, title, accent, lead, stats }) {
           </div>
 
           <div className={s.reelLoop} data-reel>
-            <video
-              ref={reel}
-              src={CLASSIC_HERO.video.src}
-              poster={CLASSIC_HERO.video.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
+            <VimeoLoop video={video} title={video.title} sizes="(max-width: 900px) 100vw, 50vw" />
           </div>
         </div>
 

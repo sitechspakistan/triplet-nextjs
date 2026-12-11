@@ -3,17 +3,24 @@ import ui from "@/components/ui/ui.module.css";
 import CalendlyEmbed from "@/components/booking/CalendlyEmbed";
 import { cx } from "@/lib/cx";
 import s from "@/components/booking/Booking.module.css";
+import { JsonLd, pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Book a Meeting | Creative Triplet",
+const PATH = "/book-a-meeting";
+const seo = {
+  title: "Book a Free Video Consultation | Creative Triplet",
   description:
     "Pick a time for a free call with Creative Triplet. We'll talk through your product, your audience and the video that will explain it best.",
-  alternates: { canonical: "/book-a-meeting" },
 };
+
+export const metadata = pageMetadata({ ...seo, path: PATH });
 
 export default function BookAMeetingPage() {
   return (
     <section className={cx(ui.band, s.booking)} aria-labelledby="booking-title">
+      <JsonLd
+        data={pageSchema({ ...seo, path: PATH, type: "ContactPage", crumbs: [{ name: "Book a meeting", path: PATH }] })}
+      />
       <div className={ui.wrap}>
         <header className={s.head}>
           <h1 id="booking-title">

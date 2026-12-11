@@ -53,14 +53,11 @@
   margin: 24px 0 32px;
 }
 
-/* The home page hero animation. Its black background blends into the page. */
-.reelLoop video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  mix-blend-mode: lighten;
+/* The showreel card */
+.reelLoop {
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 20px;
 }
 
 .play {

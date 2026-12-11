@@ -1,7 +1,8 @@
 // Content shared by every service page. Page-specific copy lives next to this
 // file (explainer.js, app-demo.js, ...) and is merged in by index.js.
 
-export const SITE_URL = "https://creativetriplet.com";
+// The live address, with "www": the bare domain redirects here.
+export const SITE_URL = "https://www.creativetriplet.com";
 
 export const STUDIO = {
   email: "info@creativetriplet.com",

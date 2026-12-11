@@ -5,10 +5,20 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // The portfolio moved from /portfolio to /work; keep old links and search results working.
+  // Addresses from the old site; keep its links and search results working.
   async redirects() {
     return [
-      { source: "/portfolio", destination: "/work", permanent: true },
+      { source: "/portfolio/:path*", destination: "/work", permanent: true },
+      { source: "/portfolio-category/:path*", destination: "/work", permanent: true },
+      { source: "/type/:path*", destination: "/work", permanent: true },
+      { source: "/work/:slug", destination: "/work", permanent: true },
+      // Service pages used to sit at the top level.
+      {
+        source: "/:slug(explainer-videos|app-demo-videos|product-videos|training-videos)",
+        destination: "/services/:slug",
+        permanent: true,
+      },
+      { source: "/homepage", destination: "/", permanent: true },
       // The booking page moved from the misspelled /book-a-metting.
       { source: "/book-a-metting", destination: "/book-a-meeting", permanent: true },
     ];

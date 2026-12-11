@@ -6,19 +6,19 @@ import ReviewQuotes from "@/components/reviews/ReviewQuotes";
 import ReviewsHero from "@/components/reviews/ReviewsHero";
 import ContactSection from "@/components/service/ContactSection";
 import reviewsPage from "@/data/reviews";
+import { JsonLd, pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: { absolute: reviewsPage.seo.title },
-  description: reviewsPage.seo.description,
-  alternates: { canonical: "/reviews" },
-  openGraph: { title: reviewsPage.seo.title, description: reviewsPage.seo.description, url: "/reviews" },
-};
+export const metadata = pageMetadata({ ...reviewsPage.seo, path: "/reviews" });
 
 export default function ReviewsPage() {
   const { hero, quotes, clutch, contact } = reviewsPage;
 
   return (
     <ScrollStage>
+      <JsonLd
+        data={pageSchema({ ...reviewsPage.seo, path: "/reviews", crumbs: [{ name: "Reviews", path: "/reviews" }] })}
+      />
       <ReviewsHero {...hero} />
       <ReviewQuotes {...quotes} />
       {/* <CaseStudies /> */}

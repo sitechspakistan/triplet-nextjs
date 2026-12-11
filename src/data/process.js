@@ -4,9 +4,9 @@ const img = (name, alt) => ({ src: `/images/process/${name}.png`, alt });
 
 const processPage = {
   seo: {
-    title: "Our Video Production Process | Creative Triplet",
+    title: "Explainer Video Production Process | Creative Triplet",
     description:
-      "Sit back and watch your animated video come to life. Our simple, seven-step process takes you from first idea to final frame in 3 to 4 weeks, with your sign-off at every stage.",
+      "See how we make an animated video in seven steps, from first idea to final frame in 3 to 4 weeks, with your sign-off on the script, storyboard and design.",
   },
   hero: {
     tags: ["7 steps", "3-4 weeks", "Your sign-off at every stage"],

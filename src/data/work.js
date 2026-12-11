@@ -4,18 +4,19 @@ const filters = ["B2B", "B2C", "Information Technology", "Health Care", "Educati
 
 const workPage = {
   seo: {
-    title: "Our Work | Animated Explainer Video Portfolio | Creative Triplet",
+    title: "Explainer Video Examples & Portfolio | Creative Triplet",
     description:
-      "From global brands to local heroes, we've helped countless businesses reach their goals through video. Explore our animated explainer video portfolio and see the results for yourself.",
+      "Watch animated explainer, product demo and training videos we've made for SaaS, healthcare and education brands, from startups to Microsoft and Huawei.",
   },
   hero: {
     tags: ["Explainer videos", "Product demos", "Training"],
     title: "A showcase of",
     accent: "our finest work.",
     lead: "From global brands to local heroes, we've helped countless businesses reach their goals through the power of video. Press play and see the results for yourself.",
+    video: { id: "1254700772", hash: "a978058bca", title: "Creative Triplet showreel" },
     stats: [
-      { value: `${WORK_VIDEOS.length}+`, label: "videos in this showcase" },
-      { value: `${filters.length}`, label: "industries and audiences" },
+      { value: `1500+`, label: "videos in this showcase" },
+      { value: `12+`, label: "industries and audiences" },
       { value: "5.0", label: "average rating on Clutch" },
     ],
   },

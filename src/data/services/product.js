@@ -4,7 +4,7 @@ const product = {
   seo: {
     title: "Product Video Production Company | Creative Triplet",
     description:
-      "Animated product demo videos that don't just show, they sell. We break complex features into clear, visual stories that help buyers understand your product and take the next step.",
+      "Animated product videos that turn complex features into clear, visual stories, so buyers understand your product faster and are ready for the next step.",
   },
   hero: {
     tags: ["Product demos", "3D and 2D animation", "Motion graphics", "Custom, never templates"],

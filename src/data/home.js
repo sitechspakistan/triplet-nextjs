@@ -134,7 +134,7 @@ export const CASES = [
     accent: "var(--orange)",
     image: "/images/home/ldj-frame.webp",
     alt: "LDJ explainer frame: illustrated house frame with planning stages",
-    href: "https://creativetriplet.com/work/ldj-construction-explainer-video/",
+    href: "/work",
   },
   {
     client: "BillionToOne",

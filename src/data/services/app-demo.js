@@ -2,9 +2,9 @@ const appDemo = {
   slug: "app-demo-videos",
   name: "App demo videos",
   seo: {
-    title: "App Demo Video Production Company | Creative Triplet",
+    title: "App Demo Video Production | Creative Triplet",
     description:
-      "Animated app demo videos that show what your app does in under a minute. Custom scripts, UI animation and walkthroughs that turn store visitors into active users.",
+      "Animated app demo videos that show what your app does in under a minute. Custom scripts and UI animation that turn store visitors into active users.",
   },
   hero: {
     tags: ["UI animation", "App walkthroughs", "App Store previews", "Custom, never templates"],

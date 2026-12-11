@@ -2,6 +2,7 @@
 // 404 page renders its own <html>. Enabled by experimental.globalNotFound.
 import { fontVariables } from "@/lib/fonts";
 import Button from "@/components/ui/Button";
+import Analytics from "@/components/site/Analytics";
 import SiteHeader from "@/components/site/SiteHeader";
 // Chatbot switched off for now; uncomment this and <ChatBot /> below to bring it back.
 // import ChatBot from "@/components/site/ChatBot";
@@ -30,6 +31,7 @@ export default function GlobalNotFound() {
         </main>
         <FloatingActions />
         {/* <ChatBot /> */}
+        <Analytics />
       </body>
     </html>
   );

@@ -7,19 +7,24 @@ import WorkGallery from "@/components/work/WorkGallery";
 import WorkHero from "@/components/work/WorkHero";
 import { STUDIO } from "@/data/services";
 import workPage from "@/data/work";
+import { JsonLd, pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: { absolute: workPage.seo.title },
-  description: workPage.seo.description,
-  alternates: { canonical: "/work" },
-  openGraph: { title: workPage.seo.title, description: workPage.seo.description, url: "/work" },
-};
+export const metadata = pageMetadata({ ...workPage.seo, path: "/work" });
 
 export default function WorkPage() {
   const { hero, gallery, contact } = workPage;
 
   return (
     <ScrollStage>
+      <JsonLd
+        data={pageSchema({
+          ...workPage.seo,
+          path: "/work",
+          type: "CollectionPage",
+          crumbs: [{ name: "Work", path: "/work" }],
+        })}
+      />
       <WorkHero {...hero} />
       <WorkGallery {...gallery} />
       {/* <CaseStudies /> */}
