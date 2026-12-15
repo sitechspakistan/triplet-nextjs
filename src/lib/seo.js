@@ -25,7 +25,8 @@ export const INDEXED_PATHS = [
 export const NO_INDEX = { index: false, follow: false };
 
 /** Next.js metadata for a page: title, description, canonical address and share cards. */
-export function pageMetadata({ title, description, path }) {
+export function pageMetadata({ title, description, path, image }) {
+  const share = image ? { url: image, alt: title } : SHARE_IMAGE;
   return {
     metadataBase: new URL(SITE_URL),
     title: { absolute: title },
@@ -38,8 +39,8 @@ export function pageMetadata({ title, description, path }) {
       title,
       description,
       url: path,
-      images: [SHARE_IMAGE],
+      images: [share],
     },
-    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE.url] },
+    twitter: { card: "summary_large_image", title, description, images: [share.url] },
   };
 }

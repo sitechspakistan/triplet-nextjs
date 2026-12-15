@@ -5,7 +5,7 @@ import { cx } from "@/lib/cx";
 import s from "./Faq.module.css";
 
 /** Native <details> accordion: works without JavaScript and is searchable with Ctrl+F. */
-export default function Faq({ title, accent, items }) {
+export default function Faq({ title, accent, items, cta = { href: "#contact", label: "Book a session" } }) {
   return (
     <section id="faq" className={ui.band} aria-labelledby="faq-title">
       <div className={cx(ui.wrap, s.grid)}>
@@ -15,8 +15,8 @@ export default function Faq({ title, accent, items }) {
           </h2>
           <p className={s.note}>Can&apos;t find what you&apos;re looking for? Ask us in a free creative session.</p>
           <div className={s.cta}>
-            <Button href="#contact" variant="hot">
-              Book a session
+            <Button href={cta.href} variant="hot">
+              {cta.label}
             </Button>
           </div>
         </div>

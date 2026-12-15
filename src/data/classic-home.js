@@ -155,11 +155,12 @@ export const CLASSIC_CASES = [
     title: "Schoox: $8.5M raised; Vista-backed to Scale Enterprise Learning",
     text: "Produced an explainer showing how Schoox powers AI-driven skills mapping, microlearning, and analytics for global frontline teams.",
     results: [
-      "3,500+ clients across 135+ countries",
+      "3,500+ clients across 135 countries",
       "25% YoY customer growth across frontline industries",
-      "$8.5M+ raised, backed by Vista Equity Partners",
+      "About $8.5M raised, plus investment from Vista Equity Partners",
     ],
-    cta: "Let’s Talk",
+    cta: "Read the case study",
+    href: "/work/schoox-saas-explainer-videos",
     video: { id: "1098292166", hash: "e7a6dfbf56" },
   },
   {

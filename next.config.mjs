@@ -11,7 +11,6 @@ const nextConfig = {
       { source: "/portfolio/:path*", destination: "/work", permanent: true },
       { source: "/portfolio-category/:path*", destination: "/work", permanent: true },
       { source: "/type/:path*", destination: "/work", permanent: true },
-      { source: "/work/:slug", destination: "/work", permanent: true },
       // Service pages used to sit at the top level.
       {
         source: "/:slug(explainer-videos|app-demo-videos|product-videos|training-videos)",
