@@ -1,6 +1,35 @@
-// Every video in the portfolio, in the order they appear. `id` (and `hash` for unlisted videos) are Vimeo ids.
+// Every video in the portfolio, in the order they appear. `id` (and `hash` for unlisted videos) are Vimeo ids;
+// YouTube videos set `youtube` to the YouTube id instead (keep `id` unique).
 // Most videos have no title yet; add one as `title` and it shows on the card and in the player.
 const WORK_VIDEOS = [
+  {
+    id: "yt-F9e3KkzDl1w",
+    youtube: "F9e3KkzDl1w",
+    title: "Novi Basin Intelligence",
+    tags: ["B2B", "Information Technology"],
+    image: "/images/work/youtube/F9e3KkzDl1w.jpg",
+  },
+  {
+    id: "yt-3RUKnSGWtsw",
+    youtube: "3RUKnSGWtsw",
+    title: "Cast Magic",
+    tags: ["B2C", "Information Technology"],
+    image: "/images/work/youtube/3RUKnSGWtsw.jpg",
+  },
+  {
+    id: "yt-0pgHU513eBA",
+    youtube: "0pgHU513eBA",
+    title: "MAJC",
+    tags: ["B2C"],
+    image: "/images/work/youtube/0pgHU513eBA.jpg",
+  },
+  {
+    id: "yt-hbuWVTVHYgM",
+    youtube: "hbuWVTVHYgM",
+    title: "Marnix AI",
+    tags: ["B2B", "Information Technology"],
+    image: "/images/work/youtube/hbuWVTVHYgM.jpg",
+  },
   {
     id: "602215167",
     hash: "01d057ba98",

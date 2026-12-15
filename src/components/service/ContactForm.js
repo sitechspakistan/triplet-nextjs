@@ -12,10 +12,19 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Off-screen "website" field that only bots fill in; the API ignores those submissions.
 const HONEYPOT = { position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 };
 
-/** Quote request form. Posts to /api/contact, which emails the studio and auto-replies to the visitor. */
+const { kinds } = quotePage;
+
+/**
+ * Quote request form. Posts to /api/contact, which emails the studio and auto-replies to the visitor.
+ * "Video type" comes first: AI-assisted shows the plans in place of budgets, and
+ * Custom adds a "Video" choice before the usual budget ranges (see quotePage.kinds).
+ */
 export default function ContactForm({ service, brief }) {
   // idle | invalid | sending | sent | failed
   const [status, setStatus] = useState("idle");
+  const [kindValue, setKindValue] = useState(kinds[0].value);
+  const kind = kinds.find((k) => k.value === kindValue);
+  const budgets = kind.budgets ?? quotePage.budgets;
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -25,6 +34,7 @@ export default function ContactForm({ service, brief }) {
     const missing = [
       !data.name.trim() && "name",
       !EMAIL_PATTERN.test(data.email) && "email",
+      kind.videos && !data.video && "video",
       !data.budget && "budget",
     ].filter(Boolean);
     if (missing.length) {
@@ -75,12 +85,34 @@ export default function ContactForm({ service, brief }) {
         <input name="phone" type="tel" autoComplete="tel" />
       </label>
       <label>
-        Budget
-        <select name="budget" required defaultValue="" aria-invalid={invalid}>
+        Video type
+        <select name="kind" value={kindValue} onChange={(e) => setKindValue(e.target.value)}>
+          {kinds.map(({ value }) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+      </label>
+      {kind.videos && (
+        <label>
+          Video
+          <select name="video" required defaultValue="" aria-invalid={invalid}>
+            <option value="" disabled>
+              Select a video
+            </option>
+            {kind.videos.map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {/* Keyed by the video type so the choice resets when the options change. */}
+      <label className={cx(!kind.videos && s.full)}>
+        {kind.budgets ? "Plan" : "Budget"}
+        <select key={kindValue} name="budget" required defaultValue="" aria-invalid={invalid}>
           <option value="" disabled>
-            Select your budget
+            {kind.budgets ? "Select a plan" : "Select your budget"}
           </option>
-          {quotePage.budgets.map((value) => (
+          {budgets.map((value) => (
             <option key={value}>{value}</option>
           ))}
         </select>
@@ -92,7 +124,8 @@ export default function ContactForm({ service, brief }) {
 
       {invalid && (
         <p className={cx(s.full, s.note)} role="alert">
-          Please add your name, a valid work email and your budget.
+          Please add your name, a valid work email{kind.videos ? ", the video" : ""} and your{" "}
+          {kind.budgets ? "plan" : "budget"}.
         </p>
       )}
 

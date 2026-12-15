@@ -22,7 +22,7 @@ export const CLASSIC_USE_CASES = {
     },
     {
       title: "Product Demos",
-      text: "Show how it works. Fast. These 60–90 second walkthroughs close the gap between discovery and sign-up, no hand-holding required.",
+      text: "Show how it works. Fast. These walkthroughs of up to 60 seconds close the gap between discovery and sign-up, no hand-holding required.",
       video: { id: "1098292166", hash: "e7a6dfbf56" },
     },
     {
@@ -32,7 +32,7 @@ export const CLASSIC_USE_CASES = {
     },
     {
       title: "Platform Workflows",
-      text: "Data-heavy? AI-powered? B2B enterprise? We visualize complex workflows clearly so your prospects “get it” in under 90 seconds.",
+      text: "Data-heavy? AI-powered? B2B enterprise? We visualize complex workflows clearly so your prospects “get it” in under 60 seconds.",
       video: { id: "1098286335", hash: "64b067f8f8" },
     },
     {

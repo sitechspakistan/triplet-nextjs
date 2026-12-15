@@ -280,6 +280,38 @@
   line-height: 1.35;
 }
 
+/* AI-assisted or Custom: two wide tiles above the video tiles. */
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.subChoice {
+  margin-top: 22px;
+  animation: subIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.subLabel {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@keyframes subIn {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subChoice {
+    animation: none;
+  }
+}
+
 /* Budget pills */
 .budgets {
   display: flex;
@@ -608,7 +640,8 @@
 }
 
 @media (max-width: 520px) {
-  .fields {
+  .fields,
+  .kinds {
     grid-template-columns: 1fr;
   }
 

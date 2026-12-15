@@ -1,3 +1,5 @@
+import { PLANS } from "./pricing";
+
 const quotePage = {
   seo: {
     title: "Get a Free Explainer Video Quote | Creative Triplet",
@@ -28,6 +30,28 @@ const quotePage = {
   ],
   // Used by this page's form and the contact form at the bottom of pages.
   budgets: ["$1,500 – $3,000", "$3,000 – $5,000", "$5,000 – $7,000", "$7,000 – $10,000", "$10,000+", "Not sure yet"],
+  // Every form asks for one of these first. AI-assisted lists the monthly plans
+  // in place of budgets; Custom asks which video, then uses the budgets above.
+  kinds: [
+    {
+      value: "AI-assisted videos",
+      icon: "spark",
+      tone: "teal",
+      text: "Brand-aligned videos on a monthly plan, delivered fast",
+      budgets: [
+        ...PLANS.map(({ name, price }) => `${name} · $${price.toLocaleString("en-US")}/mo`),
+        "Single video · $497",
+        "Not sure yet",
+      ],
+    },
+    {
+      value: "Custom videos",
+      icon: "frame",
+      tone: "coral",
+      text: "Designed and animated from scratch, with bespoke art direction",
+      videos: ["Explainer video", "Brand video", "Training video", "Product video", "App demo video", "Not sure"],
+    },
+  ],
 };
 
 export default quotePage;

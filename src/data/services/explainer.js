@@ -24,7 +24,7 @@ const explainer = {
     title: "What is an",
     accent: "explainer video?",
     definition:
-      "An explainer video is a short animated video that shows what your product, service or idea does and why it matters. It turns a complex message into a simple story, usually in 60 to 90 seconds, so people understand it quickly and know what to do next.",
+      "An explainer video is a short animated video that shows what your product, service or idea does and why it matters. It turns a complex message into a simple story, usually in 60 seconds or less, so people understand it quickly and know what to do next.",
     text: "Explainer videos are one of the most effective marketing tools for simplifying complex messages, engaging your audience early, and converting them into customers. On a homepage, in a sales deck or inside your product, a good one does the explaining for you, every time.",
   },
   types: {
@@ -102,11 +102,11 @@ const explainer = {
     items: [
       {
         q: "What is an explainer video?",
-        a: "An explainer video is a short animated video that shows what a product, service or idea does and why it matters. It turns a complex message into a simple story, usually in 60 to 90 seconds, so people understand it quickly and know what to do next.",
+        a: "An explainer video is a short animated video that shows what a product, service or idea does and why it matters. It turns a complex message into a simple story, usually in 60 seconds or less, so people understand it quickly and know what to do next.",
       },
       {
         q: "How long should an explainer video be?",
-        a: "Most explainer videos work best at 60 to 90 seconds. Investor and vision-led videos can run longer when the story needs it. We recommend a length once we understand your audience and where the video will live.",
+        a: "Most explainer videos work best at up to 60 seconds. Investor and vision-led videos can run longer when the story needs it. We recommend a length once we understand your audience and where the video will live.",
       },
       {
         q: "How long does it take to make an explainer video?",

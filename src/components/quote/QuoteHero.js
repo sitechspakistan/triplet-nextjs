@@ -13,7 +13,7 @@ import s from "./Quote.module.css";
 const STAR = "M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z";
 
 /** Intro and "what happens next" on the left, the quote form on the right. */
-export default function QuoteHero({ title, accent, lead, next, types, budgets }) {
+export default function QuoteHero({ title, accent, lead, next, kinds, types, budgets }) {
   const root = useRef(null);
   const heading = useRef(null);
 
@@ -64,7 +64,7 @@ export default function QuoteHero({ title, accent, lead, next, types, budgets })
         </div>
 
         <div className={s.formCol} data-quote-card>
-          <QuoteForm types={types} budgets={budgets} />
+          <QuoteForm kinds={kinds} types={types} budgets={budgets} />
         </div>
 
         <div className={s.more}>

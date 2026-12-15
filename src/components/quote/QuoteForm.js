@@ -40,15 +40,19 @@ function Field({ label, optional, wide, multiline, ...props }) {
 }
 
 /**
- * Lead capture card in three short steps: video type, budget and brief, then
- * contact details. Posts to /api/contact, then goes to the thank-you page.
+ * Lead capture card in three short steps:
+ *  1. video type: AI-assisted, or Custom plus which video,
+ *  2. plan (AI-assisted) or budget (Custom), and the brief,
+ *  3. contact details.
+ * Posts to /api/contact, then goes to the thank-you page.
  */
-export default function QuoteForm({ types, budgets }) {
+export default function QuoteForm({ kinds, types, budgets }) {
   const router = useRouter();
   const heading = useRef(null);
   const advance = useRef(null);
   const touched = useRef(false);
   const [step, setStep] = useState(0);
+  const [kindValue, setKindValue] = useState(kinds[0].value);
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
@@ -68,6 +72,21 @@ export default function QuoteForm({ types, budgets }) {
     setStep(to);
   }
 
+  const kind = kinds.find((k) => k.value === kindValue);
+  const isCustom = Boolean(kind.videos);
+  const options = kind.budgets ?? budgets;
+  const budgetWord = isCustom ? "budget" : "plan";
+  // Custom videos also need to know which video; AI-assisted can go straight on.
+  const ready = !isCustom || Boolean(service);
+
+  function pickKind(value) {
+    setKindValue(value);
+    // Plans and budget ranges differ, so start that choice again.
+    setService("");
+    setBudget("");
+    setStatus("idle");
+  }
+
   function pickType(value) {
     setService(value);
     // A short pause so the tick is seen before the next step slides in.
@@ -77,7 +96,7 @@ export default function QuoteForm({ types, budgets }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (step === 0) return service && go(1);
+    if (step === 0) return ready && go(1);
     if (step === 1) {
       if (!budget) return setStatus("noBudget");
       if (!message.trim()) {
@@ -105,7 +124,8 @@ export default function QuoteForm({ types, budgets }) {
           name,
           email,
           phone,
-          service,
+          kind: kindValue,
+          video: isCustom ? service : "",
           budget,
           message: message.trim(),
           source: "Get a quote page",
@@ -172,15 +192,15 @@ export default function QuoteForm({ types, budgets }) {
               <legend ref={heading} tabIndex={-1}>
                 What kind of video do you need?
               </legend>
-              <div className={s.types}>
-                {types.map(({ value, icon, tone, text }) => (
+              <div className={s.kinds}>
+                {kinds.map(({ value, icon, tone, text }) => (
                   <label key={value} className={s.type} style={{ "--tone": TONES[tone] }}>
                     <input
                       type="radio"
-                      name="service"
+                      name="kind"
                       value={value}
-                      checked={service === value}
-                      onChange={() => pickType(value)}
+                      checked={kindValue === value}
+                      onChange={() => pickKind(value)}
                     />
                     <span className={s.tick} aria-hidden="true">
                       ✓
@@ -193,6 +213,32 @@ export default function QuoteForm({ types, budgets }) {
                   </label>
                 ))}
               </div>
+              {isCustom && (
+                <div className={s.subChoice}>
+                  <p className={s.subLabel}>Which video?</p>
+                  <div className={s.types}>
+                    {types.map(({ value, icon, tone, text }) => (
+                      <label key={value} className={s.type} style={{ "--tone": TONES[tone] }}>
+                        <input
+                          type="radio"
+                          name="service"
+                          value={value}
+                          checked={service === value}
+                          onChange={() => pickType(value)}
+                        />
+                        <span className={s.tick} aria-hidden="true">
+                          ✓
+                        </span>
+                        <span className={s.typeIcon}>
+                          <Icon name={icon} tone={tone} />
+                        </span>
+                        <b>{value}</b>
+                        <small>{text}</small>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
             </fieldset>
           )}
 
@@ -200,10 +246,10 @@ export default function QuoteForm({ types, budgets }) {
             <>
               <fieldset>
                 <legend ref={heading} tabIndex={-1}>
-                  What budget do you have in mind?
+                  {isCustom ? "What budget do you have in mind?" : "Which plan suits you?"}
                 </legend>
                 <div className={s.budgets}>
-                  {budgets.map((value) => (
+                  {options.map((value) => (
                     <label key={value} className={s.budget}>
                       <input
                         type="radio"
@@ -222,7 +268,7 @@ export default function QuoteForm({ types, budgets }) {
               </fieldset>
               {status === "noBudget" && (
                 <p className={s.alert} role="alert">
-                  Please pick a budget range to continue.
+                  Please pick a {isCustom ? "budget range" : "plan"} to continue.
                 </p>
               )}
               <Field
@@ -274,8 +320,8 @@ export default function QuoteForm({ types, budgets }) {
         </div>
 
         <div className={s.actions}>
-          <button type="submit" className={s.cta} disabled={!service || status === "sending"}>
-            <FlipText>{step === 0 && !service ? "Pick a video type to continue" : cta}</FlipText>
+          <button type="submit" className={s.cta} disabled={!ready || status === "sending"}>
+            <FlipText>{step === 0 && !ready ? "Pick a video to continue" : cta}</FlipText>
             <Arrow />
           </button>
           {step > 0 && (
@@ -295,11 +341,16 @@ export default function QuoteForm({ types, budgets }) {
         {step > 0 && (
           <div className={s.picked}>
             <span>Your choices:</span>
-            <button type="button" onClick={() => go(0)} aria-label={`Video type: ${service}. Change`}>
-              <FlipText>{service}</FlipText>
+            <button type="button" onClick={() => go(0)} aria-label={`Video type: ${kindValue}. Change`}>
+              <FlipText>{kindValue}</FlipText>
             </button>
+            {isCustom && service && (
+              <button type="button" onClick={() => go(0)} aria-label={`Video: ${service}. Change`}>
+                <FlipText>{service}</FlipText>
+              </button>
+            )}
             {budget && step > 1 && (
-              <button type="button" onClick={() => go(1)} aria-label={`Budget: ${budget}. Change`}>
+              <button type="button" onClick={() => go(1)} aria-label={`${budgetWord}: ${budget}. Change`}>
                 <FlipText>{budget}</FlipText>
               </button>
             )}

@@ -36,21 +36,30 @@ export async function POST(req) {
     email,
     phone: clean(body.phone, 40),
     budget,
+    kind: clean(body.kind, 80),
+    video: clean(body.video, 80),
     service: clean(body.service, 120),
     message: clean(body.message, 5000),
     source: clean(body.source, 80) || "Contact form",
     page: clean(body.page, 300),
   };
 
+  // What the enquiry is about, for the subject line.
+  const topic = data.service || data.video || data.kind;
+
   const team = teamEmail({
-    title: `${data.name}${data.service ? ` · ${data.service}` : ""}`,
+    title: `${data.name}${topic ? ` · ${topic}` : ""}`,
     intro: `${data.name} sent a quote request from the ${data.source.toLowerCase()}.`,
     fields: [
       ["Name", data.name],
       ["Email", data.email],
       ["Phone", data.phone],
-      ["Interested in", data.service],
-      ["Budget", data.budget],
+      // Only rows the form actually sent: the page's service, the video type and,
+      // for custom videos, which video.
+      ...(data.service ? [["Interested in", data.service]] : []),
+      ...(data.kind ? [["Video type", data.kind]] : []),
+      ...(data.video ? [["Video", data.video]] : []),
+      [data.kind.startsWith("AI") ? "Plan" : "Budget", data.budget],
     ],
     long: { label: "Brief", value: data.message },
     replyEmail: data.email,
@@ -63,7 +72,7 @@ export async function POST(req) {
 
   try {
     await sendToTeam({
-      subject: `New enquiry: ${data.name}${data.service ? ` (${data.service})` : ""}`,
+      subject: `New enquiry: ${data.name}${topic ? ` (${topic})` : ""}`,
       replyTo: { name: data.name, address: data.email },
       ...team,
     });

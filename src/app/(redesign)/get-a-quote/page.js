@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({ ...quotePage.seo, path: "/get-a-quote" });
 
 export default function GetAQuotePage() {
-  const { hero, types, budgets } = quotePage;
+  const { hero, kinds, types, budgets } = quotePage;
 
   return (
     <ScrollStage>
@@ -21,7 +21,7 @@ export default function GetAQuotePage() {
           crumbs: [{ name: "Get a quote", path: "/get-a-quote" }],
         })}
       />
-      <QuoteHero {...hero} types={types} budgets={budgets} />
+      <QuoteHero {...hero} kinds={kinds} types={types} budgets={budgets} />
       <Reviews clutchHref={STUDIO.clutch} />
     </ScrollStage>
   );

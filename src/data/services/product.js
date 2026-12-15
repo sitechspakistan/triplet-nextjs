@@ -7,7 +7,7 @@ const product = {
       "Animated product videos that turn complex features into clear, visual stories, so buyers understand your product faster and are ready for the next step.",
   },
   hero: {
-    tags: ["Product demos", "3D and 2D animation", "Motion graphics", "Custom, never templates"],
+    tags: ["Product demos", "2D animation", "Motion graphics", "Custom, never templates"],
     title: "Product videos that don't just show.",
     accent: "They sell, convert and grow.",
     lead: "We turn your product's story into a video that leaves viewers wanting more. Complex features become bite-sized, visual stories that show your product's value clearly, so buyers understand it faster and are ready to take the next step.",

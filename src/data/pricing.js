@@ -35,7 +35,7 @@ export const ANNUAL_MONTHS = 10;
 export const PLANS = [
   {
     id: "launch",
-    name: "Launch",
+    name: "Create",
     tone: "teal",
     who: "For seed-stage startups and small teams putting out regular video for the first time.",
     price: 1499,
@@ -51,7 +51,7 @@ export const PLANS = [
   },
   {
     id: "growth",
-    name: "Growth",
+    name: "Amplify",
     tone: "coral",
     popular: true,
     who: "For SaaS and B2B teams shipping features, campaigns and onboarding every month.",
@@ -70,18 +70,20 @@ export const PLANS = [
   },
   {
     id: "scale",
-    name: "Scale",
+    name: "Expand",
     tone: "orange",
     who: "For scale-ups and marketing teams running always-on ads and launches in several markets.",
     price: 7499,
     summary: "25 videos a month · 24 hours",
     features: [
       "25 video credits every month",
-      "Delivered in 24 hours, priority queue",
-      "10 languages included",
-      "Everything in Growth",
-      "3D hero explainers available",
-      "Monthly creative strategy call",
+      "Everything included in Amplify",
+      "Priority production with 24-hour Essential video delivery",
+      "Up to 10 languages included",
+      "Exclusive access to Product Launch Video Kits",
+      "Access to premium custom animation",
+      "Monthly creative strategy session",
+      "Dedicated creative support for ongoing campaigns",
     ],
   },
 ];
@@ -111,7 +113,7 @@ export const SINGLE = {
   points: ["Up to 60 seconds", "Delivered in 48 hours", "2 rounds of revisions"],
 };
 
-// Rows for the plan comparison table: [label, launch, growth, scale].
+// Rows for the plan comparison table: [label, Create, Amplify, Expand].
 // `true` renders a tick, `false` a dash.
 export const COMPARE = [
   ["Price per month", "$1,499", "$3,499", "$7,499"],
@@ -123,7 +125,8 @@ export const COMPARE = [
   ["AI avatar of your founder", "Add-on", true, true],
   ["Release notes → update videos", false, true, true],
   ["Custom 2D hero explainers", false, true, true],
-  ["3D hero explainers", false, false, true],
+  ["Product Launch Video Kits", false, false, true],
+  ["Dedicated campaign support", false, false, true],
   ["Creative director", "Shared", "Dedicated", "Dedicated"],
   ["Shared Slack channel", false, true, true],
   ["Monthly strategy call", false, false, true],
@@ -136,27 +139,27 @@ export const CREDITS = {
   items: [
     {
       credits: 1,
-      title: "Any video up to 90 seconds",
-      text: "Explainer, product demo, feature update, ad or onboarding clip.",
+      title: "Essential Video",
+      text: "Brand-aligned videos up to 60 seconds. Ideal for product demos, feature updates, ads and onboarding.",
       tone: "teal",
     },
     {
       credits: 4,
-      title: "Custom 2D hero explainer",
-      text: "Bespoke illustration and character animation. Growth and Scale.",
+      title: "Custom 2D Hero Explainer",
+      text: "Bespoke visual direction, original illustrations and handcrafted animation. Amplify and Expand.",
       tone: "coral",
     },
     {
       credits: 8,
-      title: "3D hero explainer",
-      text: "Modelled, lit and rendered in full 3D. Scale only.",
+      title: "Product Launch Video Kit",
+      text: "A flagship product video, promotional cutdowns and animated website assets. Expand only.",
       tone: "orange",
     },
   ],
   addOns: [
     { label: "Extra credit", price: "$375" },
     { label: "Extra language", price: "$99 per video" },
-    { label: "AI avatar setup on Launch", price: "$500 one-time" },
+    { label: "AI avatar setup on Create", price: "$500 one-time" },
   ],
 };
 
@@ -165,7 +168,7 @@ export const VERSUS = {
   accent: "freelancers and agencies.",
   columns: ["Creative Triplet", "Freelancers", "Traditional agency"],
   rows: [
-    ["Price per video", "$300–$375 on a plan (up to 90s) · $497 single (up to 60s)", "$500–$5,000", "$5,000–$50,000+"],
+    ["Price per video", "$300–$375 on a plan · $497 single (up to 60s each)", "$500–$5,000", "$5,000–$50,000+"],
     ["Turnaround", "24 hours to 5 business days", "1–3 weeks", "4–10 weeks"],
     ["Script, storyboard, voiceover", "Included", "Often extra", "Included"],
     ["Human creative review", "Every video", "Depends on the seller", "Yes"],
@@ -178,20 +181,28 @@ export const FAQ = {
   accent: "questions.",
   items: [
     {
+      q: "What's the difference between Essential and Custom videos?",
+      a: "Essential videos use our streamlined, AI-assisted production workflow to deliver brand-aligned content efficiently. Custom videos are designed and animated from scratch, with bespoke art direction, original illustrations and greater creative flexibility.",
+    },
+    {
+      q: "What's included in the Product Launch Video Kit?",
+      a: "The kit includes one premium 60 second product video, 3 promotional cutdowns for social media and ads, and 3 animated GIFs or website assets. We handle everything from creative direction and scriptwriting to custom design, animation and sound design. Available for 8 credits on the Expand plan.",
+    },
+    {
       q: "How much does an explainer video cost?",
-      a: "A single AI-assisted explainer video up to 60 seconds is $497, delivered in 48 hours. For ongoing video, our plans are Launch ($1,499/mo for 4 videos), Growth ($3,499/mo for 10 videos in 48 hours) and Scale ($7,499/mo for 25 videos), which works out at $300–$375 per video. Script, storyboard, voiceover and revisions are always included, and a creative director reviews every video. By comparison, freelancers usually charge $500–$5,000 per video and traditional agencies $5,000–$50,000 or more.",
+      a: "A single AI-assisted explainer video up to 60 seconds is $497, delivered in 48 hours. For ongoing video, our plans are Create ($1,499/mo for 4 videos), Amplify ($3,499/mo for 10 videos in 48 hours) and Expand ($7,499/mo for 25 videos), which works out at $300–$375 per video. Script, storyboard, voiceover and revisions are always included, and a creative director reviews every video. By comparison, freelancers usually charge $500–$5,000 per video and traditional agencies $5,000–$50,000 or more.",
     },
     {
       q: "What is a video credit?",
-      a: "One credit buys one finished video up to 90 seconds: an explainer, product demo, feature update, ad or onboarding clip. Bigger pieces use more credits: a custom 2D hero explainer is 4 credits and a 3D hero explainer is 8.",
+      a: "One credit buys one finished video up to 60 seconds: an explainer, product demo, feature update, ad or onboarding clip. Bigger pieces use more credits: a custom 2D hero explainer is 4 credits and a Product Launch Video Kit is 8.",
     },
     {
       q: "How fast will I get my videos?",
-      a: "5 business days on Launch, 48 hours on Growth and 24 hours on Scale, counted from when we have your request and anything it needs. Hero explainers take longer, and we agree the delivery date with you up front.",
+      a: "5 business days on Create, 48 hours on Amplify and 24 hours on Expand, counted from when we have your request and anything it needs. Hero explainers take longer, and we agree the delivery date with you up front.",
     },
     {
       q: "Is this just AI video?",
-      a: "No. AI speeds up the groundwork, such as script drafts, storyboards, animation and voice, which is what keeps the price low and the turnaround fast. Every video is still directed and approved by our in-house creative team, and custom 2D and 3D hero explainers are animated by hand.",
+      a: "No. AI speeds up the groundwork, such as script drafts, storyboards, animation and voice, which is what keeps the price low and the turnaround fast. Every video is still directed and approved by our in-house creative team, and custom 2D hero explainers are animated by hand.",
     },
     {
       q: "Can I cancel?",
@@ -207,7 +218,7 @@ export const FAQ = {
     },
     {
       q: "Do you still make custom explainer videos?",
-      a: "Yes, as part of a plan. Custom 2D hero explainers (4 credits) are available on Growth and Scale, and 3D hero explainers (8 credits) on Scale.",
+      a: "Yes, as part of a plan. Custom 2D hero explainers (4 credits) are available on Amplify and Expand, and Product Launch Video Kits (8 credits) on Expand.",
     },
     {
       q: "Who owns the videos?",

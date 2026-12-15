@@ -135,9 +135,12 @@ ${steps
 const firstName = (name) => escapeHtml((name || "").trim().split(/\s+/)[0] || "there");
 
 /** "Thanks for your interest" reply to a quote or contact request. */
-export function quoteAutoReply({ name, service, message }) {
+export function quoteAutoReply({ name, service, kind, video, budget, message }) {
   const summary = [
     service && `<strong>Interested in:</strong> ${escapeHtml(service)}`,
+    kind && `<strong>Video type:</strong> ${escapeHtml(kind)}`,
+    video && `<strong>Video:</strong> ${escapeHtml(video)}`,
+    budget && `<strong>${kind?.startsWith("AI") ? "Plan" : "Budget"}:</strong> ${escapeHtml(budget)}`,
     message && `<strong>Your brief:</strong><br>${multiline(message)}`,
   ]
     .filter(Boolean)
