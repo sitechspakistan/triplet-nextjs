@@ -45,8 +45,8 @@ function layout({ preheader, body, footer }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${BRAND.paper};">
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid ${BRAND.line};">
-<tr><td style="background:${BRAND.ink};padding:26px 32px;">
-<a href="${SITE_URL}" style="text-decoration:none;"><img src="cid:${LOGO_CID}" width="104" height="50" alt="Creative Triplet" style="display:block;border:0;width:104px;height:auto;color:#ffffff;font-family:${FONT};font-size:20px;font-weight:700;"></a>
+<tr><td style="background:${BRAND.ink};padding:16px 22px;">
+<a href="${SITE_URL}" style="text-decoration:none;"><img src="cid:${LOGO_CID}" width="120" height="66" alt="Creative Triplet" style="display:block;border:0;width:120px;height:66px;color:#ffffff;background:${BRAND.ink};border-radius:12px;font-family:${FONT};font-size:20px;font-weight:700;"></a>
 </td></tr>
 <tr><td style="height:4px;line-height:4px;font-size:0;background:linear-gradient(90deg,${BRAND.teal} 0 33%,${BRAND.coral} 33% 66%,${BRAND.orange} 66% 100%);background-color:${BRAND.coral};">&nbsp;</td></tr>
 <tr><td style="padding:36px 32px 32px;font-family:${FONT};font-size:16px;line-height:1.6;color:${BRAND.ink};">
@@ -135,9 +135,8 @@ ${steps
 const firstName = (name) => escapeHtml((name || "").trim().split(/\s+/)[0] || "there");
 
 /** "Thanks for your interest" reply to a quote or contact request. */
-export function quoteAutoReply({ name, service, kind, video, budget, message }) {
+export function quoteAutoReply({ name, kind, video, budget, message }) {
   const summary = [
-    service && `<strong>Interested in:</strong> ${escapeHtml(service)}`,
     kind && `<strong>Video type:</strong> ${escapeHtml(kind)}`,
     video && `<strong>Video:</strong> ${escapeHtml(video)}`,
     budget && `<strong>${kind?.startsWith("AI") ? "Plan" : "Budget"}:</strong> ${escapeHtml(budget)}`,

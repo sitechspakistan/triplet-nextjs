@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
 import { TONES } from "@/components/service/Icon";
@@ -14,17 +13,6 @@ export default function PricingHero({ tag, title, accent, lead, videos, answer }
   return (
     <section className={s.hero} aria-labelledby="pricing-title">
       <div className={ui.wrap}>
-        <nav className={s.crumbs} aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <span aria-current="page">Pricing</span>
-            </li>
-          </ol>
-        </nav>
-
         <div className={s.heroGrid}>
           <div className={s.heroCopy}>
             <p className={ui.tag}>{tag}</p>
@@ -37,7 +25,7 @@ export default function PricingHero({ tag, title, accent, lead, videos, answer }
             <p className={cx(ui.lead, s.heroLead)}>{lead}</p>
             <div className={ui.btnRow}>
               <Button href="#contact" variant="hot">
-                Get 3 free concepts
+                Get my video started
               </Button>
               <Button href="#plans">See the plans</Button>
             </div>

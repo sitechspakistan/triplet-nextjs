@@ -24,7 +24,7 @@ const nextConfig = {
   },
   // The form emails embed the logo, so ship the file with those server functions.
   outputFileTracingIncludes: {
-    "/api/**": ["./public/images/home/logo.png"],
+    "/api/**": ["./public/images/email-logo.png"],
   },
   experimental: {
     // Needed for the 404 page now that (legacy) and (redesign) each have their own root layout.

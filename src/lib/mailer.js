@@ -15,7 +15,7 @@ let attachments;
 function logoAttachment() {
   if (attachments) return attachments;
   try {
-    const content = readFileSync(path.join(process.cwd(), "public/images/home/logo.png"));
+    const content = readFileSync(path.join(process.cwd(), "public/images/email-logo.png"));
     attachments = [{ filename: "creative-triplet.png", content, cid: LOGO_CID, contentDisposition: "inline" }];
   } catch (error) {
     // Never lose an enquiry over the logo; the email shows "Creative Triplet" as text instead.

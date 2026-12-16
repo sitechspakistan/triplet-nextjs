@@ -45,7 +45,7 @@ export async function POST(req) {
   };
 
   // What the enquiry is about, for the subject line.
-  const topic = data.service || data.video || data.kind;
+  const topic = (data.service !== "Not sure yet" && data.service) || data.video || data.kind;
 
   const team = teamEmail({
     title: `${data.name}${topic ? ` · ${topic}` : ""}`,
@@ -56,7 +56,7 @@ export async function POST(req) {
       ["Phone", data.phone],
       // Only rows the form actually sent: the page's service, the video type and,
       // for custom videos, which video.
-      ...(data.service ? [["Interested in", data.service]] : []),
+      ...(data.service && data.service !== "Not sure yet" ? [["Interested in", data.service]] : []),
       ...(data.kind ? [["Video type", data.kind]] : []),
       ...(data.video ? [["Video", data.video]] : []),
       [data.kind.startsWith("AI") ? "Plan" : "Budget", data.budget],

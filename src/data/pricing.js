@@ -8,8 +8,8 @@ export const SEO = {
 };
 
 export const HERO = {
-  tag: "Video on subscription",
-  title: "Tell us idea.",
+  tag: "On-demand video production",
+  title: "Tell us your idea.",
   accent: "Watch it in 48 hours.",
   lead: "Order a single video for $497, or keep fresh video coming every month on a plan from $1,499. Every video is directed and signed off by our in-house creative team.",
   // Looping reel on the right of the hero (Vimeo id + privacy hash).
@@ -214,7 +214,7 @@ export const FAQ = {
     },
     {
       q: "Can I try you before subscribing?",
-      a: "Yes, in two ways. Ask for 3 free video concepts for your product, each in the style that suits it, sent by email within 24 hours. Or order a single video up to 60 seconds for $497, delivered in 48 hours.",
+      a: "Yes. Order a single video up to 60 seconds for $497, delivered in 48 hours, before you commit to a plan.",
     },
     {
       q: "Do you still make custom explainer videos?",
@@ -228,7 +228,9 @@ export const FAQ = {
 };
 
 export const CONTACT = {
-  title: "Get your 3",
-  accent: "free concepts.",
-  text: "Tell us about your product and who it's for. Within 24 hours we'll email three video concepts, each in the style that fits it best, with no obligation to buy.",
+  title: "Let's",
+  accent: "ship it.",
+  text: "Tell us about your product and who it's for. Within one business day we'll reply with ideas, the right plan for you and next steps.",
+  // Plays on the left of the form, in place of the social links.
+  video: { id: "1255640393", hash: "4c4ad54bed", title: "SaaS showreel by Creative Triplet" },
 };

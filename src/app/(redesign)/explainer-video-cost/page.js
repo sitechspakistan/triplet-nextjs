@@ -54,11 +54,7 @@ export default function ExplainerVideoCostPage() {
       <Versus {...VERSUS} />
       <Reviews clutchHref={STUDIO.clutch} />
       <Faq {...FAQ} />
-      <ContactSection
-        {...CONTACT}
-        brief="Tell us about your product and who it's for"
-        service="Free concepts (pricing page)"
-      />
+      <ContactSection {...CONTACT} brief="Tell us about your product and who it's for" />
     </ScrollStage>
   );
 }
