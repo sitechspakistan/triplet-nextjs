@@ -18,16 +18,54 @@
   margin: 16px auto 0;
 }
 
-.calendly {
-  min-width: 320px;
-  height: 700px;
+/* Cal.com calendar (CalEmbed.js). It sizes its own height once loaded; the
+   minimum height keeps the page from jumping while it does. */
+.calendar {
+  position: relative;
+  min-height: 640px;
+  padding: clamp(8px, 1.5vw, 20px);
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: 20px;
-  background: #000;
+  background: var(--ink-2);
+}
+
+.embed {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff26;
+  border-top-color: var(--coral);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
 }
 
 @media (max-width: 640px) {
-  .calendly {
-    height: 1000px;
+  .calendar {
+    min-height: 560px;
+    padding: 0;
   }
 }

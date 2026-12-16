@@ -1,6 +1,6 @@
 import Accent from "@/components/ui/Accent";
 import ui from "@/components/ui/ui.module.css";
-import CalendlyEmbed from "@/components/booking/CalendlyEmbed";
+import CalEmbed from "@/components/booking/CalEmbed";
 import { cx } from "@/lib/cx";
 import s from "@/components/booking/Booking.module.css";
 import { JsonLd, pageSchema } from "@/lib/schema";
@@ -31,7 +31,7 @@ export default function BookAMeetingPage() {
             that will get them there.
           </p>
         </header>
-        <CalendlyEmbed url="https://calendly.com/creativetriplet" />
+        <CalEmbed link="creativetriplet/30min" />
       </div>
     </section>
   );
