@@ -18,16 +18,13 @@
   margin: 16px auto 0;
 }
 
-/* Cal.com calendar (CalEmbed.js). It sizes its own height once loaded; the
-   minimum height keeps the page from jumping while it does. */
+/* Cal.com calendar (CalEmbed.js). Cal.com draws its own bordered, centred
+   box, so this wrapper adds no frame of its own (no doubled borders or empty
+   side space). It sizes its own height once loaded; the minimum height keeps
+   the page from jumping while it does. */
 .calendar {
   position: relative;
   min-height: 640px;
-  padding: clamp(8px, 1.5vw, 20px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--ink-2);
 }
 
 .embed {
@@ -66,6 +63,5 @@
 @media (max-width: 640px) {
   .calendar {
     min-height: 560px;
-    padding: 0;
   }
 }
