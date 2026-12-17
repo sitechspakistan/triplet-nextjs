@@ -1,15 +1,13 @@
 import ScrollStage from "@/components/home/ScrollStage";
-import Reviews from "@/components/home/Reviews";
+import ClientLogos from "@/components/pricing/ClientLogos";
 import Plans from "@/components/pricing/Plans";
-import DetailsModal from "@/components/pricing/DetailsModal";
 import Portfolio from "@/components/pricing/Portfolio";
-import { ComparePlansTable, VersusTable } from "@/components/pricing/PricingDetails";
 import PricingHero from "@/components/pricing/PricingHero";
 import ContactSection from "@/components/service/ContactSection";
 import Faq from "@/components/service/Faq";
-import { STUDIO } from "@/data/services";
 import {
   ANNUAL_MONTHS,
+  CLIENTS,
   COMPARE,
   CONTACT,
   ENTERPRISE,
@@ -23,12 +21,12 @@ import {
   VERSUS,
 } from "@/data/pricing";
 import { JsonLd, pageSchema, pricingSchema } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { NO_INDEX, pageMetadata } from "@/lib/seo";
 
 const PATH = "/explainer-video-cost";
 
-// Email landing page: deliberately not linked from the site navigation.
-export const metadata = pageMetadata({ ...SEO, path: PATH });
+// Email landing page: left out of the site navigation, sitemap.xml and search results.
+export const metadata = { ...pageMetadata({ ...SEO, path: PATH }), robots: NO_INDEX };
 
 const schema = pageSchema({
   ...SEO,
@@ -51,19 +49,17 @@ export default function ExplainerVideoCostPage() {
       <JsonLd data={schema} />
       <PricingHero {...HERO} />
       <Portfolio {...PORTFOLIO} />
-      <Plans plans={PLANS} annualMonths={ANNUAL_MONTHS} enterprise={ENTERPRISE} terms={TERMS} single={SINGLE}>
-        <DetailsModal label="Compare the plans" title="Compare the plans">
-          <ComparePlansTable plans={PLANS} rows={COMPARE} />
-        </DetailsModal>
-        <DetailsModal label="How we compare to freelancers and agencies" title={`${VERSUS.title} ${VERSUS.accent}`}>
-          <VersusTable {...VERSUS} />
-        </DetailsModal>
-      </Plans>
+      <Plans
+        plans={PLANS}
+        annualMonths={ANNUAL_MONTHS}
+        single={SINGLE}
+        details={{ compare: COMPARE, versus: VERSUS, enterprise: ENTERPRISE, terms: TERMS }}
+      />
+      <ClientLogos {...CLIENTS} />
       {/* "What one credit gets you", hidden for now:
       <Credits {...CREDITS} /> */}
-      <Reviews clutchHref={STUDIO.clutch} />
       <Faq {...FAQ} cta={{ href: "/book-a-meeting", label: "Book a session" }} />
-      <ContactSection {...CONTACT} brief="Tell us about your product and who it's for" />
+      <ContactSection {...CONTACT} clutch brief="Tell us about your product and who it's for" />
     </ScrollStage>
   );
 }

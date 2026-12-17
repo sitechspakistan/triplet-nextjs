@@ -10,30 +10,29 @@
   align-items: start;
 }
 
+.rating {
+  display: grid;
+  justify-items: start;
+}
+
+.stars {
+  margin: 16px 0 20px;
+}
+
 /* Centred beside the quotes, horizontally and vertically. */
 .side {
   align-self: center;
-  display: grid;
   justify-items: center;
   text-align: center;
 }
 
-.stars {
-  display: flex;
+.side .badges {
   justify-content: center;
-  gap: 6px;
-  margin: 16px 0 20px;
-}
-
-.stars svg {
-  width: 30px;
-  height: 30px;
 }
 
 .badges {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   align-items: center;
 }

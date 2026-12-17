@@ -19,9 +19,14 @@ export async function POST(req) {
   const name = clean(body.name, 120);
   const email = clean(body.email, 254);
   const budget = clean(body.budget, 80);
-  if (!name || !isEmail(email) || !budget) {
+  // Landing pages without prices don't ask for a budget.
+  const needsBudget = body.source !== "Landing page form";
+  if (!name || !isEmail(email) || (needsBudget && !budget)) {
     return Response.json(
-      { success: false, error: "Please add your name, a valid email and your budget." },
+      {
+        success: false,
+        error: `Please add your name${needsBudget ? ", a valid email and your budget" : " and a valid email"}.`,
+      },
       { status: 400 }
     );
   }
@@ -59,7 +64,7 @@ export async function POST(req) {
       ...(data.service && data.service !== "Not sure yet" ? [["Interested in", data.service]] : []),
       ...(data.kind ? [["Video type", data.kind]] : []),
       ...(data.video ? [["Video", data.video]] : []),
-      [data.kind.startsWith("AI") ? "Plan" : "Budget", data.budget],
+      ...(data.budget ? [[data.kind.startsWith("AI") ? "Plan" : "Budget", data.budget]] : []),
     ],
     long: { label: "Brief", value: data.message },
     replyEmail: data.email,

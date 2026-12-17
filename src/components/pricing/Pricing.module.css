@@ -647,24 +647,32 @@
 
 .tile {
   position: relative;
-  display: block;
   width: 100%;
-  min-height: 0;
-  aspect-ratio: 16 / 10;
-  padding: 0;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 0;
   border-radius: 20px;
   background: #e9e8e4;
   box-shadow: 0 1px 2px #0b0b0b14;
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
   isolation: isolate;
   transition:
     translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.5s;
+}
+
+/* The whole tile is the play button, laid over the picture or video. */
+.tileHit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tileHit:focus-visible {
+  outline: none;
 }
 
 /* The large tile fills the height of the two rows beside it. */
@@ -680,230 +688,145 @@
   transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Shade at the bottom for the caption; deepens on hover. */
+/* The looping showreel covers the large tile without black bars. */
+.tile .showreel {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.tile .showreel iframe {
+  inset: 50% auto auto 50%;
+  width: auto;
+  min-width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+
+/* Shade that fades in with the play button; the showreel has neither. */
 .tile::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, #0b0b0bd9 100%);
-  opacity: 0.85;
-  transition: opacity 0.5s;
+  background: linear-gradient(transparent 45%, #000c);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.tile:has(.showreel)::after {
+  content: none;
 }
 
 .tile:hover,
-.tile:focus-visible {
+.tile:has(:focus-visible) {
   translate: 0 -6px;
   box-shadow: 0 40px 70px -40px #0b0b0b8c;
 }
 
 .tile:hover img,
-.tile:focus-visible img {
+.tile:has(:focus-visible) img {
   scale: 1.06;
 }
 
 .tile:hover::after,
-.tile:focus-visible::after {
+.tile:has(:focus-visible)::after {
   opacity: 1;
 }
 
-.tile:focus-visible {
+.tile:has(:focus-visible) {
   outline: 3px solid var(--coral);
   outline-offset: 4px;
 }
 
-/* Type chip: white with a dot in the video's brand colour. */
-.chip {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px 6px 10px;
-  border-radius: 999px;
-  background: #ffffffeb;
-  backdrop-filter: blur(8px);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.chip::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--tone);
-}
-
-.tileInfo {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 18px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.tileText {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-
-.tileText b {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* The one-liner shows on hover on the small tiles, always on the large one. */
-.tileText span {
-  display: -webkit-box;
-  overflow: hidden;
-  color: #ffffffd9;
-  font-size: 14px;
-  line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  max-height: 0;
-  opacity: 0;
-  transition:
-    max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s;
-}
-
-.tile:hover .tileText span,
-.tile:focus-visible .tileText span,
-.feature .tileText span {
-  max-height: 3em;
-  opacity: 1;
-}
-
-.feature .tileInfo {
-  right: clamp(18px, 2vw, 28px);
-  bottom: clamp(18px, 2vw, 28px);
-  left: clamp(20px, 2.2vw, 32px);
-}
-
-.feature .chip {
-  top: clamp(16px, 1.6vw, 22px);
-  left: clamp(16px, 1.6vw, 22px);
-}
-
-.feature .tileText b {
-  font-size: clamp(22px, 2vw, 32px);
-  letter-spacing: -0.02em;
-}
-
-.feature .tileText span {
-  max-width: 30em;
-  font-size: 16px;
-}
-
-/* Play button: white, turning coral and growing on hover. */
+/* Same play button as the cards on /work: appears in the middle on hover. */
 .tilePlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: grid;
-  flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 8px 24px -8px #0b0b0b99;
+  background: var(--coral);
+  opacity: 0;
+  scale: 0.6;
+  translate: -50% -50%;
   transition:
-    scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
-    background-color 0.3s;
-}
-
-.feature .tilePlay {
-  width: clamp(56px, 5vw, 76px);
-  height: clamp(56px, 5vw, 76px);
+    scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.3s;
 }
 
 .tilePlay svg {
   width: 40%;
   margin-left: 6%;
-  fill: var(--ink);
-  transition: fill 0.3s;
-}
-
-.tile:hover .tilePlay,
-.tile:focus-visible .tilePlay {
-  background: var(--coral);
-  scale: 1.12;
-}
-
-.tile:hover .tilePlay svg,
-.tile:focus-visible .tilePlay svg {
   fill: #fff;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.tile:hover .tilePlay,
+.tile:has(:focus-visible) .tilePlay {
+  opacity: 1;
+  scale: 1;
 }
 
-/* Buttons that open the plan comparisons in a pop-up */
-.details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: clamp(32px, 3vw, 48px);
+/* Touch screens have no hover, so the button always shows, a little smaller. */
+@media (hover: none) {
+  .tile::after {
+    opacity: 1;
+  }
+  .tilePlay {
+    width: 52px;
+    height: 52px;
+    opacity: 1;
+    scale: 1;
+  }
 }
 
-.detailsButton {
+/* "Compare the plans" under each card's main button; opens the pop-up. */
+.compareLink {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 20px 0 24px;
-  border: 1px solid #ffffff24;
+  align-self: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 8px 0 -10px;
+  padding: 0 12px;
+  border: 0;
   border-radius: 999px;
-  background: #ffffff08;
-  color: #fff;
-  font:
-    600 15px/1 var(--font-sans),
-    system-ui,
-    sans-serif;
+  background: none;
+  color: #d6d6d6;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition:
-    border-color 0.25s,
-    background-color 0.25s;
+  transition: color 0.2s;
 }
 
-.detailsButton svg {
-  width: 16px;
-  height: 16px;
+.compareLink svg {
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: var(--coral);
-  stroke-width: 2.4;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: translate 0.25s;
 }
 
-.detailsButton:hover {
-  border-color: var(--coral);
-  background: #f15b4214;
+.compareLink:hover {
+  color: #fff;
 }
 
-.detailsButton:hover svg {
+.compareLink:hover svg {
   translate: 3px 0;
 }
 
-.detailsButton:focus-visible {
+.compareLink:focus-visible {
   outline: 3px solid var(--coral);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* Pop-up */
@@ -940,15 +863,30 @@
 }
 
 .modalInner {
-  padding: clamp(20px, 3vw, 40px);
+  --pad: clamp(20px, 3vw, 40px);
+  padding: 0 var(--pad) var(--pad);
 }
 
+.modalHeading {
+  margin: clamp(36px, 4vw, 56px) 0 clamp(18px, 2vw, 26px);
+  font-size: clamp(22px, 1.8vw, 30px);
+}
+
+.modal .enterprise {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+/* Stays in view while the pop-up scrolls, so it can always be closed. */
 .modalTop {
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: clamp(20px, 2.5vw, 32px);
+  padding: clamp(16px, 2vw, 28px) 0;
+  background: var(--ink-2);
 }
 
 .modalTop h2 {
@@ -1005,20 +943,6 @@
   }
   .feature {
     grid-column: auto;
-  }
-  .details {
-    flex-direction: column;
-  }
-  .detailsButton {
-    justify-content: center;
-  }
-}
-
-/* Touch screens have no hover, so always show the one-liners. */
-@media (hover: none) {
-  .tileText span {
-    max-height: 3em;
-    opacity: 1;
   }
 }
 

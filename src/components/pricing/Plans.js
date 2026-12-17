@@ -3,11 +3,11 @@
 import { useState } from "react";
 import Accent from "@/components/ui/Accent";
 import FlipText from "@/components/ui/FlipText";
-import Button from "@/components/ui/Button";
 import QuoteButton from "@/components/site/QuoteButton";
 import { TONES } from "@/components/service/Icon";
 import ui from "@/components/ui/ui.module.css";
 import { cx } from "@/lib/cx";
+import CompareModal from "./CompareModal";
 import s from "./Pricing.module.css";
 
 const money = (n) => `$${n.toLocaleString("en-US")}`;
@@ -21,12 +21,13 @@ function Tick() {
 }
 
 /**
- * The three monthly plans with a monthly/annual switch, then the
- * single-video option, the enterprise offer, and the guarantee and billing terms.
- * `children` (the plan comparison pop-ups) show as a row of buttons at the end.
+ * The three monthly plans with a monthly/annual switch, then the single-video
+ * option. "Compare the plans" on each card opens the pop-up with `details`
+ * (the plan and competitor tables, the enterprise offer and the terms).
  */
-export default function Plans({ plans, annualMonths, enterprise, terms, single, children }) {
+export default function Plans({ plans, annualMonths, single, details }) {
   const [annual, setAnnual] = useState(false);
+  const [comparing, setComparing] = useState(false);
 
   return (
     <section id="plans" className={cx(ui.band, s.plansBand)} aria-labelledby="plans-title">
@@ -64,6 +65,12 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single, 
                 <QuoteButton variant={popular ? "hot" : undefined} className={s.planCta}>
                   Start {name}
                 </QuoteButton>
+                <button type="button" className={s.compareLink} onClick={() => setComparing(true)}>
+                  Compare the plans
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
                 <ul className={s.features}>
                   {features.map((f) => (
                     <li key={f}>
@@ -93,38 +100,9 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single, 
           </p>
           <QuoteButton variant="hot">Get one video</QuoteButton>
         </div>
-
-        <div className={s.enterprise} data-reveal>
-          <div>
-            <p className={s.kicker}>{enterprise.kicker}</p>
-            <h3>{enterprise.title}</h3>
-          </div>
-          <ul className={s.features}>
-            {enterprise.points.map((p) => (
-              <li key={p}>
-                <Tick />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <Button href="/book-a-meeting" variant="hot">
-            Contact us
-          </Button>
-        </div>
-
-        <div className={s.terms}>
-          <p className={s.guarantee}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
-              <path d="M8.5 12l2.5 2.5 4.5-5" />
-            </svg>
-            {terms.guarantee}
-          </p>
-          <p>{terms.billing}</p>
-        </div>
-
-        {children && <div className={s.details}>{children}</div>}
       </div>
+
+      <CompareModal open={comparing} onClose={() => setComparing(false)} plans={plans} {...details} />
     </section>
   );
 }

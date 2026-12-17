@@ -231,38 +231,56 @@ export const FAQ_MORE = [
   },
 ];
 
-// Portfolio under the hero: the first video is shown large. `kind` is the chip
-// on the card, `tone` its colour (teal, coral, orange or navy).
+// Client logos under the plans, the same ones as on the home page. width/height
+// are each file's natural size.
+export const CLIENTS = {
+  title: "Trusted by Fortune 500",
+  accent: "and VC-backed startups.",
+  text: "From global healthcare and technology brands to startups raising their next round.",
+  logos: [
+    { name: "Pfizer", src: "/images/option-2/clients/01.png", width: 235, height: 98 },
+    { name: "Takeda", src: "/images/option-2/clients/02.png", width: 204, height: 69 },
+    { name: "Baxter", src: "/images/option-2/clients/03.png", width: 209, height: 35 },
+    { name: "GoDaddy", src: "/images/option-2/clients/04.png", width: 232, height: 53 },
+    { name: "Philips", src: "/images/option-2/clients/05.png", width: 227, height: 42 },
+    { name: "Janssen", src: "/images/option-2/clients/06.png", width: 210, height: 130 },
+    { name: "DHL", src: "/images/option-2/clients/07.png", width: 210, height: 44 },
+    { name: "Fundmetric", src: "/images/option-2/clients/08.png", width: 542, height: 158 },
+    { name: "Neura Health", src: "/images/option-2/clients/09.png", width: 1351, height: 235 },
+    { name: "Schoox", src: "/images/option-2/clients/10.png", width: 386, height: 96 },
+    { name: "Scania", src: "/images/option-2/clients/11.png", width: 205, height: 119 },
+    { name: "P&G", src: "/images/option-2/clients/12.png", width: 179, height: 80 },
+    { name: "Microsoft", src: "/images/option-2/clients/13.png", width: 187, height: 109 },
+    { name: "Xbox", src: "/images/option-2/clients/14.png", width: 138, height: 111 },
+    { name: "Johnson & Johnson", src: "/images/option-2/clients/15.png", width: 114, height: 103 },
+    { name: "Huawei", src: "/images/option-2/clients/16.png", width: 118, height: 123 },
+    { name: "Novi Labs", src: "/images/option-2/clients/17.png", width: 613, height: 200 },
+    { name: "EY", src: "/images/option-2/clients/18.png", width: 126, height: 130 },
+    { name: "BillionToOne", src: "/images/option-2/clients/19.png", width: 432, height: 130 },
+    { name: "Yscript", src: "/images/option-2/clients/20.png", width: 318, height: 200 },
+  ],
+};
+
+// Portfolio under the hero. The first video is shown large and plays on a
+// silent loop. `title` and `kind` are only used in the player and by screen readers.
 export const PORTFOLIO = {
   title: "Videos we've",
   accent: "shipped.",
-  lead: "Explainers, product videos, promos and ads for SaaS and tech teams. Pick one and press play.",
+  lead: "Explainers, product videos, promos and teasers for SaaS and tech teams. Pick one and press play.",
   videos: [
-    {
-      id: "yt-T_GyUvOmwEM",
-      youtube: "T_GyUvOmwEM",
-      title: "Lens AI",
-      kind: "Promo video",
-      line: "A launch promo that puts an AI product on the big screen.",
-      tone: "coral",
-      image: "/images/work/youtube/T_GyUvOmwEM.jpg",
-    },
+    { id: "1255640393", hash: "4c4ad54bed", title: "SaaS showreel", kind: "Showreel", loop: true },
     {
       id: "yt-OF7i0mWq_YU",
       youtube: "OF7i0mWq_YU",
       title: "Azoma",
       kind: "Explainer",
-      line: "AI sentiment tracking for retailers, made simple.",
-      tone: "teal",
-      image: "/images/work/youtube/OF7i0mWq_YU.jpg",
+      image: "/images/work/youtube/OF7i0mWq_YU-2.jpg",
     },
     {
       id: "yt-LDTuwR7oIbI",
       youtube: "LDTuwR7oIbI",
       title: "Zeil",
       kind: "Product video",
-      line: "A careers app, walked through screen by screen.",
-      tone: "orange",
       image: "/images/work/youtube/LDTuwR7oIbI.jpg",
     },
     {
@@ -270,8 +288,6 @@ export const PORTFOLIO = {
       youtube: "QLWfwOo1jSY",
       title: "SMS MailChimp",
       kind: "Explainer",
-      line: "SMS marketing, shown from the first message to the sale.",
-      tone: "orange",
       image: "/images/work/youtube/QLWfwOo1jSY.jpg",
     },
     {
@@ -279,26 +295,20 @@ export const PORTFOLIO = {
       youtube: "3RUKnSGWtsw",
       title: "Cast Magic",
       kind: "Explainer",
-      line: "An AI content tool for creators, in plain words.",
-      tone: "teal",
       image: "/images/work/youtube/3RUKnSGWtsw.jpg",
     },
     {
-      id: "yt-pIvWkiUIWwQ",
-      youtube: "pIvWkiUIWwQ",
-      title: "Zeil",
-      kind: "Job ad",
-      line: "A recruitment ad cut for social feeds.",
-      tone: "coral",
-      image: "/images/work/youtube/pIvWkiUIWwQ.jpg",
+      id: "yt-T_GyUvOmwEM",
+      youtube: "T_GyUvOmwEM",
+      title: "Lens AI",
+      kind: "Promo video",
+      image: "/images/work/youtube/T_GyUvOmwEM.jpg",
     },
     {
       id: "yt-hbuWVTVHYgM",
       youtube: "hbuWVTVHYgM",
       title: "Marnix AI",
       kind: "Explainer",
-      line: "An AI product explained for a B2B audience.",
-      tone: "teal",
       image: "/images/work/youtube/hbuWVTVHYgM.jpg",
     },
     {
@@ -306,8 +316,6 @@ export const PORTFOLIO = {
       youtube: "F9e3KkzDl1w",
       title: "Novi Basin Intelligence",
       kind: "Teaser",
-      line: "A teaser that builds interest before launch.",
-      tone: "navy",
       image: "/images/work/youtube/F9e3KkzDl1w.jpg",
     },
     {
@@ -315,8 +323,6 @@ export const PORTFOLIO = {
       youtube: "0pgHU513eBA",
       title: "MAJC",
       kind: "Brand video",
-      line: "A brand story with a bold animated look.",
-      tone: "coral",
       image: "/images/work/youtube/0pgHU513eBA.jpg",
     },
   ],
@@ -326,6 +332,4 @@ export const CONTACT = {
   title: "Let's",
   accent: "ship it.",
   text: "Tell us about your product and who it's for. Within one business day we'll reply with ideas, the right plan for you and next steps.",
-  // Plays on the left of the form, in place of the social links.
-  video: { id: "1255640393", hash: "4c4ad54bed", title: "SaaS showreel by Creative Triplet" },
 };

@@ -18,8 +18,9 @@ const { kinds } = quotePage;
  * Quote request form. Posts to /api/contact, which emails the studio and auto-replies to the visitor.
  * "Video type" comes first: AI-assisted shows the plans in place of budgets, and
  * Custom adds a "Video" choice before the usual budget ranges (see quotePage.kinds).
+ * `askBudget={false}` leaves out the plan / budget question, for pages that don't mention prices.
  */
-export default function ContactForm({ service, brief }) {
+export default function ContactForm({ service, brief, askBudget = true }) {
   // idle | invalid | sending | sent | failed
   const [status, setStatus] = useState("idle");
   const [kindValue, setKindValue] = useState(kinds[0].value);
@@ -35,7 +36,7 @@ export default function ContactForm({ service, brief }) {
       !data.name.trim() && "name",
       !EMAIL_PATTERN.test(data.email) && "email",
       kind.videos && !data.video && "video",
-      !data.budget && "budget",
+      askBudget && !data.budget && "budget",
     ].filter(Boolean);
     if (missing.length) {
       setStatus("invalid");
@@ -48,7 +49,12 @@ export default function ContactForm({ service, brief }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, service, page: location.pathname, source: "Contact form" }),
+        body: JSON.stringify({
+          ...data,
+          service,
+          page: location.pathname,
+          source: askBudget ? "Contact form" : "Landing page form",
+        }),
       });
       setStatus(res.ok ? "sent" : "failed");
     } catch {
@@ -93,7 +99,7 @@ export default function ContactForm({ service, brief }) {
         </select>
       </label>
       {kind.videos && (
-        <label>
+        <label className={cx(!askBudget && s.full)}>
           Video
           <select name="video" required defaultValue="" aria-invalid={invalid}>
             <option value="" disabled>
@@ -106,17 +112,19 @@ export default function ContactForm({ service, brief }) {
         </label>
       )}
       {/* Keyed by the video type so the choice resets when the options change. */}
-      <label className={cx(!kind.videos && s.full)}>
-        {kind.budgets ? "Plan" : "Budget"}
-        <select key={kindValue} name="budget" required defaultValue="" aria-invalid={invalid}>
-          <option value="" disabled>
-            {kind.budgets ? "Select a plan" : "Select your budget"}
-          </option>
-          {budgets.map((value) => (
-            <option key={value}>{value}</option>
-          ))}
-        </select>
-      </label>
+      {askBudget && (
+        <label className={cx(!kind.videos && s.full)}>
+          {kind.budgets ? "Plan" : "Budget"}
+          <select key={kindValue} name="budget" required defaultValue="" aria-invalid={invalid}>
+            <option value="" disabled>
+              {kind.budgets ? "Select a plan" : "Select your budget"}
+            </option>
+            {budgets.map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className={s.full}>
         Brief
         <textarea name="message" placeholder={brief} />
@@ -124,8 +132,9 @@ export default function ContactForm({ service, brief }) {
 
       {invalid && (
         <p className={cx(s.full, s.note)} role="alert">
-          Please add your name, a valid work email{kind.videos ? ", the video" : ""} and your{" "}
-          {kind.budgets ? "plan" : "budget"}.
+          {askBudget
+            ? `Please add your name, a valid work email${kind.videos ? ", the video" : ""} and your ${kind.budgets ? "plan" : "budget"}.`
+            : `Please add your name${kind.videos ? ", a valid work email and the video" : " and a valid work email"}.`}
         </p>
       )}
 
