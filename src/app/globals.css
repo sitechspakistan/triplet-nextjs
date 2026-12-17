@@ -47,3 +47,26 @@ body {
 :where(h2) {
   font-size: var(--fs-h2);
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3).
+   Clean white page, soft grey panels, a few dark panels for rhythm. --ink
+   stays dark: it is used for text on light surfaces and for dark panels. */
+html:has([data-theme="light"]) {
+  --paper: #f5f5f3;
+  --line: #e9e8e4;
+  --mute: #6b6b6b;
+  --ink-2: #f5f5f3;
+  --surface: #f5f5f3;
+  color-scheme: light;
+}
+
+html:has([data-theme="light"]) body {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+body {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}

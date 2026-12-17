@@ -24,3 +24,27 @@
 .contact a:hover {
   color: var(--orange);
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+/* A dark panel to close the page, before the contact form. */
+:global(html:has([data-theme="light"])) .cta {
+  margin-inline: clamp(8px, 1.5vw, 24px);
+  border: 0;
+  border-radius: clamp(24px, 3vw, 40px);
+  background:
+    radial-gradient(60% 80% at 0% 0%, #f15b4233, transparent 70%),
+    radial-gradient(50% 70% at 100% 100%, #00b5bc26, transparent 70%), #0b0b0b;
+  color: #fff;
+}
+
+/* Outlined buttons on the dark panel. */
+:global(html:has([data-theme="light"])) .cta a:not(:first-child) {
+  border-color: #ffffff4d;
+  color: #fff;
+}
+
+:global(html:has([data-theme="light"])) .cta a:not(:first-child):hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}

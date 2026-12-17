@@ -54,3 +54,13 @@
     animation: none;
   }
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+/* The backer logos are white; show them in black. */
+:global(html:has([data-theme="light"])) .track img {
+  filter: brightness(0);
+}
+
+:global(html:has([data-theme="light"])) .track {
+  opacity: 0.45;
+}

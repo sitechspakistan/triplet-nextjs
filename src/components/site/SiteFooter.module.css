@@ -95,3 +95,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3).
+   The footer stays dark, so put back the dark-page lines and text colour. */
+:global(html:has([data-theme="light"])) .footer {
+  border-top-color: transparent;
+  color: #a8a8a8;
+}
+
+:global(html:has([data-theme="light"])) .copy {
+  border-top-color: #262626;
+}

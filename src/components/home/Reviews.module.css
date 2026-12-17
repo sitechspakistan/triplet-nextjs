@@ -73,3 +73,12 @@
 .more {
   margin-top: 20px;
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+:global(html:has([data-theme="light"])) .section.section {
+  background: #ffffff;
+}
+
+:global(html:has([data-theme="light"])) .quote {
+  border-top-color: var(--line);
+}

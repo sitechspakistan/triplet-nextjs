@@ -24,11 +24,15 @@ export default function SiteHeader() {
     <header className={cx(s.header, scrolled && s.scrolled)}>
       <Link href="/" aria-label="Creative Triplet home" className={s.home}>
         <Image className={s.logo} src="/images/home/logo.png" alt="Creative Triplet" width={75} height={36} priority />
+        {/* Shown instead on light-theme pages. */}
+        <Image className={s.logoDark} src="/images/home/logo-dark.png" alt="Creative Triplet" width={75} height={36} />
       </Link>
 
       <SiteNav />
 
       <div className={s.actions}>
+        {/* Light / dark switch, on pages that offer one (see ThemeScope.js). */}
+        <div id="theme-slot" className={s.themeSlot} />
         <ScrollProgressMark />
         <Button href="/book-a-meeting" className={s.call}>
           Book a call

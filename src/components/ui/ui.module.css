@@ -213,3 +213,24 @@
   background: var(--red);
   color: #fff;
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+:global(html:has([data-theme="light"])) .btn:not(.hot) {
+  border-color: #d4d4d0;
+  color: var(--ink);
+}
+
+:global(html:has([data-theme="light"])) .btn:not(.hot):hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+:global(html:has([data-theme="light"])) .tag {
+  border-color: #dedcd6;
+  color: #3d3d3d;
+}
+
+:global(html:has([data-theme="light"])) .lead {
+  color: #525252;
+}

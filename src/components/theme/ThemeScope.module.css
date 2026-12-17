@@ -1,0 +1,104 @@
+/* Light / dark switch, shown in the header next to the actions. */
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  padding: 3px;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  background: #ffffff0a;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* The pill that slides under the chosen option. */
+.thumb {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px #0000004d;
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thumbDark {
+  translate: 100% 0;
+}
+
+.switch button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #a8a8a8;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.switch button:hover {
+  color: #fff;
+}
+
+.switch button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.switch button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.switch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Text labels are for screen readers; the icons and tooltips say it visually. */
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:global(html:has([data-theme="light"])) .switch {
+  border-color: transparent;
+  background: #f3f3f1;
+}
+
+:global(html:has([data-theme="light"])) .thumb {
+  box-shadow: 0 1px 3px #0b0b0b2e;
+}
+
+:global(html:has([data-theme="light"])) .switch button {
+  color: #8a8a8a;
+}
+
+:global(html:has([data-theme="light"])) .switch button:hover,
+:global(html:has([data-theme="light"])) .switch button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .switch button {
+    width: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}

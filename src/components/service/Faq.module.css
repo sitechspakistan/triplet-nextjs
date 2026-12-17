@@ -74,3 +74,8 @@
     position: static;
   }
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+:global(html:has([data-theme="light"])) .list details p {
+  color: #525252;
+}

@@ -230,3 +230,23 @@
 :global(html:has(#mobile-menu:not([hidden]))) .dock {
   visibility: hidden;
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3).
+   Desktop only: on phones the tabs are bare round icons. */
+@media (min-width: 821px) {
+  :global(html:has([data-theme="light"])) .tab {
+    border-color: var(--line);
+    background: #ffffffeb;
+    box-shadow: 0 18px 40px -20px #0b0b0b40;
+    color: var(--ink);
+  }
+
+  :global(html:has([data-theme="light"])) .tab:hover,
+  :global(html:has([data-theme="light"])) .tab:focus-visible {
+    color: var(--ink);
+  }
+
+  :global(html:has([data-theme="light"])) .text small {
+    color: #6b6b6b;
+  }
+}

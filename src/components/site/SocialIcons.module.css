@@ -75,3 +75,10 @@
     transition: none;
   }
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+:global(html:has([data-theme="light"])) .link {
+  border-color: #e2e1dc;
+  background: #ffffff;
+  color: var(--ink);
+}

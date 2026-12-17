@@ -529,3 +529,194 @@
     right: 0;
   }
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+/* Section rhythm: white hero, grey use cases, dark projects panel, white
+   clients and steps, grey case studies. */
+:global(html:has([data-theme="light"])) .band,
+:global(html:has([data-theme="light"])) .clientsBand {
+  background: transparent;
+}
+
+:global(html:has([data-theme="light"])) .h2,
+:global(html:has([data-theme="light"])) .hero h1,
+:global(html:has([data-theme="light"])) .caseTitle {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Hero: white, with a faint brand glow. */
+:global(html:has([data-theme="light"])) .hero {
+  background:
+    radial-gradient(40% 55% at 0% 0%, #f99e1c14, transparent 70%),
+    radial-gradient(35% 50% at 100% 30%, #00b5bc12, transparent 70%), #ffffff;
+}
+
+:global(html:has([data-theme="light"])) .orange {
+  color: var(--coral);
+}
+
+:global(html:has([data-theme="light"])) .eyebrow {
+  color: var(--red);
+}
+
+:global(html:has([data-theme="light"])) .heroLead,
+:global(html:has([data-theme="light"])) .centerLead,
+:global(html:has([data-theme="light"])) .useCard p,
+:global(html:has([data-theme="light"])) .clientsText,
+:global(html:has([data-theme="light"])) .stepText,
+:global(html:has([data-theme="light"])) .caseCopy > p:not(.resultsLabel),
+:global(html:has([data-theme="light"])) .caseCopy ul {
+  color: #525252;
+}
+
+:global(html:has([data-theme="light"])) .useCard b,
+:global(html:has([data-theme="light"])) .caseCopy b,
+:global(html:has([data-theme="light"])) .tpLogo {
+  color: var(--ink);
+}
+
+/* Clutch's widget is dark text by default; undo the dark-page inversion. */
+:global(html:has([data-theme="light"])) .badge iframe {
+  filter: none !important;
+}
+
+/* The hero animation has a black background, so it sits in a dark frame. */
+:global(html:has([data-theme="light"])) .heroMedia {
+  padding: clamp(10px, 1.2vw, 16px);
+  border-radius: 28px;
+  background: #0b0b0b;
+  box-shadow: 0 50px 90px -50px #0b0b0b80;
+}
+
+:global(html:has([data-theme="light"])) .heroMedia video {
+  border-radius: 18px;
+}
+
+:global(html:has([data-theme="light"])) .backers {
+  border-top-color: var(--line);
+}
+
+:global(html:has([data-theme="light"])) .loop,
+:global(html:has([data-theme="light"])) .projectThumb {
+  background: #e9e8e4;
+}
+
+/* Use cases: grey band, each case a white card. */
+:global(html:has([data-theme="light"])) .band:has(.useGrid) {
+  background: var(--surface);
+}
+
+:global(html:has([data-theme="light"])) .useGrid {
+  gap: 20px;
+}
+
+:global(html:has([data-theme="light"])) .useCard {
+  padding: 10px 10px 26px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px #0b0b0b0d;
+  transition:
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s;
+}
+
+:global(html:has([data-theme="light"])) .useCard:hover {
+  translate: 0 -4px;
+  box-shadow: 0 30px 50px -30px #0b0b0b40;
+}
+
+:global(html:has([data-theme="light"])) .useCard .loop {
+  border-radius: 14px;
+}
+
+:global(html:has([data-theme="light"])) .useCard h3,
+:global(html:has([data-theme="light"])) .useCard p {
+  padding-inline: 14px;
+}
+
+:global(html:has([data-theme="light"])) .useCard h3 {
+  font-weight: 600;
+}
+
+/* Projects: a dark, rounded panel, like a showreel screen. */
+:global(html:has([data-theme="light"])) .projects {
+  margin-inline: clamp(8px, 1.5vw, 24px);
+  border-radius: clamp(24px, 3vw, 40px);
+  background: #0b0b0b;
+  color: #fff;
+}
+
+:global(html:has([data-theme="light"])) .projects .eyebrow {
+  color: var(--orange);
+}
+
+:global(html:has([data-theme="light"])) .projects .project {
+  color: #fff;
+}
+
+:global(html:has([data-theme="light"])) .projects .projectTags {
+  color: #a8a8a8;
+}
+
+:global(html:has([data-theme="light"])) .projects .projectThumb {
+  border-radius: 14px;
+  background: #1a1a1a;
+}
+
+/* Clients: a soft grey card with logos in black. */
+:global(html:has([data-theme="light"])) .clientsCard {
+  background: var(--surface);
+}
+
+:global(html:has([data-theme="light"])) .logoWall img {
+  filter: brightness(0);
+  opacity: 0.6;
+}
+
+:global(html:has([data-theme="light"])) .logoWall li:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Steps: grey cards with the big number tucked in the corner. */
+:global(html:has([data-theme="light"])) .steps {
+  gap: 20px;
+}
+
+:global(html:has([data-theme="light"])) .steps li {
+  padding: clamp(28px, 3vw, 40px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+:global(html:has([data-theme="light"])) .stepNum {
+  top: -18px;
+  right: 18px;
+  color: #f15b422e;
+}
+
+:global(html:has([data-theme="light"])) .stepKicker {
+  color: var(--red);
+}
+
+:global(html:has([data-theme="light"])) .stepText {
+  margin-top: 24px;
+}
+
+/* Case studies: grey band with rounded, lifted videos. */
+:global(html:has([data-theme="light"])) .band:has(.cases) {
+  background: var(--surface);
+}
+
+:global(html:has([data-theme="light"])) .caseVideo {
+  border-radius: 20px;
+  box-shadow: 0 40px 70px -45px #0b0b0b73;
+}
+
+@media (max-width: 900px) {
+  :global(html:has([data-theme="light"])) .useGrid {
+    gap: 16px;
+  }
+}

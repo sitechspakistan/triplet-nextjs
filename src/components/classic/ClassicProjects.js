@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import VideoPlayer from "@/components/work/VideoPlayer";
+import { cx } from "@/lib/cx";
 import s from "./Classic.module.css";
 
 /** "The Best of the Best": six project thumbnails that open in the video lightbox. */
@@ -12,7 +13,7 @@ export default function ClassicProjects({ eyebrow, title, items }) {
   const step = (by) => setActive((i) => (i + by + items.length) % items.length);
 
   return (
-    <section className={s.band} aria-labelledby="projects-title">
+    <section className={cx(s.band, s.projects)} aria-labelledby="projects-title">
       <div className={s.wrap}>
         <div className={s.center}>
           <p className={s.eyebrow}>{eyebrow}</p>

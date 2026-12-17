@@ -325,6 +325,11 @@
   color: #fff;
 }
 
+/* Where the light / dark switch goes on pages that have one (ThemeScope). */
+.themeSlot {
+  display: contents;
+}
+
 /* Actions */
 .actions {
   display: flex;
@@ -584,4 +589,114 @@
   .quote {
     display: none;
   }
+}
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+:global(html:has([data-theme="light"])) .header {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+:global(html:has([data-theme="light"])) .scrolled {
+  border-bottom-color: var(--line);
+  background: #ffffffe0;
+  box-shadow: 0 10px 30px -26px #0b0b0b59;
+}
+
+/* Dark-text logo (the second <Image> in SiteHeader.js). */
+.logoDark {
+  display: none;
+  width: auto;
+  height: 40px;
+}
+
+:global(html:has([data-theme="light"])) .logo {
+  display: none;
+}
+
+:global(html:has([data-theme="light"])) .logoDark {
+  display: block;
+}
+
+:global(html:has([data-theme="light"])) .nav > ul {
+  border-color: transparent;
+  background: #f3f3f1;
+  color: #3d3d3d;
+}
+
+:global(html:has([data-theme="light"])) .nav > ul > li:hover,
+:global(html:has([data-theme="light"])) .hasMenu:has(.open),
+:global(html:has([data-theme="light"])) .current {
+  background: #ffffff;
+  box-shadow: 0 1px 3px #0b0b0b1f;
+  color: var(--ink);
+}
+
+/* "Book a call": solid black, as the main secondary action. */
+:global(html:has([data-theme="light"])) .actions > a.call {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+:global(html:has([data-theme="light"])) .actions > a.call:hover {
+  border-color: var(--coral);
+  background: var(--coral);
+}
+
+:global(html:has([data-theme="light"])) .mega {
+  border-color: var(--line);
+  background: #ffffff;
+  box-shadow: 0 40px 80px -36px #0b0b0b40;
+}
+
+:global(html:has([data-theme="light"])) .megaCard.active {
+  border-color: var(--line);
+  background: #f7f7f5;
+}
+
+:global(html:has([data-theme="light"])) .thumb {
+  background: #e9e8e4;
+}
+
+:global(html:has([data-theme="light"])) .megaText b,
+:global(html:has([data-theme="light"])) .megaAll,
+:global(html:has([data-theme="light"])) .megaProof b {
+  color: var(--ink);
+}
+
+:global(html:has([data-theme="light"])) .megaText small {
+  color: #6b6b6b;
+}
+
+:global(html:has([data-theme="light"])) .megaSide {
+  border-left-color: var(--line);
+  background:
+    radial-gradient(120% 80% at 100% 0%, #f15b421a, transparent 60%),
+    radial-gradient(100% 70% at 0% 100%, #00b5bc14, transparent 60%), #fafaf8;
+}
+
+:global(html:has([data-theme="light"])) .megaPitch {
+  color: #525252;
+}
+
+:global(html:has([data-theme="light"])) .megaProof {
+  border-top-color: var(--line);
+  background: #f5f5f3;
+}
+
+:global(html:has([data-theme="light"])) .burger {
+  border-color: #d4d4d0;
+}
+
+:global(html:has([data-theme="light"])) .burger span {
+  background: var(--ink);
+}
+
+:global(html:has([data-theme="light"])) .panel {
+  background: #ffffff;
+}
+
+:global(html:has([data-theme="light"])) .sub a {
+  color: #3d3d3d;
 }

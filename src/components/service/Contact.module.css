@@ -140,3 +140,39 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Light theme (only on pages wrapped in ThemeScope, e.g. /option-3). */
+:global(html:has([data-theme="light"])) .section {
+  border-top: 0;
+}
+
+:global(html:has([data-theme="light"])) .form {
+  border: 0;
+  background: var(--surface);
+}
+
+:global(html:has([data-theme="light"])) .form label {
+  color: #3d3d3d;
+}
+
+:global(html:has([data-theme="light"])) .form input,
+:global(html:has([data-theme="light"])) .form select,
+:global(html:has([data-theme="light"])) .form textarea {
+  border-color: #e2e1dc;
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+:global(html:has([data-theme="light"])) .form select:invalid {
+  color: #8a8a8a;
+}
+
+:global(html:has([data-theme="light"])) .form option {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+:global(html:has([data-theme="light"])) .error {
+  background: #fdecea;
+  color: #a2321f;
+}
