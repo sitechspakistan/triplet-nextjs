@@ -179,22 +179,15 @@ export const VERSUS = {
 export const FAQ = {
   title: "Pricing",
   accent: "questions.",
+  // The five questions visitors ask most. More are in FAQ_MORE, not shown for now.
   items: [
-    {
-      q: "What's the difference between Essential and Custom videos?",
-      a: "Essential videos use our streamlined, AI-assisted production workflow to deliver brand-aligned content efficiently. Custom videos are designed and animated from scratch, with bespoke art direction, original illustrations and greater creative flexibility.",
-    },
-    {
-      q: "What's included in the Product Launch Video Kit?",
-      a: "The kit includes one premium 60 second product video, 3 promotional cutdowns for social media and ads, and 3 animated GIFs or website assets. We handle everything from creative direction and scriptwriting to custom design, animation and sound design. Available for 8 credits on the Expand plan.",
-    },
     {
       q: "How much does an explainer video cost?",
       a: "A single AI-assisted explainer video up to 60 seconds is $497, delivered in 48 hours. For ongoing video, our plans are Create ($1,499/mo for 4 videos), Amplify ($3,499/mo for 10 videos in 48 hours) and Expand ($7,499/mo for 25 videos), which works out at $300–$375 per video. Script, storyboard, voiceover and revisions are always included, and a creative director reviews every video. By comparison, freelancers usually charge $500–$5,000 per video and traditional agencies $5,000–$50,000 or more.",
     },
     {
-      q: "What is a video credit?",
-      a: "One credit buys one finished video up to 60 seconds: an explainer, product demo, feature update, ad or onboarding clip. Bigger pieces use more credits: a custom 2D hero explainer is 4 credits and a Product Launch Video Kit is 8.",
+      q: "What's the difference between Essential and Custom videos?",
+      a: "Essential videos use our streamlined, AI-assisted production workflow to deliver brand-aligned content efficiently. Custom videos are designed and animated from scratch, with bespoke art direction, original illustrations and greater creative flexibility.",
     },
     {
       q: "How fast will I get my videos?",
@@ -208,21 +201,123 @@ export const FAQ = {
       q: "Can I cancel?",
       a: "Yes. Plans are billed monthly and you can cancel any time before your next billing date, or pause for one month a year instead. Annual plans get 2 months free and can be cancelled within 90 days for a refund of the unused months. Unused credits roll over for two months.",
     },
+  ],
+};
+
+export const FAQ_MORE = [
+  {
+    q: "What's included in the Product Launch Video Kit?",
+    a: "The kit includes one premium 60 second product video, 3 promotional cutdowns for social media and ads, and 3 animated GIFs or website assets. We handle everything from creative direction and scriptwriting to custom design, animation and sound design. Available for 8 credits on the Expand plan.",
+  },
+  {
+    q: "What is a video credit?",
+    a: "One credit buys one finished video up to 60 seconds: an explainer, product demo, feature update, ad or onboarding clip. Bigger pieces use more credits: a custom 2D hero explainer is 4 credits and a Product Launch Video Kit is 8.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "Yes. If you're not happy with your first video after its revision rounds, we refund your first month. You can also get a full refund within 7 days of your first monthly payment (14 days on annual) if no credits have been used. A single video is refunded if you cancel before production starts or if we deliver late.",
+  },
+  {
+    q: "Can I try you before subscribing?",
+    a: "Yes. Order a single video up to 60 seconds for $497, delivered in 48 hours, before you commit to a plan.",
+  },
+  {
+    q: "Do you still make custom explainer videos?",
+    a: "Yes, as part of a plan. Custom 2D hero explainers (4 credits) are available on Amplify and Expand, and Product Launch Video Kits (8 credits) on Expand.",
+  },
+  {
+    q: "Who owns the videos?",
+    a: "You do. Every finished video is yours outright to use anywhere: your website, ads, social channels and sales decks, with no extra licensing fees.",
+  },
+];
+
+// Portfolio under the hero: the first video is shown large. `kind` is the chip
+// on the card, `tone` its colour (teal, coral, orange or navy).
+export const PORTFOLIO = {
+  title: "Videos we've",
+  accent: "shipped.",
+  lead: "Explainers, product videos, promos and ads for SaaS and tech teams. Pick one and press play.",
+  videos: [
     {
-      q: "Can I get a refund?",
-      a: "Yes. If you're not happy with your first video after its revision rounds, we refund your first month. You can also get a full refund within 7 days of your first monthly payment (14 days on annual) if no credits have been used. A single video is refunded if you cancel before production starts or if we deliver late.",
+      id: "yt-T_GyUvOmwEM",
+      youtube: "T_GyUvOmwEM",
+      title: "Lens AI",
+      kind: "Promo video",
+      line: "A launch promo that puts an AI product on the big screen.",
+      tone: "coral",
+      image: "/images/work/youtube/T_GyUvOmwEM.jpg",
     },
     {
-      q: "Can I try you before subscribing?",
-      a: "Yes. Order a single video up to 60 seconds for $497, delivered in 48 hours, before you commit to a plan.",
+      id: "yt-OF7i0mWq_YU",
+      youtube: "OF7i0mWq_YU",
+      title: "Azoma",
+      kind: "Explainer",
+      line: "AI sentiment tracking for retailers, made simple.",
+      tone: "teal",
+      image: "/images/work/youtube/OF7i0mWq_YU.jpg",
     },
     {
-      q: "Do you still make custom explainer videos?",
-      a: "Yes, as part of a plan. Custom 2D hero explainers (4 credits) are available on Amplify and Expand, and Product Launch Video Kits (8 credits) on Expand.",
+      id: "yt-LDTuwR7oIbI",
+      youtube: "LDTuwR7oIbI",
+      title: "Zeil",
+      kind: "Product video",
+      line: "A careers app, walked through screen by screen.",
+      tone: "orange",
+      image: "/images/work/youtube/LDTuwR7oIbI.jpg",
     },
     {
-      q: "Who owns the videos?",
-      a: "You do. Every finished video is yours outright to use anywhere: your website, ads, social channels and sales decks, with no extra licensing fees.",
+      id: "yt-QLWfwOo1jSY",
+      youtube: "QLWfwOo1jSY",
+      title: "SMS MailChimp",
+      kind: "Explainer",
+      line: "SMS marketing, shown from the first message to the sale.",
+      tone: "orange",
+      image: "/images/work/youtube/QLWfwOo1jSY.jpg",
+    },
+    {
+      id: "yt-3RUKnSGWtsw",
+      youtube: "3RUKnSGWtsw",
+      title: "Cast Magic",
+      kind: "Explainer",
+      line: "An AI content tool for creators, in plain words.",
+      tone: "teal",
+      image: "/images/work/youtube/3RUKnSGWtsw.jpg",
+    },
+    {
+      id: "yt-pIvWkiUIWwQ",
+      youtube: "pIvWkiUIWwQ",
+      title: "Zeil",
+      kind: "Job ad",
+      line: "A recruitment ad cut for social feeds.",
+      tone: "coral",
+      image: "/images/work/youtube/pIvWkiUIWwQ.jpg",
+    },
+    {
+      id: "yt-hbuWVTVHYgM",
+      youtube: "hbuWVTVHYgM",
+      title: "Marnix AI",
+      kind: "Explainer",
+      line: "An AI product explained for a B2B audience.",
+      tone: "teal",
+      image: "/images/work/youtube/hbuWVTVHYgM.jpg",
+    },
+    {
+      id: "yt-F9e3KkzDl1w",
+      youtube: "F9e3KkzDl1w",
+      title: "Novi Basin Intelligence",
+      kind: "Teaser",
+      line: "A teaser that builds interest before launch.",
+      tone: "navy",
+      image: "/images/work/youtube/F9e3KkzDl1w.jpg",
+    },
+    {
+      id: "yt-0pgHU513eBA",
+      youtube: "0pgHU513eBA",
+      title: "MAJC",
+      kind: "Brand video",
+      line: "A brand story with a bold animated look.",
+      tone: "coral",
+      image: "/images/work/youtube/0pgHU513eBA.jpg",
     },
   ],
 };

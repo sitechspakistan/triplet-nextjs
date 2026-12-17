@@ -1,7 +1,9 @@
 import ScrollStage from "@/components/home/ScrollStage";
 import Reviews from "@/components/home/Reviews";
 import Plans from "@/components/pricing/Plans";
-import { ComparePlans, Credits, Versus } from "@/components/pricing/PricingDetails";
+import DetailsModal from "@/components/pricing/DetailsModal";
+import Portfolio from "@/components/pricing/Portfolio";
+import { ComparePlansTable, VersusTable } from "@/components/pricing/PricingDetails";
 import PricingHero from "@/components/pricing/PricingHero";
 import ContactSection from "@/components/service/ContactSection";
 import Faq from "@/components/service/Faq";
@@ -10,11 +12,11 @@ import {
   ANNUAL_MONTHS,
   COMPARE,
   CONTACT,
-  CREDITS,
   ENTERPRISE,
   FAQ,
   HERO,
   PLANS,
+  PORTFOLIO,
   SEO,
   SINGLE,
   TERMS,
@@ -48,12 +50,19 @@ export default function ExplainerVideoCostPage() {
     <ScrollStage>
       <JsonLd data={schema} />
       <PricingHero {...HERO} />
-      <Plans plans={PLANS} annualMonths={ANNUAL_MONTHS} enterprise={ENTERPRISE} terms={TERMS} single={SINGLE} />
-      <ComparePlans plans={PLANS} rows={COMPARE} />
-      <Credits {...CREDITS} />
-      <Versus {...VERSUS} />
+      <Portfolio {...PORTFOLIO} />
+      <Plans plans={PLANS} annualMonths={ANNUAL_MONTHS} enterprise={ENTERPRISE} terms={TERMS} single={SINGLE}>
+        <DetailsModal label="Compare the plans" title="Compare the plans">
+          <ComparePlansTable plans={PLANS} rows={COMPARE} />
+        </DetailsModal>
+        <DetailsModal label="How we compare to freelancers and agencies" title={`${VERSUS.title} ${VERSUS.accent}`}>
+          <VersusTable {...VERSUS} />
+        </DetailsModal>
+      </Plans>
+      {/* "What one credit gets you", hidden for now:
+      <Credits {...CREDITS} /> */}
       <Reviews clutchHref={STUDIO.clutch} />
-      <Faq {...FAQ} />
+      <Faq {...FAQ} cta={{ href: "/book-a-meeting", label: "Book a session" }} />
       <ContactSection {...CONTACT} brief="Tell us about your product and who it's for" />
     </ScrollStage>
   );

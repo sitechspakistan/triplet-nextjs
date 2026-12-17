@@ -21,41 +21,34 @@ function Cell({ value }) {
 }
 
 /** Side-by-side plan comparison. Scrolls sideways on small screens. */
-export function ComparePlans({ plans, rows }) {
+export function ComparePlansTable({ plans, rows }) {
   return (
-    <section className={ui.band} aria-labelledby="compare-title">
-      <div className={ui.wrap}>
-        <h2 id="compare-title" className={s.sectionTitle} data-reveal>
-          Compare <Accent tone="orange">the plans.</Accent>
-        </h2>
-        <div className={s.tableWrap} data-reveal>
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <td />
-                {plans.map(({ id, name, tone, popular }) => (
-                  <th key={id} scope="col" className={cx(popular && s.colPopular)} style={{ "--tone": TONES[tone] }}>
-                    {name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([label, ...values]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  {values.map((v, i) => (
-                    <td key={plans[i].id} className={cx(plans[i].popular && s.colPopular)}>
-                      <Cell value={v} />
-                    </td>
-                  ))}
-                </tr>
+    <div className={s.tableWrap}>
+      <table className={s.table}>
+        <thead>
+          <tr>
+            <td />
+            {plans.map(({ id, name, tone, popular }) => (
+              <th key={id} scope="col" className={cx(popular && s.colPopular)} style={{ "--tone": TONES[tone] }}>
+                {name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, ...values]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((v, i) => (
+                <td key={plans[i].id} className={cx(plans[i].popular && s.colPopular)}>
+                  <Cell value={v} />
+                </td>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -102,40 +95,33 @@ export function Credits({ title, accent, lead, items, addOns }) {
 }
 
 /** Creative Triplet against freelancers and traditional agencies. */
-export function Versus({ title, accent, columns, rows }) {
+export function VersusTable({ columns, rows }) {
   return (
-    <section className={ui.band} aria-labelledby="versus-title">
-      <div className={ui.wrap}>
-        <h2 id="versus-title" className={s.sectionTitle} data-reveal>
-          {title} <Accent tone="orange">{accent}</Accent>
-        </h2>
-        <div className={s.tableWrap} data-reveal>
-          <table className={cx(s.table, s.versus)}>
-            <thead>
-              <tr>
-                <td />
-                {columns.map((c, i) => (
-                  <th key={c} scope="col" className={cx(i === 0 && s.colPopular)} style={{ "--tone": "var(--coral)" }}>
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([label, ...values]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  {values.map((v, i) => (
-                    <td key={columns[i]} className={cx(i === 0 && s.colPopular)}>
-                      {v}
-                    </td>
-                  ))}
-                </tr>
+    <div className={s.tableWrap}>
+      <table className={cx(s.table, s.versus)}>
+        <thead>
+          <tr>
+            <td />
+            {columns.map((c, i) => (
+              <th key={c} scope="col" className={cx(i === 0 && s.colPopular)} style={{ "--tone": "var(--coral)" }}>
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, ...values]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((v, i) => (
+                <td key={columns[i]} className={cx(i === 0 && s.colPopular)}>
+                  {v}
+                </td>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

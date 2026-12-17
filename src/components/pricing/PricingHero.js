@@ -1,6 +1,6 @@
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
-import { TONES } from "@/components/service/Icon";
+import BackersMarquee from "@/components/home/BackersMarquee";
 import ui from "@/components/ui/ui.module.css";
 import { cx } from "@/lib/cx";
 import VideoStack from "./VideoStack";
@@ -8,8 +8,8 @@ import s from "./Pricing.module.css";
 
 const STAR = "M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z";
 
-/** Headline offer on the left, a looping reel of our videos on the right, and the short answer to "how much?" underneath. */
-export default function PricingHero({ tag, title, accent, lead, videos, answer }) {
+/** Headline offer on the left, a looping reel of our videos on the right, and the backers marquee underneath. */
+export default function PricingHero({ tag, title, accent, lead, videos }) {
   return (
     <section className={s.hero} aria-labelledby="pricing-title">
       <div className={ui.wrap}>
@@ -24,7 +24,7 @@ export default function PricingHero({ tag, title, accent, lead, videos, answer }
             </h1>
             <p className={cx(ui.lead, s.heroLead)}>{lead}</p>
             <div className={ui.btnRow}>
-              <Button href="#contact" variant="hot">
+              <Button href="/book-a-meeting" variant="hot">
                 Get my video started
               </Button>
               <Button href="#plans">See the plans</Button>
@@ -46,27 +46,9 @@ export default function PricingHero({ tag, title, accent, lead, videos, answer }
           <VideoStack videos={videos} label="Examples of our explainer videos" />
         </div>
 
-        <aside className={cx(s.answer, s.answerBand)} aria-labelledby="answer-title">
-          <div className={s.answerBody}>
-            <p className={s.answerLabel}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 11v5M12 8h.01" />
-              </svg>
-              Quick answer
-            </p>
-            <h2 id="answer-title">{answer.question}</h2>
-            <p>{answer.text}</p>
-          </div>
-          <ul className={s.figures}>
-            {answer.figures.map(({ value, label, tone }) => (
-              <li key={label} style={{ "--tone": TONES[tone] }}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        <div className={s.backers}>
+          <BackersMarquee />
+        </div>
       </div>
     </section>
   );

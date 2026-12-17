@@ -23,8 +23,9 @@ function Tick() {
 /**
  * The three monthly plans with a monthly/annual switch, then the
  * single-video option, the enterprise offer, and the guarantee and billing terms.
+ * `children` (the plan comparison pop-ups) show as a row of buttons at the end.
  */
-export default function Plans({ plans, annualMonths, enterprise, terms, single }) {
+export default function Plans({ plans, annualMonths, enterprise, terms, single, children }) {
   const [annual, setAnnual] = useState(false);
 
   return (
@@ -121,6 +122,8 @@ export default function Plans({ plans, annualMonths, enterprise, terms, single }
           </p>
           <p>{terms.billing}</p>
         </div>
+
+        {children && <div className={s.details}>{children}</div>}
       </div>
     </section>
   );
