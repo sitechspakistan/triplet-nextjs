@@ -395,7 +395,13 @@
   stroke-linecap: round;
 }
 
+/* A picture instead of a video: shown whole. */
+.still {
+  object-fit: contain;
+}
+
 .frame {
+  position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 16px;

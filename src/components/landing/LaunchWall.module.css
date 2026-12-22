@@ -1,0 +1,357 @@
+/* "Everything your launch calendar keeps asking for" on /brand-partner. */
+
+.section {
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+
+.head > div:first-child {
+  flex: 1 1 560px;
+}
+
+.lead {
+  max-width: 620px;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px #0b0b0b1f;
+}
+
+.filters button {
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #4a4a4a;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.filters button:hover {
+  color: var(--red);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.filters button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* The wall: every cell is filled, so the tiles close into one block. */
+.wall {
+  --play: paused;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "film film clips release"
+    "film film clips sheet"
+    "carousel carousel page page"
+    "app story page page"
+    "app lessons ads ads"
+    "deck deck kit kit";
+  grid-auto-rows: clamp(270px, 21vw, 350px);
+  gap: clamp(12px, 1.3vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall[data-live] {
+  --play: running;
+}
+
+.film {
+  grid-area: film;
+}
+.clips {
+  grid-area: clips;
+}
+.release {
+  grid-area: release;
+}
+.sheet {
+  grid-area: sheet;
+}
+.carousel {
+  grid-area: carousel;
+}
+.page {
+  grid-area: page;
+}
+.app {
+  grid-area: app;
+}
+.story {
+  grid-area: story;
+}
+.lessons {
+  grid-area: lessons;
+}
+.ads {
+  grid-area: ads;
+}
+.deck {
+  grid-area: deck;
+}
+.kit {
+  grid-area: kit;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 2px #0b0b0b14;
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s,
+    filter 0.4s,
+    box-shadow 0.5s;
+}
+
+.tile:hover,
+.tile:has(:focus-visible) {
+  translate: 0 -6px;
+  box-shadow: 0 40px 70px -40px #0b0b0b8c;
+}
+
+.tile:has(:focus-visible) {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+.off .tile {
+  opacity: 0.22;
+  filter: grayscale(1);
+  scale: 0.97;
+}
+
+/* The drawings size themselves from this box (cqw and cqh units). */
+.art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e9e8e4;
+  container-type: size;
+}
+
+.picture {
+  object-fit: cover;
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.release .picture {
+  object-position: 0 50%;
+}
+
+.lessons .picture {
+  object-position: 100% 50%;
+}
+
+.tile:hover .picture {
+  scale: 1.06;
+}
+
+/* The video covers the box whatever its shape. */
+.art .loop {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.art .loop iframe {
+  inset: 50% auto auto 50%;
+  width: max(100cqw + 4px, 177.78cqh + 4px);
+  height: max(100cqh + 4px, 56.25cqw + 4px);
+  translate: -50% -50%;
+}
+
+.caption {
+  padding: 16px 20px 20px;
+}
+
+.caption h3 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.caption p {
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.film .caption h3,
+.page .caption h3 {
+  font-size: clamp(22px, 1.9vw, 30px);
+}
+
+.film .caption p,
+.page .caption p {
+  font-size: 17px;
+}
+
+/* Same play button as the portfolio: it appears on hover. */
+.hit {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hit:focus-visible {
+  outline: none;
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--coral);
+  opacity: 0;
+  scale: 0.6;
+  translate: -50% -50%;
+  transition:
+    scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.3s;
+}
+
+.play svg {
+  width: 40%;
+  margin-left: 6%;
+  fill: #fff;
+}
+
+.tile:hover .play,
+.hit:focus-visible .play {
+  opacity: 1;
+  scale: 1;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.foot p {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Touch screens have no hover, so the button always shows, in the corner. */
+@media (hover: none) {
+  .play {
+    inset: auto 14px 14px auto;
+    width: 48px;
+    height: 48px;
+    opacity: 1;
+    scale: 1;
+    translate: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "film film"
+      "film film"
+      "clips release"
+      "clips sheet"
+      "carousel carousel"
+      "page page"
+      "page page"
+      "app story"
+      "app lessons"
+      "ads ads"
+      "deck deck"
+      "kit kit";
+    grid-auto-rows: 270px;
+  }
+}
+
+/* Phones: one row to swipe through instead of twelve stacked tiles. */
+@media (max-width: 640px) {
+  .wall {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 24px;
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .item {
+    flex: 0 0 min(80vw, 320px);
+    height: 430px;
+    scroll-snap-align: start;
+  }
+
+  .off {
+    display: none;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filters button {
+    flex: 1;
+    padding-inline: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .picture,
+  .play {
+    transition: none;
+  }
+}

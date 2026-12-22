@@ -626,6 +626,45 @@
   line-height: 1.55;
 }
 
+/* Videos, branding, websites: only shown when there is more than one. */
+.workTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.workTabs button {
+  padding: 11px 20px;
+  border: 1px solid #cfcfcf;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.workTabs button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.workTabs button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.workTabs button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
 /* Bento grid: three columns, the first video spans two columns and two rows. */
 .bento {
   display: grid;
@@ -764,6 +803,16 @@
   width: 40%;
   margin-left: 6%;
   fill: #fff;
+}
+
+/* Line icons for pictures (plus) and websites (arrow). */
+.tileOpen svg {
+  margin-left: 0;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .tile:hover .tilePlay,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Accent from "@/components/ui/Accent";
 import Button from "@/components/ui/Button";
@@ -15,12 +15,18 @@ import s from "./Pricing.module.css";
  * looping showreel when it has `loop`), the rest around it. Pictures show a play
  * button on hover, as on /work. Every tile plays with sound in a lightbox that
  * steps through the set.
+ *
+ * Pass `groups` ([{ name, items }]) instead of `videos` for tabs; groups without
+ * items are left out, and one group alone shows no tabs. Items can also be
+ * pictures (`still`), which open enlarged, or websites (`href`), which open in a
+ * new tab.
  */
-export default function Portfolio({ id, title, accent, lead, videos }) {
+export default function Portfolio({ id, title, accent, lead, videos: single, groups }) {
   const [active, setActive] = useState(null);
-  const step = useCallback((by) => setActive((i) => (i + by + videos.length) % videos.length), [videos.length]);
-  const prev = useCallback(() => step(-1), [step]);
-  const next = useCallback(() => step(1), [step]);
+  const [tab, setTab] = useState(0);
+  const sets = groups?.filter(({ items }) => items.length > 0) ?? [{ name: "Videos", items: single }];
+  const videos = sets[tab].items;
+  const step = (by) => setActive((i) => (i + by + videos.length) % videos.length);
   const current = active === null ? null : videos[active];
 
   return (
@@ -35,6 +41,16 @@ export default function Portfolio({ id, title, accent, lead, videos }) {
           </div>
           <Button href="/work">See all our work</Button>
         </div>
+
+        {sets.length > 1 && (
+          <div className={s.workTabs} role="group" aria-label="Type of work">
+            {sets.map(({ name }, i) => (
+              <button key={name} type="button" aria-pressed={i === tab} onClick={() => setTab(i)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
 
         <ul className={s.bento}>
           {videos.map((video, i) => (
@@ -59,20 +75,36 @@ export default function Portfolio({ id, title, accent, lead, videos }) {
                     }
                   />
                 )}
-                <button
-                  type="button"
-                  className={s.tileHit}
-                  aria-label={`Play ${video.title}, ${video.kind.toLowerCase()}`}
-                  onClick={() => setActive(i)}
-                >
-                  {!video.loop && (
-                    <span className={s.tilePlay} aria-hidden="true">
+                {video.href ? (
+                  <a
+                    className={s.tileHit}
+                    href={video.href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Visit the ${video.title} website (opens in a new tab)`}
+                  >
+                    <span className={cx(s.tilePlay, s.tileOpen)} aria-hidden="true">
                       <svg viewBox="0 0 24 24">
-                        <path d="M8 5.5v13l11-6.5z" />
+                        <path d="M7 17L17 7M9 7h8v8" />
                       </svg>
                     </span>
-                  )}
-                </button>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className={s.tileHit}
+                    aria-label={`${video.still ? "Enlarge" : "Play"} ${video.title}, ${video.kind.toLowerCase()}`}
+                    onClick={() => setActive(i)}
+                  >
+                    {!video.loop && (
+                      <span className={cx(s.tilePlay, video.still && s.tileOpen)} aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d={video.still ? "M12 5v14M5 12h14" : "M8 5.5v13l11-6.5z"} />
+                        </svg>
+                      </span>
+                    )}
+                  </button>
+                )}
               </div>
             </li>
           ))}
@@ -83,8 +115,8 @@ export default function Portfolio({ id, title, accent, lead, videos }) {
         item={current}
         label={current ? `${current.title}, ${current.kind.toLowerCase()} (${active + 1} of ${videos.length})` : ""}
         onClose={() => setActive(null)}
-        onPrev={prev}
-        onNext={next}
+        onPrev={() => step(-1)}
+        onNext={() => step(1)}
       />
     </section>
   );
