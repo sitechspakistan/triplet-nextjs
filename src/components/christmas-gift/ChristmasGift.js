@@ -46,10 +46,10 @@ const useNow = () =>
     () => 0
   );
 
-/** When this browser sent its video (seconds), or null if it hasn't. */
+/** When this browser sent its video (whole seconds), or null if it hasn't. */
 function sentBefore() {
   const cookie = document.cookie.split("; ").find((c) => c.startsWith(`${LIMIT_COOKIE}=`));
-  return cookie ? Number(cookie.split("=")[1]) / 1000 || 0 : null;
+  return cookie ? Math.floor(Number(cookie.split("=")[1]) / 1000) || 0 : null;
 }
 
 const readAsDataUrl = (file) =>
@@ -413,7 +413,7 @@ export default function ChristmasGift({ workshop = false, storage = false, initi
               </label>
               <p className={cx(s.full, s.hint)}>
                 We&rsquo;ll use your details to send the video and may get in touch about it. One free video per
-                visitor; a cookie remembers that you&rsquo;ve had yours.
+                visitor.
               </p>
             </div>
           )}

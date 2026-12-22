@@ -11,8 +11,6 @@ export const runtime = "nodejs";
 // Passing a few megabytes on to the mail server can take a moment.
 export const maxDuration = 60;
 
-// Campaign inbox, separate from MAIL_TO.
-const INBOX = (process.env.SANTA_MAIL_TO || "webefytoday@gmail.com").trim();
 const COOKIE_DAYS = 60;
 
 const fail = (error, status, extra) => Response.json({ success: false, error, ...extra }, { status });
@@ -123,7 +121,6 @@ export async function POST(req) {
 
   try {
     await sendToTeam({
-      inbox: INBOX,
       subject: `Christmas video: ${company} (${name})${hasVideo ? "" : " · video missing"}`,
       replyTo: { name, address: email },
       files: [
