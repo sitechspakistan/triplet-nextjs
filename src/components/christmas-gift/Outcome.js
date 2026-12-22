@@ -4,10 +4,10 @@ import Button from "@/components/ui/Button";
 import { DELIVERY_MINUTES } from "@/data/christmas-gift";
 import s from "./ChristmasGift.module.css";
 
-function Links() {
+function Links({ bookHref }) {
   return (
     <div className={s.links}>
-      <Button href="#book" variant="hot">
+      <Button href={bookHref} variant="hot">
         Book a free call
       </Button>
       <Button href="/work">See our work</Button>
@@ -16,7 +16,7 @@ function Links() {
 }
 
 /** Shown after sending: the 20-minute countdown. `left` is in seconds. */
-export function OnItsWay({ left, email }) {
+function OnItsWay({ left, email, bookHref }) {
   const minutes = Math.floor(left / 60);
   const seconds = String(left % 60).padStart(2, "0");
   return (
@@ -32,13 +32,13 @@ export function OnItsWay({ left, email }) {
         Can&rsquo;t find it by then? Check your spam folder. While you wait, book a call and tell us what you&rsquo;d
         make next.
       </p>
-      <Links />
+      <Links bookHref={bookHref} />
     </div>
   );
 }
 
 /** Shown when this browser has already made its one free video. */
-export function LimitReached() {
+function LimitReached({ bookHref }) {
   return (
     <div className={s.outcome}>
       <h2>You&rsquo;ve used your free video.</h2>
@@ -46,7 +46,20 @@ export function LimitReached() {
         It&rsquo;s one per visitor, and yours has already been made. Want something more interesting? Contact us and
         we&rsquo;ll make a custom video with your own story, characters and style.
       </p>
-      <Links />
+      <Links bookHref={bookHref} />
+    </div>
+  );
+}
+
+/** Replaces the form once a video was sent. `delivery` comes from useDelivery. */
+export default function Outcome({ delivery, email, bookHref }) {
+  return (
+    <div className={s.card} role="status">
+      {delivery.waiting ? (
+        <OnItsWay left={delivery.left} email={email} bookHref={bookHref} />
+      ) : (
+        <LimitReached bookHref={bookHref} />
+      )}
     </div>
   );
 }

@@ -19,7 +19,8 @@ export default async function WorkshopPage({ searchParams }) {
         <div className={s.intro}>
           <h1>Christmas Gift workshop</h1>
           <p className={s.lead}>
-            The visitor&rsquo;s details are filled in. Add the logo attached to the email, then download the video.
+            The visitor&rsquo;s details are filled in. If their email has a logo attached, add it. Then download the
+            video.
           </p>
         </div>
         <Workshop />

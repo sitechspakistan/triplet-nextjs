@@ -1,7 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { PRESENTS } from "@/data/free-christmas-present";
 import ChristmasGift from "./ChristmasGift";
+import ChristmasPresent from "./ChristmasPresent";
 
 const onHashChange = (update) => {
   addEventListener("hashchange", update);
@@ -25,5 +27,7 @@ export default function Workshop() {
     () => ""
   );
   // Keyed, so opening another lead's link starts afresh.
-  return <ChristmasGift key={hash} workshop initial={decode(hash)} />;
+  const initial = decode(hash);
+  const Tool = PRESENTS.some(({ id }) => id === initial?.template) ? ChristmasPresent : ChristmasGift;
+  return <Tool key={hash} workshop initial={initial} />;
 }

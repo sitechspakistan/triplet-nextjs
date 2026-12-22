@@ -234,12 +234,12 @@ ${STUDIO.email} · ${STUDIO.phone}`;
 }
 
 /** Thank-you for a Christmas Gift request. The team sends the video itself by hand. */
-export function santaAutoReply({ name, company, minutes }) {
+export function santaAutoReply({ name, company, minutes, seconds }) {
   const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Thank you, ${firstName(name)}! Santa’s on it.</h1>
 <p style="margin:0 0 16px;">We have everything we need for the ${escapeHtml(company)} Christmas video. We’ll send it to this address <strong>within ${minutes} minutes</strong>.</p>
 <p style="margin:0 0 8px;font-weight:700;">When it lands</p>
 ${nextSteps([
-  ["Watch it with the sound on", "It’s 12 seconds long and made for phones."],
+  ["Watch it with the sound on", `It’s ${seconds} seconds long and made for phones.`],
   ["Share it", "Post it, or send it to your clients and your team."],
   ["Can’t see it?", "Check your spam folder, or just reply to this email."],
 ])}

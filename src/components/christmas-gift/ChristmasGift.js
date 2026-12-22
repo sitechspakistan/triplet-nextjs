@@ -1,56 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { uploadPresigned } from "@vercel/blob/client";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
-import { DELIVERY_MINUTES, LIMITS, LIMIT_COOKIE, TEMPLATES } from "@/data/christmas-gift";
+import { LIMITS, TEMPLATES } from "@/data/christmas-gift";
 import { cx } from "@/lib/cx";
-import { LimitReached, OnItsWay } from "./Outcome";
+import { EMAIL_PATTERN, FormStatus, Honeypot } from "./FormParts";
+import Outcome from "./Outcome";
 import Preview from "./Preview";
 import TemplatePicker from "./TemplatePicker";
+import useDelivery from "./useDelivery";
 import useEngine, { VIDEO_FONTS } from "./useEngine";
 import s from "./ChristmasGift.module.css";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_PATTERN = /^[^\s]+\.[^\s.]{2,}$/;
 const END_CARD = 11.2;
 
-// With video storage connected, the video is made in full quality and uploaded there.
-// Without it, the video travels through our host, which takes about 4.5 MB per request, so
-// that copy is 720p and is made again at a lower bitrate if it still comes out too large.
-const STORAGE_BITRATE = 9e6;
+// For the copy attached to the email, when no video storage is connected.
 const EMAIL_BITRATES = [2.2e6, 1.5e6, 1e6];
-const EMAIL_MAX_BYTES = 3.6e6;
-
-// Off-screen field that only bots fill in; the API ignores those submissions.
-const HONEYPOT = { position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 };
-
-const BUSY_TEXT = {
-  making: "Making your video. Please keep this page open.",
-  uploading: "Sending your video to Santa. Please keep this page open.",
-  sending: "Almost done…",
-};
 
 const STEPS = ["Pick your video", "Add your brand", "Where should we send it?"];
 const STEP_FIELDS = [[], ["company", "website", "logo", "brief"], ["name", "email"]];
-
-const everySecond = (update) => {
-  const timer = setInterval(update, 1000);
-  return () => clearInterval(timer);
-};
-/** Current time in seconds; 0 until the page has loaded in the browser. */
-const useNow = () =>
-  useSyncExternalStore(
-    everySecond,
-    () => Math.floor(Date.now() / 1000),
-    () => 0
-  );
-
-/** When this browser sent its video (whole seconds), or null if it hasn't. */
-function sentBefore() {
-  const cookie = document.cookie.split("; ").find((c) => c.startsWith(`${LIMIT_COOKIE}=`));
-  return cookie ? Math.floor(Number(cookie.split("=")[1]) / 1000) || 0 : null;
-}
 
 const readAsDataUrl = (file) =>
   new Promise((resolve, reject) => {
@@ -60,43 +29,6 @@ const readAsDataUrl = (file) =>
     reader.readAsDataURL(file);
   });
 
-async function videoForEmail(engine, details, onProgress) {
-  try {
-    for (const bitrate of EMAIL_BITRATES) {
-      const video = await engine.makeVideo(details, { width: 720, bitrate, onProgress });
-      if (!video || video.blob.size <= EMAIL_MAX_BYTES) return video;
-    }
-  } catch (error) {
-    console.error("The video could not be made here:", error);
-  }
-  // We still get the details and make it ourselves.
-  return null;
-}
-
-/** Makes the full-quality video and uploads it to our storage. Null when any part fails. */
-async function videoInStorage(engine, details, onProgress, onUpload) {
-  try {
-    const video = await engine.makeVideo(details, { bitrate: STORAGE_BITRATE, onProgress });
-    if (!video) return null;
-    onUpload();
-    const slug =
-      details.company
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "video";
-    const { url } = await uploadPresigned(`christmas-gift/${slug}.mp4`, video.blob, {
-      access: "public",
-      contentType: "video/mp4",
-      handleUploadUrl: "/api/christmas-gift/upload",
-      onUploadProgress: ({ percentage }) => onProgress(percentage / 100),
-    });
-    return { url, silent: video.silent };
-  } catch (error) {
-    console.error("The video could not be uploaded:", error);
-    return null;
-  }
-}
-
 /**
  * The whole tool: three short steps beside a live preview. The finished video is
  * sent to us, never downloaded, and each browser gets one. `storage` says
@@ -105,9 +37,9 @@ async function videoInStorage(engine, details, onProgress, onUpload) {
  * `workshop` is our own version (/christmas-gift/workshop): details filled in from
  * the lead email, no limit, and a full-quality download instead of sending.
  */
-export default function ChristmasGift({ workshop = false, storage = false, initial }) {
+export default function ChristmasGift({ workshop = false, storage = false, bookHref = "/book-a-meeting", initial }) {
   const engine = useEngine();
-  const now = useNow();
+  const delivery = useDelivery({ engine, storage, workshop, emailBitrates: EMAIL_BITRATES });
   const [step, setStep] = useState(workshop ? 1 : 0);
   const [details, setDetails] = useState({
     template: TEMPLATES[0].id,
@@ -120,15 +52,11 @@ export default function ChristmasGift({ workshop = false, storage = false, initi
   const [logo, setLogo] = useState(null); // { name, src }
   const [errors, setErrors] = useState({});
   const [cue, setCue] = useState(null);
-  const [progress, setProgress] = useState(0);
-  const [status, setStatus] = useState("idle"); // idle | making | uploading | sending | sent | failed | limit
-  const [sentAt, setSentAt] = useState(null);
   const form = useRef(null);
   const moved = useRef(false);
-  const made = useRef(null); // the last video, so a failed send doesn't make it twice
   const idea = useRef(0);
 
-  const busy = ["making", "uploading", "sending"].includes(status);
+  const { busy } = delivery;
   const template = TEMPLATES.find(({ id }) => id === details.template) ?? TEMPLATES[0];
 
   // Move the keyboard to the new step, but not when the page first loads.
@@ -157,7 +85,7 @@ export default function ChristmasGift({ workshop = false, storage = false, initi
       if (!(await engine.setLogo(src))) throw new Error("Not an image");
       setLogo({ name: file.name, src });
       setErrors((e) => ({ ...e, logo: "" }));
-      made.current = null;
+      delivery.remake();
       setCue({ t: END_CARD });
     } catch {
       setErrors((e) => ({ ...e, logo: "That file couldn't be opened. Try a PNG, SVG or JPG." }));
@@ -205,88 +133,15 @@ export default function ChristmasGift({ workshop = false, storage = false, initi
     }
 
     setErrors({});
-    setProgress(0);
-    setStatus("making");
+    delivery.start();
     await engine.loadFonts(VIDEO_FONTS, `${details.company}${details.website}${details.brief}`);
-    if (workshop) await download();
-    else await send();
-  }
-
-  function startUpload() {
-    setProgress(0);
-    setStatus("uploading");
-  }
-
-  async function send() {
-    const key = JSON.stringify(details);
-    if (made.current?.key !== key) {
-      let video = storage && (await videoInStorage(engine, details, setProgress, startUpload));
-      if (!video) {
-        setProgress(0);
-        setStatus("making");
-        video = await videoForEmail(engine, details, setProgress);
-      }
-      made.current = { key, video };
+    if (workshop) {
+      setErrors({ form: await delivery.download(details) });
+      return;
     }
-    const { video } = made.current;
-
-    setStatus("sending");
-    try {
-      const body = new FormData();
-      for (const [name, value] of Object.entries({ ...details, ...person })) body.append(name, value);
-      body.append("nickname", form.current.elements.nickname.value);
-      body.append("page", location.pathname + location.search);
-      const logoPng = await engine.logoFile();
-      if (logoPng) body.append("logo", logoPng, "logo.png");
-      if (video) {
-        if (video.url) body.append("videoUrl", video.url);
-        else body.append("video", video.blob, "video.mp4");
-        body.append("silent", video.silent ? "yes" : "no");
-      }
-
-      const res = await fetch("/api/christmas-gift", { method: "POST", body });
-      if (res.ok) {
-        window.dataLayer?.push({ event: "christmas_gift_lead", template: details.template });
-        setSentAt(Math.floor(Date.now() / 1000));
-        setStatus("sent");
-      } else {
-        setStatus(res.status === 429 ? "limit" : "failed");
-      }
-    } catch {
-      setStatus("failed");
-    }
+    const nickname = form.current.elements.nickname.value;
+    await delivery.send(details, { ...person, nickname }, engine.logoFile);
   }
-
-  async function download() {
-    try {
-      const video = await engine.makeVideo(details, { onProgress: setProgress });
-      if (!video) throw new Error("No H.264 encoder");
-      const url = URL.createObjectURL(video.blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${
-        details.company
-          .trim()
-          .toLowerCase()
-          .replace(/[^\p{L}\p{N}]+/gu, "-") || "my"
-      }-christmas-video.mp4`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      setStatus("idle");
-      if (video.silent) setErrors({ form: "This browser couldn't add the music. Use Chrome on a computer." });
-    } catch (error) {
-      console.error(error);
-      setStatus("idle");
-      setErrors({ form: "The video couldn't be made here. Use Chrome on a computer." });
-    }
-  }
-
-  // After sending: the countdown first, then the limit message on later visits.
-  const previous = !workshop && now ? sentBefore() : null;
-  const since = sentAt ?? previous;
-  const left = since === null ? 0 : Math.max(0, since + DELIVERY_MINUTES * 60 - now);
-  const waiting = sentAt !== null || (previous !== null && left > 0);
-  const limited = !waiting && !busy && (status === "limit" || previous !== null);
 
   /** Shared props of a text field, with its error message. */
   const field = (key, value, onChange) => ({
@@ -309,13 +164,11 @@ export default function ChristmasGift({ workshop = false, storage = false, initi
     <div className={s.studio}>
       <Preview engine={engine} details={details} cue={cue} paused={busy} />
 
-      {waiting || limited ? (
-        <div className={s.card} role="status">
-          {waiting ? <OnItsWay left={Math.min(left, DELIVERY_MINUTES * 60)} email={person.email} /> : <LimitReached />}
-        </div>
+      {delivery.waiting || delivery.limited ? (
+        <Outcome delivery={delivery} email={person.email} bookHref={bookHref} />
       ) : (
         <form ref={form} className={s.card} onSubmit={handleSubmit} noValidate aria-label="Make your Christmas video">
-          <input name="nickname" tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT} />
+          <Honeypot />
 
           {!workshop && (
             <ol className={s.progress} aria-label={`Step ${step + 1} of ${STEPS.length}`}>
@@ -418,22 +271,7 @@ export default function ChristmasGift({ workshop = false, storage = false, initi
             </div>
           )}
 
-          {busy && (
-            <div className={s.making} role="status">
-              <progress max="1" value={status === "sending" ? undefined : progress} aria-label="Video progress" />
-              <p>{BUSY_TEXT[status]}</p>
-            </div>
-          )}
-          {errors.form && (
-            <p className={s.error} role="alert">
-              {errors.form}
-            </p>
-          )}
-          {status === "failed" && (
-            <p className={s.error} role="alert">
-              We couldn&rsquo;t send your video. Please check your connection and try again.
-            </p>
-          )}
+          <FormStatus delivery={delivery} problem={errors.form} />
 
           <div className={s.actions}>
             {!workshop && step > 0 && (

@@ -1,8 +1,10 @@
 // Christmas Gift: emails us the visitor's details with a link to their video (or a
 // smaller copy attached, when no video storage is connected), and sends the visitor a
-// thank-you. We then send them the video by hand.
+// thank-you. We then send them the video by hand. Used by /christmas-gift,
+// /christmas-present and /free-christmas-present.
 import { cookies } from "next/headers";
 import { DELIVERY_MINUTES, LIMITS, LIMIT_COOKIE, TEMPLATES } from "@/data/christmas-gift";
+import { PRESENTS } from "@/data/free-christmas-present";
 import { santaAutoReply, teamEmail } from "@/lib/email-templates";
 import { SITE_URL, clean, clientIp, isEmail, sendToTeam, sendToVisitor } from "@/lib/mailer";
 import { findVideo, storageReady } from "@/lib/video-storage";
@@ -57,8 +59,10 @@ export async function POST(req) {
   const company = field("company", LIMITS.company);
   const website = field("website", LIMITS.website);
   const brief = field("brief", LIMITS.brief);
-  const template = TEMPLATES.find(({ id }) => id === form.get("template"));
-  if (!name || !isEmail(email) || !company || !website || !brief || !template) {
+  // /free-christmas-present only asks for the company, name and email.
+  const present = PRESENTS.find(({ id }) => id === form.get("template"));
+  const template = present ?? TEMPLATES.find(({ id }) => id === form.get("template"));
+  if (!name || !isEmail(email) || !company || !template || (!present && (!website || !brief))) {
     return fail("Please fill in every field, with a valid email.", 400);
   }
 
@@ -92,12 +96,12 @@ export async function POST(req) {
       ["Name", name],
       ["Email", email],
       ["Company", company],
-      ["Website", website],
-      ["Video", `${template.name} (${template.look})`],
+      ...(present ? [] : [["Website", website]]),
+      ["Video", present ? `Snowy house (${present.name})` : `${template.name} (${template.look})`],
       [
         "File",
         !hasVideo
-          ? "MISSING. Their browser couldn't make the video, or the upload failed, so please make it yourself. Their logo is attached."
+          ? "MISSING. Their browser couldn't make the video, or the upload failed, so please make it yourself."
           : silent
             ? "Ready, but WITHOUT MUSIC. Their browser couldn't add sound, so please remake it before sending."
             : videoLink
@@ -106,11 +110,11 @@ export async function POST(req) {
       ],
       ...(videoLink ? [["Video link", videoLink]] : []),
     ],
-    long: { label: "Message in the video", value: brief },
+    long: present ? undefined : { label: "Message in the video", value: brief },
     action:
       videoLink && !silent
         ? { label: "Open the video", href: videoLink }
-        : workshopLink({ template: template.id, company, website, brief }),
+        : workshopLink({ template: template.id, company, ...(present ? {} : { website, brief }) }),
     replyEmail: email,
     meta: [
       ["Page", clean(form.get("page"), 300)],
@@ -138,7 +142,7 @@ export async function POST(req) {
   try {
     await sendToVisitor({
       to: { name, address: email },
-      ...santaAutoReply({ name, company, minutes: DELIVERY_MINUTES }),
+      ...santaAutoReply({ name, company, minutes: DELIVERY_MINUTES, seconds: present ? 20 : 12 }),
     });
   } catch (error) {
     console.error("[christmas-gift] Thank-you email failed:", error);

@@ -1,4 +1,5 @@
-/* Christmas Gift (/christmas-gift). */
+/* The free Christmas video pages: /christmas-gift, /christmas-present and
+   /free-christmas-present. */
 
 /* Night sky with two layers of falling snow. */
 .hero {
@@ -99,6 +100,50 @@
   height: 100%;
 }
 
+/* /free-christmas-present: the video is an SVG with a play button on top. */
+.screen,
+.screen svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.play span {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--coral);
+  transition: scale 0.2s;
+}
+
+.play:hover span {
+  scale: 1.08;
+}
+
+.play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -8px;
+  border-radius: 34px;
+}
+
+.play svg {
+  width: 32px;
+  fill: #fff;
+}
+
 .loading {
   position: absolute;
   inset: 0;
@@ -169,7 +214,8 @@
   opacity: 0;
 }
 
-.template canvas {
+.template canvas,
+.template .still {
   display: block;
   aspect-ratio: 9 / 16;
   width: 100%;
@@ -184,15 +230,26 @@
     translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.template:hover canvas {
+.still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.template .still {
+  overflow: hidden;
+}
+
+.template:hover :is(canvas, .still) {
   translate: 0 -4px;
 }
 
-.template input:checked + canvas {
+.template input:checked + :is(canvas, .still) {
   outline-color: var(--coral);
 }
 
-.template input:focus-visible + canvas {
+.template input:focus-visible + :is(canvas, .still) {
   outline-color: var(--ink);
 }
 
@@ -431,7 +488,8 @@
   }
 
   /* Shorter pictures, so all four fit on one screen. */
-  .template canvas {
+  .template canvas,
+  .template .still {
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: 50% 12%;
