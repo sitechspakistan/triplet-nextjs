@@ -1,0 +1,158 @@
+// Christmas Gift: emails us the visitor's details with a link to their video (or a
+// smaller copy attached, when no video storage is connected), and sends the visitor a
+// thank-you. We then send them the video by hand.
+import { cookies } from "next/headers";
+import { DELIVERY_MINUTES, LIMITS, LIMIT_COOKIE, TEMPLATES } from "@/data/christmas-gift";
+import { santaAutoReply, teamEmail } from "@/lib/email-templates";
+import { SITE_URL, clean, clientIp, isEmail, sendToTeam, sendToVisitor } from "@/lib/mailer";
+import { findVideo, storageReady } from "@/lib/video-storage";
+
+export const runtime = "nodejs";
+// Passing a few megabytes on to the mail server can take a moment.
+export const maxDuration = 60;
+
+// Campaign inbox, separate from MAIL_TO.
+const INBOX = (process.env.SANTA_MAIL_TO || "webefytoday@gmail.com").trim();
+const COOKIE_DAYS = 60;
+
+const fail = (error, status, extra) => Response.json({ success: false, error, ...extra }, { status });
+
+/** Bytes of an uploaded file, or null when it's missing, too large or not of the expected type. */
+async function upload(file, maxBytes, isType) {
+  if (!file || typeof file === "string" || !file.size || file.size > maxBytes) return null;
+  const bytes = Buffer.from(await file.arrayBuffer());
+  return isType(bytes) ? bytes : null;
+}
+
+const isMp4 = (bytes) => bytes.toString("latin1", 4, 8) === "ftyp";
+const isPng = (bytes) => bytes.toString("latin1", 1, 4) === "PNG";
+
+/** Private page that remakes this video in full quality. Off until SANTA_KEY is set. */
+function workshopLink(details) {
+  const key = process.env.SANTA_KEY?.trim();
+  if (!key) return undefined;
+  const data = Buffer.from(JSON.stringify(details)).toString("base64url");
+  return {
+    label: "Make it in full quality",
+    href: `${SITE_URL}/christmas-gift/workshop?key=${encodeURIComponent(key)}#${data}`,
+  };
+}
+
+export async function POST(req) {
+  const jar = await cookies();
+  if (jar.has(LIMIT_COOKIE)) return fail("You've already used your free video.", 429, { limit: true });
+
+  let form;
+  try {
+    form = await req.formData();
+  } catch {
+    return fail("Invalid request.", 400);
+  }
+
+  // Hidden field: people never see it, spam bots fill it in. Pretend it worked.
+  if (clean(form.get("nickname"))) return Response.json({ success: true });
+
+  // One line each, so nothing can break out of an email header.
+  const field = (key, max) => clean(form.get(key), max).replace(/\s+/g, " ");
+  const name = field("name", LIMITS.name);
+  const email = field("email", 254);
+  const company = field("company", LIMITS.company);
+  const website = field("website", LIMITS.website);
+  const brief = field("brief", LIMITS.brief);
+  const template = TEMPLATES.find(({ id }) => id === form.get("template"));
+  if (!name || !isEmail(email) || !company || !website || !brief || !template) {
+    return fail("Please fill in every field, with a valid email.", 400);
+  }
+
+  const [video, logo] = await Promise.all([
+    upload(form.get("video"), 4e6, isMp4),
+    upload(form.get("logo"), 1e6, isPng),
+  ]);
+  // Already uploaded by the browser: only pass on links to our own storage.
+  const uploaded = clean(form.get("videoUrl"), 500);
+  let videoLink = "";
+  if (uploaded && storageReady()) {
+    try {
+      videoLink = await findVideo(uploaded);
+    } catch (error) {
+      console.error("[christmas-gift] Could not find the uploaded video:", error);
+    }
+  }
+  const hasVideo = Boolean(video || videoLink);
+  const silent = form.get("silent") === "yes";
+  const file =
+    company
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/^-|-$/g, "") || "company";
+  const due = new Date(Date.now() + DELIVERY_MINUTES * 60_000);
+
+  const team = teamEmail({
+    title: `${company} · Christmas video`,
+    intro: `${name} is waiting for this video. Send it by ${due.toUTCString()}.`,
+    fields: [
+      ["Name", name],
+      ["Email", email],
+      ["Company", company],
+      ["Website", website],
+      ["Video", `${template.name} (${template.look})`],
+      [
+        "File",
+        !hasVideo
+          ? "MISSING. Their browser couldn't make the video, or the upload failed, so please make it yourself. Their logo is attached."
+          : silent
+            ? "Ready, but WITHOUT MUSIC. Their browser couldn't add sound, so please remake it before sending."
+            : videoLink
+              ? "Full quality, ready to send. Use the link below."
+              : "Attached (smaller copy), ready to send",
+      ],
+      ...(videoLink ? [["Video link", videoLink]] : []),
+    ],
+    long: { label: "Message in the video", value: brief },
+    action:
+      videoLink && !silent
+        ? { label: "Open the video", href: videoLink }
+        : workshopLink({ template: template.id, company, website, brief }),
+    replyEmail: email,
+    meta: [
+      ["Page", clean(form.get("page"), 300)],
+      ["IP", clientIp(req)],
+      ["Sent", new Date().toUTCString()],
+    ],
+  });
+
+  try {
+    await sendToTeam({
+      inbox: INBOX,
+      subject: `Christmas video: ${company} (${name})${hasVideo ? "" : " · video missing"}`,
+      replyTo: { name, address: email },
+      files: [
+        ...(video ? [{ filename: `${file}-christmas-video.mp4`, content: video, contentType: "video/mp4" }] : []),
+        ...(logo ? [{ filename: `${file}-logo.png`, content: logo, contentType: "image/png" }] : []),
+      ],
+      ...team,
+    });
+  } catch (error) {
+    console.error("[christmas-gift] Could not email the team:", error);
+    return fail("We couldn't send your video.", 500);
+  }
+
+  // The lead is safe once the team has it; a failed thank-you shouldn't show an error.
+  try {
+    await sendToVisitor({
+      to: { name, address: email },
+      ...santaAutoReply({ name, company, minutes: DELIVERY_MINUTES }),
+    });
+  } catch (error) {
+    console.error("[christmas-gift] Thank-you email failed:", error);
+  }
+
+  // Readable by the page, which shows the countdown and then the limit message.
+  jar.set(LIMIT_COOKIE, String(Date.now()), {
+    path: "/",
+    maxAge: COOKIE_DAYS * 24 * 60 * 60,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
+  return Response.json({ success: true });
+}

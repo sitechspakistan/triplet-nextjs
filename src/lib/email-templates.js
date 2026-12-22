@@ -71,9 +71,9 @@ const studioFooter = `<strong style="color:${BRAND.ink};">Creative Triplet</stro
 /**
  * New-submission email for the team. `fields` is [label, value] pairs; empty
  * values show as "Not provided". `long` is an optional free-text field shown
- * in full below the table.
+ * in full below the table, `action` an optional extra { label, href } button.
  */
-export function teamEmail({ title, intro, fields, long, replyEmail, meta }) {
+export function teamEmail({ title, intro, fields, long, action, replyEmail, meta }) {
   const rows = fields
     .map(
       ([label, value], i) => `<tr>
@@ -98,6 +98,7 @@ export function teamEmail({ title, intro, fields, long, replyEmail, meta }) {
 <p style="margin:0 0 24px;color:${BRAND.mute};">${escapeHtml(intro)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${BRAND.line};border-radius:12px;border-collapse:separate;">${rows}</table>
 ${longBlock}
+${action ? `<div style="margin-top:28px;">${button(action.href, action.label, BRAND.ink)}</div>` : ""}
 ${replyEmail ? `<div style="margin-top:28px;">${button(`mailto:${replyEmail}`, `Reply to ${replyEmail}`)}</div>` : ""}`;
 
   const footer = `Sent from the form on <a href="${SITE_URL}" style="color:${BRAND.mute};">creativetriplet.com</a>. Hitting reply goes straight to the sender.${metaLine ? `<br>${metaLine}` : ""}`;
@@ -108,6 +109,7 @@ ${replyEmail ? `<div style="margin-top:28px;">${button(`mailto:${replyEmail}`, `
     "",
     ...fields.map(([label, value]) => `${label}: ${value || "Not provided"}`),
     long?.value ? `\n${long.label}:\n${long.value}` : "",
+    action ? `\n${action.label}: ${action.href}` : "",
     "",
     metaLine,
   ].join("\n");
@@ -227,6 +229,45 @@ ${STUDIO.email} · ${STUDIO.phone}`;
       body,
       footer,
     }),
+    text,
+  };
+}
+
+/** Thank-you for a Christmas Gift request. The team sends the video itself by hand. */
+export function santaAutoReply({ name, company, minutes }) {
+  const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Thank you, ${firstName(name)}! Santa’s on it.</h1>
+<p style="margin:0 0 16px;">We have everything we need for the ${escapeHtml(company)} Christmas video. We’ll send it to this address <strong>within ${minutes} minutes</strong>.</p>
+<p style="margin:0 0 8px;font-weight:700;">When it lands</p>
+${nextSteps([
+  ["Watch it with the sound on", "It’s 12 seconds long and made for phones."],
+  ["Share it", "Post it, or send it to your clients and your team."],
+  ["Can’t see it?", "Check your spam folder, or just reply to this email."],
+])}
+<p style="margin:0 0 6px;">Want something bigger next year? We make custom videos with your own story and characters:</p>
+${button(`${SITE_URL}/book-a-meeting`, "Book a free call", BRAND.coral)}
+<p style="margin:26px 0 6px;">Or take a look at what we’ve made for others:</p>
+${button(`${SITE_URL}/work`, "Browse our work", BRAND.ink)}
+<p style="margin:28px 0 0;">Merry Christmas,<br><strong>The Creative Triplet team</strong></p>`;
+
+  const footer = `${studioFooter}<br><br>You’re receiving this because you asked for a free Christmas video on our website.`;
+
+  const text = `Thank you, ${(name || "").trim().split(/\s+/)[0] || "there"}! Santa's on it.
+
+We have everything we need for the ${company} Christmas video. We'll send it to this address within ${minutes} minutes.
+
+Can't see it by then? Check your spam folder, or just reply to this email.
+
+Want something bigger next year? We make custom videos with your own story and characters.
+Book a free call: ${SITE_URL}/book-a-meeting
+Browse our work: ${SITE_URL}/work
+
+Merry Christmas,
+The Creative Triplet team
+${STUDIO.email} · ${STUDIO.phone}`;
+
+  return {
+    subject: `Thank you! Your Christmas video arrives within ${minutes} minutes`,
+    html: layout({ preheader: `We’ll send your video to this address within ${minutes} minutes.`, body, footer }),
     text,
   };
 }

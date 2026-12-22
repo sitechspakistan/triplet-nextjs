@@ -1,0 +1,447 @@
+/* Christmas Gift (/christmas-gift). */
+
+/* Night sky with two layers of falling snow. */
+.hero {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(36px, 4vw, 64px)) 0 clamp(64px, 7vw, 120px);
+  overflow: hidden;
+  background:
+    radial-gradient(45% 40% at 82% 12%, #f99e1c26, transparent 70%),
+    linear-gradient(#17123a, #332d70 55%, #17123a 92%, var(--ink));
+  isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -420px 0 0;
+  background-image:
+    radial-gradient(circle at 60px 80px, #fff 1.6px, transparent 2.2px),
+    radial-gradient(circle at 230px 190px, #ffffffb3 2.2px, transparent 2.8px),
+    radial-gradient(circle at 340px 330px, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 130px 360px, #ffffff99 1.8px, transparent 2.4px);
+  background-size: 420px 420px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero::after {
+  background-position: 170px 0;
+  background-size: 420px 420px;
+  opacity: 0.28;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: fall 26s linear infinite;
+  }
+  .hero::after {
+    animation: fall 44s linear infinite;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(420px);
+  }
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  margin-bottom: clamp(32px, 4vw, 60px);
+  text-align: center;
+}
+
+.intro h1 {
+  margin-top: 18px;
+  font-size: var(--fs-h1);
+}
+
+.intro .lead {
+  max-width: 620px;
+  margin-top: 18px;
+  color: #dcd8f2;
+}
+
+/* Cal.com calendar, on the same black as /book-a-meeting */
+.booking {
+  background: #000;
+}
+
+/* The tool: live preview and form */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 660px);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  overflow: hidden;
+  border: 9px solid var(--ink);
+  border-radius: 44px;
+  background: #272559;
+  box-shadow:
+    0 0 0 1px #ffffff33,
+    0 60px 110px -40px #000;
+}
+
+.phone canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #dcd8f2;
+}
+
+.card {
+  position: relative;
+  padding: clamp(22px, 2.6vw, 44px);
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: 0 50px 100px -50px #000;
+  color: #4a4a4a;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #dcdcd8;
+  transition: background-color 0.4s;
+}
+
+.progress .reached {
+  background: var(--coral);
+}
+
+.stepTitle {
+  margin-bottom: 22px;
+  color: var(--ink);
+  font-size: clamp(24px, 2vw, 34px);
+  line-height: 1.15;
+}
+
+.stepTitle:focus {
+  outline: none;
+}
+
+/* Template cards */
+.templates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.template {
+  position: relative;
+  display: block;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.template input {
+  position: absolute;
+  opacity: 0;
+}
+
+.template canvas {
+  display: block;
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: #272559;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition:
+    outline-color 0.2s,
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.template:hover canvas {
+  translate: 0 -4px;
+}
+
+.template input:checked + canvas {
+  outline-color: var(--coral);
+}
+
+.template input:focus-visible + canvas {
+  outline-color: var(--ink);
+}
+
+.template b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.template span {
+  color: #6b6b6b;
+  font-size: 14px;
+}
+
+/* Fields */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.templates + .fields {
+  margin-top: 26px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.fields label {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fields input:not([type="file"]),
+.fields textarea,
+.file {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 13px 15px;
+  border: 1px solid #cfcfca;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  /* 16px or more, or iPhones zoom in on the field. */
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.fields textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.fields ::placeholder {
+  color: #767676;
+  opacity: 1;
+}
+
+.fields input:focus-visible,
+.fields textarea:focus-visible,
+.file:focus-within {
+  outline: 3px solid var(--coral);
+  outline-offset: 1px;
+}
+
+.fields [aria-invalid="true"],
+.fields .fileError {
+  border-color: var(--red);
+}
+
+.fields .file {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  border-style: dashed;
+}
+
+.file img {
+  width: auto;
+  max-width: 90px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.file span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.briefTop {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.suggest {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--red);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.suggest:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.hint {
+  display: block;
+  margin-top: 7px;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.error {
+  display: block;
+  margin-top: 6px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.making {
+  margin-top: 22px;
+  color: var(--ink);
+}
+
+.making progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--coral);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* "Back" is an outlined button made for dark backgrounds. */
+.card .actions > :first-child:not(:last-child),
+.links > :last-child {
+  border-color: #cfcfca;
+  color: var(--ink);
+}
+
+.card .actions > :first-child:not(:last-child):hover,
+.links > :last-child:hover {
+  color: #fff;
+}
+
+/* After sending, or when the one free video is used up */
+.outcome h2 {
+  color: var(--ink);
+  font-size: clamp(28px, 2.6vw, 44px);
+  line-height: 1.1;
+}
+
+.outcome p {
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+.outcome b {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.outcome .countdown {
+  color: var(--red);
+  font-size: clamp(44px, 5vw, 84px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .studio {
+    grid-template-columns: minmax(0, 660px);
+    gap: 28px;
+  }
+
+  .phone {
+    width: min(52vw, 260px);
+    margin-inline: auto;
+    border-width: 7px;
+    border-radius: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .templates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Shorter pictures, so all four fit on one screen. */
+  .template canvas {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions > :last-child {
+    flex: 1;
+  }
+}
