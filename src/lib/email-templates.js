@@ -234,6 +234,39 @@ ${STUDIO.email} · ${STUDIO.phone}`;
 }
 
 /** Thank-you for a Christmas Gift request. The team sends the video itself by hand. */
+/** The finished Christmas video. `video` is { url, downloadUrl } from our storage. */
+export function videoReadyEmail({ name, company, video }) {
+  const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Your video is ready, ${firstName(name)}!</h1>
+<p style="margin:0 0 16px;">The ${escapeHtml(company)} Christmas video is finished. Click below to download it.</p>
+${button(video.downloadUrl, "Download my video", BRAND.coral)}
+<p style="margin:16px 0 0;font-size:14px;color:${BRAND.mute};">On a phone, or just want a look first? <a href="${escapeHtml(video.url)}" style="color:${BRAND.ink};">Watch it in your browser</a>.</p>
+<p style="margin:28px 0 6px;">Post it, or send it to your clients and your team. And if you’d like a video with your own story and characters, let’s talk:</p>
+${button(`${SITE_URL}/book-a-meeting`, "Book a free call", BRAND.ink)}
+<p style="margin:28px 0 0;">Merry Christmas,<br><strong>The Creative Triplet team</strong></p>`;
+
+  const footer = `${studioFooter}<br><br>You’re receiving this because you asked for a free Christmas video on our website.`;
+
+  const text = `Your video is ready, ${(name || "").trim().split(/\s+/)[0] || "there"}!
+
+The ${company} Christmas video is finished.
+
+Download it: ${video.downloadUrl}
+Watch it in your browser: ${video.url}
+
+Want a video with your own story and characters?
+Book a free call: ${SITE_URL}/book-a-meeting
+
+Merry Christmas,
+The Creative Triplet team
+${STUDIO.email} · ${STUDIO.phone}`;
+
+  return {
+    subject: `Your ${company} Christmas video is ready`,
+    html: layout({ preheader: "Click to download your free Christmas video.", body, footer }),
+    text,
+  };
+}
+
 export function santaAutoReply({ name, company, minutes, seconds }) {
   const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Thank you, ${firstName(name)}! Santa’s on it.</h1>
 <p style="margin:0 0 16px;">We have everything we need for the ${escapeHtml(company)} Christmas video. We’ll send it to this address <strong>within ${minutes} minutes</strong>.</p>

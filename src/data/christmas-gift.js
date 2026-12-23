@@ -1,7 +1,10 @@
 // Content of /christmas-gift, the free Christmas video campaign.
 
-/** Promised delivery time, on the page and in the thank-you email. */
-export const DELIVERY_MINUTES = 20;
+/**
+ * Promised delivery time, on the page and in the thank-you email. n8n waits 4 minutes
+ * before sending the video (the "Christmas Gift leads" workflow), so change both together.
+ */
+export const DELIVERY_MINUTES = 5;
 
 /** Set after a visitor sends their video; holds the time it was sent. One video each. */
 export const LIMIT_COOKIE = "christmas_gift";
@@ -78,14 +81,13 @@ const christmasGift = {
   name: "Christmas Gift",
   seo: {
     title: "Christmas Gift | A Free Christmas Video for Your Brand",
-    description:
-      "Pick a Christmas video, add your logo and message, and get it by email within 20 minutes. Free, from the team at Creative Triplet.",
+    description: `Pick a Christmas video, add your logo and message, and get it by email within ${DELIVERY_MINUTES} minutes. Free, from the team at Creative Triplet.`,
   },
   hero: {
     tag: "A Christmas gift from Creative Triplet",
     title: "A free Christmas video",
     accent: "for your brand.",
-    lead: "Pick a style, add your logo and a few words. Watch it come together live, then find it in your inbox within 20 minutes.",
+    lead: `Pick a style, add your logo and a few words. Watch it come together live, then find it in your inbox within ${DELIVERY_MINUTES} minutes.`,
   },
   booking: {
     title: "Want a video",

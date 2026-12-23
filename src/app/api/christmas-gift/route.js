@@ -1,10 +1,13 @@
 // Christmas Gift: emails us the visitor's details with a link to their video (or a
 // smaller copy attached, when no video storage is connected), and sends the visitor a
-// thank-you. We then send them the video by hand. Used by /christmas-gift,
+// thank-you. n8n then adds them to our Google Sheet and has their video emailed a few
+// minutes later (./deliver). Without n8n we send the video by hand. Used by /christmas-gift,
 // /christmas-present and /free-christmas-present.
+import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { DELIVERY_MINUTES, LIMITS, LIMIT_COOKIE, TEMPLATES } from "@/data/christmas-gift";
 import { PRESENTS } from "@/data/free-christmas-present";
+import { automationReady, sendToN8n } from "@/lib/automation";
 import { santaAutoReply, teamEmail } from "@/lib/email-templates";
 import { SITE_URL, clean, clientIp, isEmail, sendToTeam, sendToVisitor } from "@/lib/mailer";
 import { findVideo, storageReady } from "@/lib/video-storage";
@@ -75,13 +78,15 @@ export async function POST(req) {
   let videoLink = "";
   if (uploaded && storageReady()) {
     try {
-      videoLink = await findVideo(uploaded);
+      videoLink = (await findVideo(uploaded)).url;
     } catch (error) {
       console.error("[christmas-gift] Could not find the uploaded video:", error);
     }
   }
   const hasVideo = Boolean(video || videoLink);
   const silent = form.get("silent") === "yes";
+  // n8n only sends finished videos; the others need us first.
+  const automatic = automationReady() && Boolean(videoLink) && !silent;
   const file =
     company
       .toLowerCase()
@@ -89,15 +94,20 @@ export async function POST(req) {
       .replace(/^-|-$/g, "") || "company";
   const due = new Date(Date.now() + DELIVERY_MINUTES * 60_000);
 
+  const style = present ? `Snowy house (${present.name})` : `${template.name} (${template.look})`;
+  const page = clean(form.get("page"), 300);
+
   const team = teamEmail({
     title: `${company} · Christmas video`,
-    intro: `${name} is waiting for this video. Send it by ${due.toUTCString()}.`,
+    intro: automatic
+      ? `${name} gets this video by email automatically within ${DELIVERY_MINUTES} minutes. You don't need to do anything.`
+      : `${name} is waiting for this video. Send it by ${due.toUTCString()}.`,
     fields: [
       ["Name", name],
       ["Email", email],
       ["Company", company],
       ...(present ? [] : [["Website", website]]),
-      ["Video", present ? `Snowy house (${present.name})` : `${template.name} (${template.look})`],
+      ["Video", style],
       [
         "File",
         !hasVideo
@@ -105,7 +115,9 @@ export async function POST(req) {
           : silent
             ? "Ready, but WITHOUT MUSIC. Their browser couldn't add sound, so please remake it before sending."
             : videoLink
-              ? "Full quality, ready to send. Use the link below."
+              ? automatic
+                ? "Full quality, sent to them automatically"
+                : "Full quality, ready to send. Use the link below."
               : "Attached (smaller copy), ready to send",
       ],
       ...(videoLink ? [["Video link", videoLink]] : []),
@@ -117,7 +129,7 @@ export async function POST(req) {
         : workshopLink({ template: template.id, company, ...(present ? {} : { website, brief }) }),
     replyEmail: email,
     meta: [
-      ["Page", clean(form.get("page"), 300)],
+      ["Page", page],
       ["IP", clientIp(req)],
       ["Sent", new Date().toUTCString()],
     ],
@@ -138,15 +150,47 @@ export async function POST(req) {
     return fail("We couldn't send your video.", 500);
   }
 
-  // The lead is safe once the team has it; a failed thank-you shouldn't show an error.
-  try {
-    await sendToVisitor({
-      to: { name, address: email },
-      ...santaAutoReply({ name, company, minutes: DELIVERY_MINUTES, seconds: present ? 20 : 12 }),
-    });
-  } catch (error) {
-    console.error("[christmas-gift] Thank-you email failed:", error);
-  }
+  // The lead is safe once the team has it, so nothing below shows the visitor an error.
+  const thankYou = sendToVisitor({
+    to: { name, address: email },
+    ...santaAutoReply({ name, company, minutes: DELIVERY_MINUTES, seconds: present ? 20 : 12 }),
+  }).catch((error) => console.error("[christmas-gift] Thank-you email failed:", error));
+
+  const handOver = async () => {
+    if (!automationReady()) return;
+    try {
+      const lead = {
+        id: randomUUID(),
+        name,
+        email,
+        company,
+        website,
+        message: brief,
+        page,
+        style,
+        videoUrl: videoLink,
+      };
+      await sendToN8n({ ...lead, automatic });
+    } catch (error) {
+      console.error("[christmas-gift] Could not hand the lead to n8n:", error);
+      await sendToTeam({
+        subject: `Check n8n: ${company} (${name})`,
+        replyTo: { name, address: email },
+        ...teamEmail({
+          title: `${company} is not in the Google Sheet`,
+          intro: "n8n didn't confirm this lead, so check it there. If it's missing, please send the video yourself.",
+          fields: [
+            ["Name", name],
+            ["Email", email],
+            ["Video link", videoLink],
+          ],
+          replyEmail: email,
+          meta: [["Sent", new Date().toUTCString()]],
+        }),
+      }).catch((problem) => console.error("[christmas-gift] The n8n warning failed:", problem));
+    }
+  };
+  await Promise.all([thankYou, handOver()]);
 
   // Readable by the page, which shows the countdown and then the limit message.
   jar.set(LIMIT_COOKIE, String(Date.now()), {

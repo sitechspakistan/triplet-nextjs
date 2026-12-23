@@ -1,5 +1,6 @@
 // Content of /free-christmas-present, the short version of the free Christmas video
 // campaign: visitors only give their company name, name and email.
+import { DELIVERY_MINUTES } from "./christmas-gift";
 
 /** The video in four colors. The names in `colors` are used by lib/christmas-gift/present-engine.js. */
 export const PRESENTS = [
@@ -97,14 +98,13 @@ const freeChristmasPresent = {
   path: "/free-christmas-present",
   seo: {
     title: "Free Christmas Present | A Christmas Video for Your Company",
-    description:
-      "Add your company name, pick your colors, and get your free Christmas video by email within 20 minutes. From the team at Creative Triplet.",
+    description: `Add your company name, pick your colors, and get your free Christmas video by email within ${DELIVERY_MINUTES} minutes. From the team at Creative Triplet.`,
   },
   hero: {
     tag: "A Christmas present from Creative Triplet",
     title: "A free Christmas video",
     accent: "with your name on it.",
-    lead: "Add your company name and pick your colors. Press play to see it, then find it in your inbox within 20 minutes.",
+    lead: `Add your company name and pick your colors. Press play to see it, then find it in your inbox within ${DELIVERY_MINUTES} minutes.`,
   },
 };
 

@@ -15,7 +15,7 @@ function Links({ bookHref }) {
   );
 }
 
-/** Shown after sending: the 20-minute countdown. `left` is in seconds. */
+/** Shown after sending: the countdown to the delivery. `left` is in seconds. */
 function OnItsWay({ left, email, bookHref }) {
   const minutes = Math.floor(left / 60);
   const seconds = String(left % 60).padStart(2, "0");

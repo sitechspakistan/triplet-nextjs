@@ -13,12 +13,12 @@ export const storageReady = () => Boolean(process.env.BLOB_STORE_ID || process.e
 /** The only names the browser may upload to, e.g. "christmas-gift/acme.mp4". */
 export const isVideoPath = (path) => /^christmas-gift\/[a-z0-9-]{1,60}\.mp4$/.test(path);
 
-/** Checks that `url` is a video in our own store and returns its address. */
+/** Checks that `url` is a video in our own store and returns it: { url, downloadUrl, … }. */
 export async function findVideo(url) {
   // Throws when the file isn't in our store.
   const file = await head(url);
   if (!file.pathname.startsWith(FOLDER) || file.contentType !== VIDEO_TYPE) {
     throw new Error("The uploaded file is not a Christmas Gift video.");
   }
-  return file.url;
+  return file;
 }
