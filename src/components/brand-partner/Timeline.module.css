@@ -1,0 +1,84 @@
+.stage {
+  position: relative;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+}
+
+.top h2 {
+  font-size: clamp(30px, 2.9vw, 46px);
+}
+
+.top p {
+  margin-top: 18px;
+}
+
+/* A staircase: every stage (--i) starts one step higher than the last. */
+.stage ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage li {
+  margin-top: calc((4 - var(--i)) * clamp(96px, 9.4vw, 128px));
+  padding: 104px 26px 0 0;
+}
+
+.stage ol h3 {
+  font-size: clamp(22px, 1.8vw, 30px);
+}
+
+.stage small {
+  display: block;
+  margin: 4px 0 14px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stage li p {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.stage li b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Straight down, with the line on the left. */
+@media (max-width: 1020px) {
+  .top {
+    position: static;
+    width: auto;
+    margin-bottom: 40px;
+  }
+
+  .stage ol {
+    grid-template-columns: 1fr;
+  }
+
+  .stage li {
+    max-width: 640px;
+    margin: 0;
+    padding: 0 0 44px 84px;
+  }
+}
