@@ -14,9 +14,6 @@ export const maxDuration = 60;
 
 const COOKIE_DAYS = 60;
 
-// TEMPORARY, for testing: our copies go here instead of to MAIL_TO. Set to "" to go back.
-const TEST_INBOX = "webefytoday@gmail.com";
-
 const fail = (error, status, extra) => Response.json({ success: false, error, ...extra }, { status });
 
 /** Bytes of the visitor's logo, or null when it's missing, too large or not a PNG. */
@@ -91,7 +88,6 @@ export async function POST(req) {
 
   try {
     await sendToTeam({
-      testInbox: TEST_INBOX,
       subject: `New Year video lead: ${name}${videoLink ? "" : " · video missing"}`,
       replyTo,
       // Only needed when we have to make the video ourselves.
@@ -131,7 +127,6 @@ export async function POST(req) {
     } catch (error) {
       console.error("[new-year] Could not hand the lead to n8n:", error);
       await sendToTeam({
-        testInbox: TEST_INBOX,
         subject: `Check n8n: ${name} (New Year video)`,
         replyTo,
         ...videoLeadEmail({
