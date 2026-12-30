@@ -1,0 +1,83 @@
+/* All sizes are a share of the phone's width (cqw), so it looks the same at any size. */
+.phone {
+  container-type: inline-size;
+  isolation: isolate;
+  width: 100%;
+}
+
+.body {
+  --frame: #0b0b0b;
+  --edge-line: #ffffff40;
+
+  position: relative;
+  padding: 2.8cqw;
+  border-radius: 14cqw;
+  background: var(--frame);
+  box-shadow:
+    0 0 0 1px var(--edge-line),
+    0 16cqw 30cqw -14cqw #000000d9;
+}
+
+.white {
+  --frame: #fff;
+  --edge-line: #0000001f;
+}
+
+/* Side buttons */
+.body::before,
+.body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 2cqw;
+  border-radius: 1cqw;
+  background: var(--frame);
+  box-shadow: 0 0 0 1px var(--edge-line);
+}
+
+.body::before {
+  top: 42cqw;
+  left: -0.9cqw;
+  height: 14cqw;
+}
+
+.body::after {
+  top: 48cqw;
+  right: -0.9cqw;
+  height: 22cqw;
+}
+
+.screen {
+  position: relative;
+  padding: 11cqw 0 8cqw;
+  overflow: hidden;
+  border-radius: 11.4cqw;
+  background: linear-gradient(var(--top) 50%, var(--bottom) 50%);
+}
+
+.view {
+  position: relative;
+  aspect-ratio: 9 / 16;
+}
+
+.camera,
+.home {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 99px;
+}
+
+.camera {
+  top: 3.2cqw;
+  width: 26cqw;
+  height: 7cqw;
+  background: #000;
+}
+
+.home {
+  bottom: 2.6cqw;
+  width: 34cqw;
+  height: 1.3cqw;
+  background: #ffffffb3;
+}

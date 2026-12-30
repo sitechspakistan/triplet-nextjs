@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import useDelivery from "@/components/campaign/useDelivery";
 import Button from "@/components/ui/Button";
-import { LIMITS, TEMPLATES } from "@/data/christmas-gift";
+import { CAMPAIGN, LIMITS, TEMPLATES } from "@/data/christmas-gift";
 import { cx } from "@/lib/cx";
 import { EMAIL_PATTERN, FormStatus, Honeypot } from "./FormParts";
 import Outcome from "./Outcome";
 import Preview from "./Preview";
 import TemplatePicker from "./TemplatePicker";
-import useDelivery from "./useDelivery";
 import useEngine, { VIDEO_FONTS } from "./useEngine";
 import s from "./ChristmasGift.module.css";
 
@@ -39,7 +39,7 @@ const readAsDataUrl = (file) =>
  */
 export default function ChristmasGift({ workshop = false, storage = false, bookHref = "/book-a-meeting", initial }) {
   const engine = useEngine();
-  const delivery = useDelivery({ engine, storage, workshop, emailBitrates: EMAIL_BITRATES });
+  const delivery = useDelivery({ campaign: CAMPAIGN, engine, storage, workshop, emailBitrates: EMAIL_BITRATES });
   const [step, setStep] = useState(workshop ? 1 : 0);
   const [details, setDetails] = useState({
     template: TEMPLATES[0].id,

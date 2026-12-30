@@ -2,18 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DURATION, STILL, drawLogo } from "@/lib/new-year/engine";
+import Phone from "./Phone";
 import s from "./Create.module.css";
-
-/** A frame of small party lights in the colors of the look. Drawn as one picture, so it scales with the video. */
-const Lights = () => (
-  <svg className={s.lights} viewBox="0 0 1000 1678" aria-hidden="true">
-    <rect className={s.lightsShadow} x="-20" y="24" width="1000" height="1678" rx="72" />
-    <rect className={s.lightsBoard} x="5" y="5" width="990" height="1668" rx="68" />
-    {/* Zero-length dashes with round ends make evenly spaced dots; the two sets alternate. */}
-    <rect className={s.bulbs} x="34" y="34" width="932" height="1610" rx="42" pathLength="76" />
-    <rect className={s.bulbs} x="34" y="34" width="932" height="1610" rx="42" pathLength="76" />
-  </svg>
-);
 
 /**
  * The visitor's video: our animation with their logo drawn on top. It rests on
@@ -99,8 +89,7 @@ export default function Preview({ look, art, options, paused, muted, onMute }) {
 
   return (
     <div className={s.stage}>
-      <div className={s.board}>
-        <Lights />
+      <Phone look={look}>
         <div className={s.frame}>
           <video
             ref={video}
@@ -137,7 +126,7 @@ export default function Preview({ look, art, options, paused, muted, onMute }) {
           </button>
           {loading && playing && <p className={s.loading}>Loading the video…</p>}
         </div>
-      </div>
+      </Phone>
       <div className={s.bar}>
         <button type="button" onClick={toggle} disabled={paused}>
           {playing ? "Pause" : "Play"}

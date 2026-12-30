@@ -85,7 +85,7 @@
   stroke-linejoin: round;
 }
 
-/* A phone in front of two pictures of the other looks */
+/* A dark phone in front of two white ones */
 .fan {
   position: relative;
   display: grid;
@@ -95,23 +95,12 @@
 
 .fanMain {
   position: relative;
-  width: min(56%, 320px);
-  overflow: hidden;
-  border: 8px solid var(--ink);
-  border-radius: 40px;
-  box-shadow:
-    0 0 0 1px #ffffff33,
-    0 60px 110px -40px #000;
+  width: min(54%, 310px);
 }
 
 .fanSide {
   position: absolute;
-  aspect-ratio: 9 / 16;
-  width: min(42%, 240px);
-  overflow: hidden;
-  border: 6px solid #fff;
-  border-radius: 28px;
-  box-shadow: 0 40px 80px -40px #000;
+  width: min(41%, 235px);
 }
 
 .fanLeft {

@@ -9,6 +9,14 @@ export const DELIVERY_MINUTES = 5;
 /** Set after a visitor sends their video; holds the time it was sent. One video each. */
 export const LIMIT_COOKIE = "christmas_gift";
 
+/** For components/campaign/useDelivery.js. `id` is the API route and the storage folder. */
+export const CAMPAIGN = {
+  id: "christmas-gift",
+  cookie: LIMIT_COOKIE,
+  event: "christmas_gift_lead",
+  file: "christmas-video",
+};
+
 export const LIMITS = { name: 80, company: 40, website: 60, brief: 160 };
 
 // The four videos. `theme` recolours the night scene; `text` replaces the fixed

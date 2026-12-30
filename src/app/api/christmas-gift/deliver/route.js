@@ -1,5 +1,5 @@
-// Christmas Gift: n8n calls this a few minutes after a lead comes in, and we email the
-// visitor their video. Only accepts calls that carry N8N_SECRET.
+// n8n calls this a few minutes after a lead comes in, for both the Christmas and the New Year
+// videos, and we email the visitor theirs. Only accepts calls that carry N8N_SECRET.
 import { LIMITS } from "@/data/christmas-gift";
 import { isFromN8n } from "@/lib/automation";
 import { videoReadyEmail } from "@/lib/email-templates";
@@ -24,7 +24,7 @@ export async function POST(request) {
   const name = line(lead?.name, LIMITS.name);
   const email = line(lead?.email, 254);
   const company = line(lead?.company, LIMITS.company);
-  if (!name || !company || !isEmail(email)) return fail("Name, company or email is missing.", 400);
+  if (!name || !isEmail(email)) return fail("Name or email is missing.", 400);
 
   let video;
   try {
@@ -35,7 +35,8 @@ export async function POST(request) {
   }
 
   try {
-    await sendToVisitor({ to: { name, address: email }, ...videoReadyEmail({ name, company, video }) });
+    const occasion = video.folder === "new-year" ? "new-year" : "christmas";
+    await sendToVisitor({ to: { name, address: email }, ...videoReadyEmail({ occasion, name, company, video }) });
   } catch (error) {
     console.error("[christmas-gift] Could not email the video:", error);
     return fail("The email could not be sent.", 502);

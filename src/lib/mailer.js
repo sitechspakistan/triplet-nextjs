@@ -59,11 +59,14 @@ function from() {
   return { name: env("MAIL_FROM_NAME", "Creative Triplet"), address };
 }
 
-/** Email to the studio inbox (MAIL_TO). Replies go straight to the visitor. `files` are attached. */
-export async function sendToTeam({ subject, html, text, replyTo, files = [] }) {
-  const to = list(env("MAIL_TO"));
+/**
+ * Email to the studio inbox (MAIL_TO). Replies go straight to the visitor. `files` are
+ * attached. `testInbox` sends it there instead, without the MAIL_CC copies.
+ */
+export async function sendToTeam({ subject, html, text, replyTo, files = [], testInbox }) {
+  const to = testInbox ? [testInbox] : list(env("MAIL_TO"));
   if (!to.length) throw new Error("MAIL_TO is not set in .env.");
-  const cc = list(env("MAIL_CC"));
+  const cc = testInbox ? [] : list(env("MAIL_CC"));
   await getTransporter().sendMail({
     from: from(),
     to,

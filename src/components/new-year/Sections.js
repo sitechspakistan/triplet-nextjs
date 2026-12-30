@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import ui from "@/components/ui/ui.module.css";
 import { LOOKS } from "@/data/new-year";
 import { cx } from "@/lib/cx";
+import Phone from "./Phone";
 import SampleVideo from "./SampleVideo";
 import s from "./NewYear.module.css";
 
@@ -38,20 +39,24 @@ export function Hero({ tag, title, accent, lead, note, createPath }) {
           </div>
           <p className={s.note}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3l7.5 2.8v5.7c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V5.8zM8.5 12l2.5 2.5 4.5-5" />
+              <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
             </svg>
             {note}
           </p>
         </div>
 
         <div className={s.fan}>
-          {[left, right].map(({ id }, i) => (
-            <div key={id} className={cx(s.fanSide, i === 0 ? s.fanLeft : s.fanRight)}>
-              <Image src={`/new-year/${id}-sample.jpg`} alt="" fill sizes="(max-width: 900px) 40vw, 240px" />
+          {[left, right].map((look, i) => (
+            <div key={look.id} className={cx(s.fanSide, i === 0 ? s.fanLeft : s.fanRight)}>
+              <Phone look={look} white>
+                <Image src={`/new-year/${look.id}-sample.jpg`} alt="" fill sizes="(max-width: 900px) 40vw, 235px" />
+              </Phone>
             </div>
           ))}
           <div className={s.fanMain}>
-            <SampleVideo look={main} auto sizes="(max-width: 900px) 56vw, 320px" />
+            <Phone look={main}>
+              <SampleVideo look={main} auto sizes="(max-width: 900px) 54vw, 310px" />
+            </Phone>
           </div>
           <div className={s.stars} data-reveal-stars aria-hidden="true">
             <Star className={s.star1} />

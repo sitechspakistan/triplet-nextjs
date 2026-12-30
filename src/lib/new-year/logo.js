@@ -54,19 +54,18 @@ const hueDistance = (a, b) => {
 };
 
 /* ---------- cleaning ---------- */
-/** Makes a plain background see-through. Returns whether there was one; `remove` false only checks. */
-function clearBackground(p, w, h, remove) {
+/** Makes a plain background see-through, when there is one. */
+function clearBackground(p, w, h) {
   const edge = [];
   for (let i = 0; i < w; i += Math.max(1, w >> 6)) edge.push(i, (h - 1) * w + i);
   for (let j = 0; j < h; j += Math.max(1, h >> 6)) edge.push(j * w, j * w + w - 1);
   const solid = edge.filter((e) => p[e * 4 + 3] > 245);
-  if (solid.length <= edge.length * 0.9) return false;
+  if (solid.length <= edge.length * 0.9) return;
 
   const middle = [0, 1, 2].map((q) => solid.map((e) => p[e * 4 + q]).sort((a, b) => a - b)[solid.length >> 1]);
   const distance = (i) =>
     Math.max(Math.abs(p[i] - middle[0]), Math.abs(p[i + 1] - middle[1]), Math.abs(p[i + 2] - middle[2]));
-  if (solid.filter((e) => distance(e * 4) < 26).length <= solid.length * 0.86) return false;
-  if (!remove) return true;
+  if (solid.filter((e) => distance(e * 4) < 26).length <= solid.length * 0.86) return;
 
   let farthest = 0;
   for (let i = 0; i < p.length; i += 4) farthest = Math.max(farthest, distance(i));
@@ -79,7 +78,6 @@ function clearBackground(p, w, h, remove) {
     }
     p[i + 3] = Math.round(p[i + 3] * alpha);
   }
-  return true;
 }
 
 /** The logo's three main hues, each with its weight. */
@@ -108,11 +106,11 @@ function mainHues(p) {
 
 /**
  * Cleans and trims a logo ({ data, width, height }). Returns { data, width, height,
- * hadBackground, hues }, or null when nothing is left to see.
+ * hues }, or null when nothing is left to see.
  */
 export function cleanLogo({ data, width, height }, removeBackground) {
   const p = new Uint8ClampedArray(data);
-  const hadBackground = clearBackground(p, width, height, removeBackground);
+  if (removeBackground) clearBackground(p, width, height);
   let x0 = width,
     y0 = height,
     x1 = -1,
@@ -134,7 +132,7 @@ export function cleanLogo({ data, width, height }, removeBackground) {
     const from = ((y0 + j) * width + x0) * 4;
     out.set(p.subarray(from, from + w * 4), j * w * 4);
   }
-  return { data: out, width: w, height: h, hadBackground, hues: mainHues(out) };
+  return { data: out, width: w, height: h, hues: mainHues(out) };
 }
 
 /* ---------- coloring ---------- */

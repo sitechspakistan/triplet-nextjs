@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import useDelivery from "@/components/campaign/useDelivery";
 import Button from "@/components/ui/Button";
-import { LIMITS } from "@/data/christmas-gift";
+import { CAMPAIGN, LIMITS } from "@/data/christmas-gift";
 import { PRESENTS } from "@/data/free-christmas-present";
 import { cx } from "@/lib/cx";
 import ColorPicker from "./ColorPicker";
 import { EMAIL_PATTERN, FormStatus, Honeypot } from "./FormParts";
 import Outcome from "./Outcome";
 import PresentPreview from "./PresentPreview";
-import useDelivery from "./useDelivery";
 import useLoaded from "./useLoaded";
 import s from "./ChristmasGift.module.css";
 
@@ -44,7 +44,7 @@ function useSettled(value) {
  */
 export default function ChristmasPresent({ workshop = false, storage = false, bookHref = "/book-a-meeting", initial }) {
   const engine = useLoaded(loadEngine);
-  const delivery = useDelivery({ engine, storage, workshop, emailBitrates: EMAIL_BITRATES });
+  const delivery = useDelivery({ campaign: CAMPAIGN, engine, storage, workshop, emailBitrates: EMAIL_BITRATES });
   const [template, setTemplate] = useState(initial?.template ?? PRESENTS[0].id);
   const [values, setValues] = useState({ company: initial?.company ?? "", name: "", email: "" });
   const [errors, setErrors] = useState({});

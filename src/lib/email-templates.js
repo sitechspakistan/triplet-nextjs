@@ -233,22 +233,66 @@ ${STUDIO.email} · ${STUDIO.phone}`;
   };
 }
 
-/** Thank-you for a Christmas Gift request. The team sends the video itself by hand. */
-/** The finished Christmas video. `video` is { url, downloadUrl } from our storage. */
-export function videoReadyEmail({ name, company, video }) {
+// ── Free video campaigns ────────────────────────────────────────
+
+const OCCASIONS = {
+  christmas: { video: "Christmas video", thanks: "Santa’s on it.", wish: "Merry Christmas" },
+  "new-year": { video: "New Year video", thanks: "Your video is on its way.", wish: "Happy New Year" },
+};
+
+/** "Acme Christmas video", or just "New Year video" when we don't know the company. */
+const videoTitle = (occasion, company) => [company, OCCASIONS[occasion].video].filter(Boolean).join(" ");
+
+/**
+ * Short lead email for the team: who it is, and a link to the video they will get. `note` says
+ * what happens next. `link` is { label, href }.
+ */
+export function videoLeadEmail({ occasion, name, email, note, link }) {
+  const title = `${OCCASIONS[occasion].video} lead`;
+  const row = (label, value) => `<p style="margin:0 0 6px;"><strong>${label}:</strong> ${value}</p>`;
+  const anchor = (href, text) =>
+    `<a href="${escapeHtml(href)}" style="color:${BRAND.coral};word-break:break-all;">${escapeHtml(text)}</a>`;
+
+  const body = `<h1 style="margin:0 0 20px;font-size:26px;line-height:1.25;">${title}</h1>
+${row("Name", escapeHtml(name))}
+${row("Email", anchor(`mailto:${email}`, email))}
+${link ? row(link.label, anchor(link.href, link.href)) : ""}
+<p style="margin:20px 0 0;color:${BRAND.mute};">${escapeHtml(note)}</p>`;
+
+  const text = [
+    title,
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    ...(link ? [`${link.label}: ${link.href}`] : []),
+    "",
+    note,
+  ].join("\n");
+
+  return {
+    html: layout({ preheader: `${name}, ${email}`, body, footer: "Reply to this email to write to them." }),
+    text,
+  };
+}
+
+/** The finished video. `occasion` is a key of OCCASIONS, `video` is { url, downloadUrl } from our storage. */
+export function videoReadyEmail({ occasion, name, company, video }) {
+  const { video: kind, wish } = OCCASIONS[occasion];
+  const title = videoTitle(occasion, company);
+  const owner = company ? "The" : "Your";
   const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Your video is ready, ${firstName(name)}!</h1>
-<p style="margin:0 0 16px;">The ${escapeHtml(company)} Christmas video is finished. Click below to download it.</p>
+<p style="margin:0 0 16px;">${owner} ${escapeHtml(title)} is finished. Click below to download it.</p>
 ${button(video.downloadUrl, "Download my video", BRAND.coral)}
 <p style="margin:16px 0 0;font-size:14px;color:${BRAND.mute};">On a phone, or just want a look first? <a href="${escapeHtml(video.url)}" style="color:${BRAND.ink};">Watch it in your browser</a>.</p>
 <p style="margin:28px 0 6px;">Post it, or send it to your clients and your team. And if you’d like a video with your own story and characters, let’s talk:</p>
 ${button(`${SITE_URL}/book-a-meeting`, "Book a free call", BRAND.ink)}
-<p style="margin:28px 0 0;">Merry Christmas,<br><strong>The Creative Triplet team</strong></p>`;
+<p style="margin:28px 0 0;">${wish},<br><strong>The Creative Triplet team</strong></p>`;
 
-  const footer = `${studioFooter}<br><br>You’re receiving this because you asked for a free Christmas video on our website.`;
+  const footer = `${studioFooter}<br><br>You’re receiving this because you asked for a free ${kind} on our website.`;
 
   const text = `Your video is ready, ${(name || "").trim().split(/\s+/)[0] || "there"}!
 
-The ${company} Christmas video is finished.
+${owner} ${title} is finished.
 
 Download it: ${video.downloadUrl}
 Watch it in your browser: ${video.url}
@@ -256,50 +300,54 @@ Watch it in your browser: ${video.url}
 Want a video with your own story and characters?
 Book a free call: ${SITE_URL}/book-a-meeting
 
-Merry Christmas,
+${wish},
 The Creative Triplet team
 ${STUDIO.email} · ${STUDIO.phone}`;
 
   return {
-    subject: `Your ${company} Christmas video is ready`,
-    html: layout({ preheader: "Click to download your free Christmas video.", body, footer }),
+    subject: `Your ${title} is ready`,
+    html: layout({ preheader: `Click to download your free ${kind}.`, body, footer }),
     text,
   };
 }
 
-export function santaAutoReply({ name, company, minutes, seconds }) {
-  const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Thank you, ${firstName(name)}! Santa’s on it.</h1>
-<p style="margin:0 0 16px;">We have everything we need for the ${escapeHtml(company)} Christmas video. We’ll send it to this address <strong>within ${minutes} minutes</strong>.</p>
+/** Thank-you for a free video request, sent straight away. */
+export function videoRequestReply({ occasion, name, company, minutes, seconds }) {
+  const { video: kind, thanks, wish } = OCCASIONS[occasion];
+  const title = videoTitle(occasion, company);
+  const owner = company ? "the" : "your";
+  const body = `<h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;">Thank you, ${firstName(name)}! ${thanks}</h1>
+<p style="margin:0 0 16px;">We have everything we need for ${owner} ${escapeHtml(title)}. We’ll send it to this address <strong>within ${minutes} minutes</strong>.</p>
 <p style="margin:0 0 8px;font-weight:700;">When it lands</p>
 ${nextSteps([
   ["Watch it with the sound on", `It’s ${seconds} seconds long and made for phones.`],
   ["Share it", "Post it, or send it to your clients and your team."],
   ["Can’t see it?", "Check your spam folder, or just reply to this email."],
 ])}
-<p style="margin:0 0 6px;">Want something bigger next year? We make custom videos with your own story and characters:</p>
+<p style="margin:0 0 6px;">Want something bigger? We make custom videos with your own story and characters:</p>
 ${button(`${SITE_URL}/book-a-meeting`, "Book a free call", BRAND.coral)}
 <p style="margin:26px 0 6px;">Or take a look at what we’ve made for others:</p>
 ${button(`${SITE_URL}/work`, "Browse our work", BRAND.ink)}
-<p style="margin:28px 0 0;">Merry Christmas,<br><strong>The Creative Triplet team</strong></p>`;
+<p style="margin:28px 0 0;">${wish},<br><strong>The Creative Triplet team</strong></p>`;
 
-  const footer = `${studioFooter}<br><br>You’re receiving this because you asked for a free Christmas video on our website.`;
+  const footer = `${studioFooter}<br><br>You’re receiving this because you asked for a free ${kind} on our website.`;
 
-  const text = `Thank you, ${(name || "").trim().split(/\s+/)[0] || "there"}! Santa's on it.
+  const text = `Thank you, ${(name || "").trim().split(/\s+/)[0] || "there"}! ${thanks}
 
-We have everything we need for the ${company} Christmas video. We'll send it to this address within ${minutes} minutes.
+We have everything we need for ${owner} ${title}. We'll send it to this address within ${minutes} minutes.
 
 Can't see it by then? Check your spam folder, or just reply to this email.
 
-Want something bigger next year? We make custom videos with your own story and characters.
+Want something bigger? We make custom videos with your own story and characters.
 Book a free call: ${SITE_URL}/book-a-meeting
 Browse our work: ${SITE_URL}/work
 
-Merry Christmas,
+${wish},
 The Creative Triplet team
 ${STUDIO.email} · ${STUDIO.phone}`;
 
   return {
-    subject: `Thank you! Your Christmas video arrives within ${minutes} minutes`,
+    subject: `Thank you! Your ${kind} arrives within ${minutes} minutes`,
     html: layout({ preheader: `We’ll send your video to this address within ${minutes} minutes.`, body, footer }),
     text,
   };

@@ -8,7 +8,7 @@ import { cookies } from "next/headers";
 import { DELIVERY_MINUTES, LIMITS, LIMIT_COOKIE, TEMPLATES } from "@/data/christmas-gift";
 import { PRESENTS } from "@/data/free-christmas-present";
 import { automationReady, sendToN8n } from "@/lib/automation";
-import { santaAutoReply, teamEmail } from "@/lib/email-templates";
+import { teamEmail, videoRequestReply } from "@/lib/email-templates";
 import { SITE_URL, clean, clientIp, isEmail, sendToTeam, sendToVisitor } from "@/lib/mailer";
 import { findVideo, storageReady } from "@/lib/video-storage";
 
@@ -153,7 +153,13 @@ export async function POST(req) {
   // The lead is safe once the team has it, so nothing below shows the visitor an error.
   const thankYou = sendToVisitor({
     to: { name, address: email },
-    ...santaAutoReply({ name, company, minutes: DELIVERY_MINUTES, seconds: present ? 20 : 12 }),
+    ...videoRequestReply({
+      occasion: "christmas",
+      name,
+      company,
+      minutes: DELIVERY_MINUTES,
+      seconds: present ? 20 : 12,
+    }),
   }).catch((error) => console.error("[christmas-gift] Thank-you email failed:", error));
 
   const handOver = async () => {

@@ -1,4 +1,4 @@
-// Server-only: the link with n8n, which keeps the Google Sheet of Christmas Gift leads
+// Server-only: the link with n8n, which keeps the Google Sheet of Christmas and New Year video leads
 // and asks us to email each video a few minutes later (the "Christmas Gift leads" workflow).
 import { createHash, timingSafeEqual } from "node:crypto";
 

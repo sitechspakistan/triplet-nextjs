@@ -122,15 +122,29 @@ export async function makePicture({ look, art, options }) {
   );
 }
 
-/** The whole video with the logo, as an MP4. Null when this browser can't make one. */
-export async function makeVideo({ look, art, options, onProgress }) {
+/** The logo as a small PNG, to send with the form. */
+export async function logoPng({ data, width, height }, max = 900, limit = 5e5) {
+  const scale = Math.min(1, max / Math.max(width, height));
+  const [full, fullContext] = newCanvas(width, height);
+  fullContext.putImageData(new ImageData(data, width, height), 0, 0);
+  const [canvas, context] = newCanvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+  context.drawImage(full, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob?.size > limit && max > 200 ? logoPng({ data, width, height }, max / 2, limit) : blob;
+}
+
+/**
+ * The whole video with the logo, as { blob, silent }. Null when this browser can't make one.
+ * `width` is 1080, or 720 for a copy small enough to attach to an email.
+ */
+export async function makeVideo({ look, art, options, width = WIDTH, bitrate = BITRATE, onProgress }) {
   const answer = await fetch(videoFile(look));
   if (!answer.ok) throw new Error(`The video could not be loaded (${answer.status}).`);
   const source = readMp4(await answer.arrayBuffer());
   if (!(await canRead(source.video))) return null;
 
   // Phones that can't make 60 frames a second get 30.
-  for (const fps of [60, 30]) {
+  for (const fps of width < WIDTH ? [30] : [60, 30]) {
     const frames = openFrames(source.video);
     let frame = null;
     try {
@@ -142,6 +156,7 @@ export async function makeVideo({ look, art, options, onProgress }) {
           frame?.close();
           frame = next;
         }
+        context.setTransform(width / WIDTH, 0, 0, width / WIDTH, 0, 0);
         if (frame) context.drawImage(frame, 0, 0, WIDTH, HEIGHT);
         drawLogo(context, art, options, t);
       };
@@ -149,12 +164,12 @@ export async function makeVideo({ look, art, options, onProgress }) {
         paint,
         duration: DURATION,
         track: source.audio,
-        width: WIDTH,
-        bitrate: BITRATE,
+        width,
+        bitrate,
         fps,
         onProgress,
       });
-      if (result) return result.blob;
+      if (result) return result;
     } finally {
       frame?.close();
       frames.close();

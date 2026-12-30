@@ -2,7 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { uploadPresigned } from "@vercel/blob/client";
-import { DELIVERY_MINUTES, LIMIT_COOKIE } from "@/data/christmas-gift";
+import { DELIVERY_MINUTES } from "@/data/christmas-gift";
 
 // With video storage connected, the video is made in full quality and uploaded there.
 // Without it, the video travels through our host, which takes about 4.5 MB per request, so
@@ -23,8 +23,8 @@ const useNow = () =>
   );
 
 /** When this browser sent its video (whole seconds), or null if it hasn't. */
-function sentBefore() {
-  const cookie = document.cookie.split("; ").find((c) => c.startsWith(`${LIMIT_COOKIE}=`));
+function sentBefore(cookieName) {
+  const cookie = document.cookie.split("; ").find((c) => c.startsWith(`${cookieName}=`));
   return cookie ? Math.floor(Number(cookie.split("=")[1]) / 1000) || 0 : null;
 }
 
@@ -41,21 +41,28 @@ async function videoForEmail(engine, details, bitrates, onProgress) {
   return null;
 }
 
+/** Name for a video file: the company, when we know it, and what it is. */
+const fileName = ({ company = "" }, { file }) =>
+  [
+    company
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+    file,
+  ]
+    .filter(Boolean)
+    .join("-") + ".mp4";
+
 /** Makes the full-quality video and uploads it to our storage. Null when any part fails. */
-async function videoInStorage(engine, details, onProgress, onUpload) {
+async function videoInStorage(campaign, engine, details, onProgress, onUpload) {
   try {
     const video = await engine.makeVideo(details, { bitrate: STORAGE_BITRATE, onProgress });
     if (!video) return null;
     onUpload();
-    const slug =
-      details.company
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "video";
-    const { url } = await uploadPresigned(`christmas-gift/${slug}.mp4`, video.blob, {
+    const { url } = await uploadPresigned(`${campaign.id}/${fileName(details, campaign)}`, video.blob, {
       access: "public",
       contentType: "video/mp4",
-      handleUploadUrl: "/api/christmas-gift/upload",
+      handleUploadUrl: `/api/${campaign.id}/upload`,
       onUploadProgress: ({ percentage }) => onProgress(percentage / 100),
     });
     return { url, silent: video.silent };
@@ -67,11 +74,11 @@ async function videoInStorage(engine, details, onProgress, onUpload) {
 
 /**
  * Makes the video, sends it to us and keeps the one-per-visitor limit, for every free
- * Christmas video page. `storage` says whether Vercel Blob is connected. `emailBitrates`
- * are tried in turn for the copy that is attached to the email. `workshop` turns the
- * limit off.
+ * video campaign (`campaign`, from its data file). `storage` says whether Vercel Blob is
+ * connected. `emailBitrates` are tried in turn for a small copy to attach to the email when the
+ * upload isn't possible; leave them out to never attach one. `workshop` turns the limit off.
  */
-export default function useDelivery({ engine, storage, workshop, emailBitrates }) {
+export default function useDelivery({ campaign, engine, storage, workshop, emailBitrates = [] }) {
   const now = useNow();
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState("idle"); // idle | making | uploading | sending | sent | failed | limit
@@ -88,8 +95,8 @@ export default function useDelivery({ engine, storage, workshop, emailBitrates }
     const key = JSON.stringify(details);
     if (made.current?.key !== key) {
       begin("making");
-      let video = storage && (await videoInStorage(engine, details, setProgress, () => begin("uploading")));
-      if (!video) {
+      let video = storage && (await videoInStorage(campaign, engine, details, setProgress, () => begin("uploading")));
+      if (!video && emailBitrates.length) {
         begin("making");
         video = await videoForEmail(engine, details, emailBitrates, setProgress);
       }
@@ -110,9 +117,9 @@ export default function useDelivery({ engine, storage, workshop, emailBitrates }
         body.append("silent", video.silent ? "yes" : "no");
       }
 
-      const res = await fetch("/api/christmas-gift", { method: "POST", body });
+      const res = await fetch(`/api/${campaign.id}`, { method: "POST", body });
       if (res.ok) {
-        window.dataLayer?.push({ event: "christmas_gift_lead", template: details.template });
+        window.dataLayer?.push({ event: campaign.event, template: details.template });
         setSentAt(Math.floor(Date.now() / 1000));
         setStatus("sent");
       } else {
@@ -132,12 +139,7 @@ export default function useDelivery({ engine, storage, workshop, emailBitrates }
       const url = URL.createObjectURL(video.blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${
-        details.company
-          .trim()
-          .toLowerCase()
-          .replace(/[^\p{L}\p{N}]+/gu, "-") || "my"
-      }-christmas-video.mp4`;
+      link.download = fileName(details, campaign);
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
       return video.silent ? "This browser couldn't add the music. Use Chrome on a computer." : "";
@@ -151,7 +153,7 @@ export default function useDelivery({ engine, storage, workshop, emailBitrates }
 
   // After sending: the countdown first, then the limit message on later visits.
   const busy = ["making", "uploading", "sending"].includes(status);
-  const previous = !workshop && now ? sentBefore() : null;
+  const previous = !workshop && now ? sentBefore(campaign.cookie) : null;
   const since = sentAt ?? previous;
   const left = since === null ? 0 : Math.max(0, since + DELIVERY_MINUTES * 60 - now);
   const waiting = sentAt !== null || (previous !== null && left > 0);

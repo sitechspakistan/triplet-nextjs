@@ -1,5 +1,6 @@
 import VideoMaker from "@/components/new-year/VideoMaker";
 import page, { LOOKS } from "@/data/new-year";
+import { storageReady } from "@/lib/video-storage";
 import { NO_INDEX, pageMetadata } from "@/lib/seo";
 
 const { create } = page;
@@ -13,5 +14,12 @@ export const metadata = {
 export default async function CreateNewYearPage({ searchParams }) {
   // /new-year links here with ?look=… for each look.
   const { look } = await searchParams;
-  return <VideoMaker title={create.title} lead={create.lead} initialLook={LOOKS.find(({ id }) => id === look)?.id} />;
+  return (
+    <VideoMaker
+      title={create.title}
+      lead={create.lead}
+      storage={storageReady()}
+      initialLook={LOOKS.find(({ id }) => id === look)?.id}
+    />
+  );
 }
