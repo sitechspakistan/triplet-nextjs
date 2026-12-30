@@ -1,16 +1,23 @@
 "use client";
 
-import { Cormorant, Gloock } from "next/font/google";
+import localFont from "next/font/local";
 import useLoaded from "./useLoaded";
 
 // Fonts used inside the video. The canvas needs their real family names.
-const headline = Gloock({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", preload: false });
-const secondary = Cormorant({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
+const headline = localFont({
+  src: [{ path: "../../fonts/gloock-400.woff2", weight: "400" }],
   display: "swap",
   preload: false,
+  adjustFontFallback: "Times New Roman",
+});
+const secondary = localFont({
+  src: [
+    { path: "../../fonts/cormorant.woff2", weight: "500 600", style: "normal" },
+    { path: "../../fonts/cormorant-italic.woff2", weight: "500 600", style: "italic" },
+  ],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
 });
 
 const family = ({ style }) => style.fontFamily.split(",")[0].replace(/["']/g, "").trim();

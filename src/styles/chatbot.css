@@ -12,7 +12,7 @@
   bottom: 40px;
   right: 88px;
   z-index: 1111;
-  font-family: var(--font-sans, "Be Vietnam Pro"), sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }
 
 .wb-gift img {
@@ -39,7 +39,7 @@
   font-size: 24px;
   margin-bottom: 10px;
   color: #222;
-  font-family: var(--font-sans, "Be Vietnam Pro"), sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }
 
 .wb-chat-teaser p {
@@ -105,7 +105,7 @@
   margin: 0;
   font-size: 28px;
   line-height: unset;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-display), sans-serif;
   letter-spacing: -1px;
 }
 
@@ -168,7 +168,7 @@
   overflow-y: auto;
   padding: 20px;
   background: #fafafa;
-  font-family: var(--font-sans, "Be Vietnam Pro"), sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }
 
 .wb-bot {

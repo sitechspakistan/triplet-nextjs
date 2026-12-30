@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Grand_Hotel, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import useDelivery from "@/components/campaign/useDelivery";
 import { BLENDS, CAMPAIGN, LOOKS } from "@/data/new-year";
 import { cx } from "@/lib/cx";
@@ -13,8 +13,16 @@ import SendForm, { Outcome } from "./SendForm";
 import s from "./Create.module.css";
 
 // The lettering and text font of the video's own design, used only on this page.
-const lettering = Grand_Hotel({ subsets: ["latin"], weight: "400", variable: "--font-lettering", display: "swap" });
-const text = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-outfit", display: "swap" });
+const lettering = localFont({
+  src: [{ path: "../../fonts/grand-hotel-400.woff2", weight: "400" }],
+  variable: "--font-lettering",
+  display: "swap",
+});
+const text = localFont({
+  src: [{ path: "../../fonts/outfit.woff2", weight: "400 600" }],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 const LOGO_TYPES = ["image/png", "image/svg+xml", "image/jpeg", "image/webp"];
 const HINT = "Making the video takes a moment. Keep this tab open until it's in your downloads.";

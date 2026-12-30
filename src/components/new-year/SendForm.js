@@ -75,9 +75,7 @@ export default function SendForm({ delivery, onSend }) {
       </div>
       {busy && <progress max="1" value={status === "sending" ? undefined : progress} aria-label="Video progress" />}
       <p className={s.status} role="status">
-        {busy
-          ? BUSY_TEXT[status]
-          : `We'll email your video within ${DELIVERY_MINUTES} minutes, and may get in touch about it. One free video per visitor.`}
+        {busy ? BUSY_TEXT[status] : `You will get the video within ${DELIVERY_MINUTES} minutes.`}
       </p>
       {status === "failed" && (
         <p className={s.error} role="alert">
