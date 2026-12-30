@@ -1,0 +1,346 @@
+/* The free New Year video landing page, /new-year. The tool has its own design in
+   Create.module.css. */
+
+/* Night sky with two layers of slowly twinkling stars, as in the video. */
+.hero {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(36px, 4vw, 72px)) 0 clamp(64px, 7vw, 120px);
+  overflow: hidden;
+  background:
+    radial-gradient(45% 50% at 78% 45%, #4a43a866, transparent 70%),
+    radial-gradient(35% 45% at 0% 100%, #00b5bc1f, transparent 70%),
+    linear-gradient(#12103a, #1c1a55 55%, #12103a 92%, var(--ink));
+  isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 60px 80px, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 330px 210px, #ffffffb3 1.8px, transparent 2.4px),
+    radial-gradient(circle at 190px 400px, #fff 1.2px, transparent 1.8px);
+  background-size: 460px 460px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero::after {
+  background-position: 210px 130px;
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    animation: twinkle 7s ease-in-out -3s infinite alternate;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.12;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(40px, 5vw, 96px);
+  align-items: center;
+}
+
+.heroGrid h1 {
+  margin-top: 22px;
+  font-size: var(--fs-h1);
+}
+
+.heroGrid .heroLead {
+  margin: 24px 0 32px;
+  color: #dcd8f2;
+}
+
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 28px;
+  color: #dcd8f2;
+  font-size: 15px;
+}
+
+.note svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A phone in front of two pictures of the other looks */
+.fan {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 12px 0;
+}
+
+.fanMain {
+  position: relative;
+  width: min(56%, 320px);
+  overflow: hidden;
+  border: 8px solid var(--ink);
+  border-radius: 40px;
+  box-shadow:
+    0 0 0 1px #ffffff33,
+    0 60px 110px -40px #000;
+}
+
+.fanSide {
+  position: absolute;
+  aspect-ratio: 9 / 16;
+  width: min(42%, 240px);
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 28px;
+  box-shadow: 0 40px 80px -40px #000;
+}
+
+.fanLeft {
+  left: 0;
+  rotate: -10deg;
+}
+
+.fanRight {
+  right: 0;
+  rotate: 10deg;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars svg {
+  position: absolute;
+}
+
+.star1 {
+  top: 2%;
+  left: 12%;
+  width: 44px;
+  fill: var(--orange);
+}
+
+.star2 {
+  top: 14%;
+  right: 6%;
+  width: 26px;
+  fill: #fff;
+}
+
+.star3 {
+  right: 14%;
+  bottom: 4%;
+  width: 38px;
+  fill: var(--teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fanMain {
+    animation: float 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 8px;
+  }
+}
+
+/* A small clip of the video (SampleVideo.js) */
+.sample {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #1c1a55;
+}
+
+.sample video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.sample .shown {
+  opacity: 1;
+}
+
+.sampleBar {
+  position: absolute;
+  inset: auto 12px 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sampleBar button,
+.sampleHit span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0b0b0bb8;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.sampleBar button:hover,
+.sampleHit:hover span {
+  background: var(--coral);
+}
+
+.sample svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+.sample .lineIcon {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sampleHit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.sampleHit span {
+  width: 60px;
+  height: 60px;
+  background: var(--coral);
+  transition:
+    scale 0.2s,
+    opacity 0.3s;
+}
+
+.sampleHit:hover span {
+  scale: 1.08;
+}
+
+.sampleHit svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* While playing, the button only shows up when it can be used. */
+.isPlaying span {
+  opacity: 0;
+}
+
+.isPlaying:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+
+.sampleBar button:focus-visible,
+.sampleHit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+
+.sampleHit:focus-visible {
+  border-radius: 24px;
+}
+
+/* The four looks */
+.looksBand {
+  background: var(--ink);
+}
+
+.looksHead {
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.looks li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.looks .sample {
+  width: 100%;
+  border-radius: 24px;
+}
+
+.looks h3 {
+  margin-top: 20px;
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1.2;
+}
+
+.looks p {
+  margin: 8px 0 18px;
+  color: var(--mute);
+}
+
+/* Keeps the buttons on one line when a text is longer. */
+.looks li > :last-child {
+  margin-top: auto;
+}
+
+.booking {
+  background: #000;
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fan {
+    width: min(100%, 460px);
+    margin-inline: auto;
+  }
+
+  .looks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+}

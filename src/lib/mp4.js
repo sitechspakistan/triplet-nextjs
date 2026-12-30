@@ -1,6 +1,5 @@
 // Turns drawn frames and a music track into an MP4 (H.264 + AAC), in the visitor's browser.
-// Shared by both Christmas video engines.
-const FPS = 30;
+// Shared by the New Year and Christmas video engines.
 const AUDIO_BITRATE = 128000;
 
 /** The track as an AudioBuffer, or null when it can't be loaded. */
@@ -20,11 +19,11 @@ export async function loadMusic(url) {
   return tracks.get(url);
 }
 
-async function videoConfig(width, height, bitrate) {
+async function videoConfig(width, height, bitrate, fps) {
   if (!window.VideoEncoder) return null;
   const codecs = width > 720 ? ["avc1.640032", "avc1.640028"] : ["avc1.64001f", "avc1.4d401f", "avc1.42001f"];
   for (const codec of codecs) {
-    const config = { codec, width, height, bitrate, framerate: FPS, avc: { format: "avc" } };
+    const config = { codec, width, height, bitrate, framerate: fps, avc: { format: "avc" } };
     try {
       if ((await VideoEncoder.isConfigSupported(config)).supported) return config;
     } catch {
@@ -38,12 +37,14 @@ async function videoConfig(width, height, bitrate) {
  * Makes the MP4. Resolves to { blob, silent }, or to null when this browser has no
  * H.264 encoder. `paint(context, seconds)` draws one frame, `duration` is in seconds and
  * `music` comes from loadMusic. `width` is 720 or 1080; the height follows (9:16).
+ * `track` ({ samples, description }) is sound that is already AAC, 48 kHz stereo. It is
+ * copied as it is, so it also works in browsers that can't encode sound. `fps` is 30 or 60.
  */
-export async function encodeVideo({ paint, duration, music, width, bitrate, onProgress = () => {} }) {
+export async function encodeVideo({ paint, duration, music, track, width, bitrate, fps = 30, onProgress = () => {} }) {
   const height = (width * 16) / 9,
-    config = await videoConfig(width, height, bitrate);
+    config = await videoConfig(width, height, bitrate, fps);
   if (!config) return null;
-  const frames = Math.round(duration * FPS);
+  const frames = Math.round(duration * fps);
   const V = [],
     A = [];
   let avcC, asc, err;
@@ -68,9 +69,9 @@ export async function encodeVideo({ paint, duration, music, width, bitrate, onPr
   canvas.height = height;
   const context = canvas.getContext("2d");
   for (let i = 0; i < frames; i++) {
-    await paint(context, i / FPS);
-    const frame = new VideoFrame(canvas, { timestamp: Math.round((i * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
-    encoder.encode(frame, { keyFrame: i % 60 === 0 });
+    await paint(context, i / fps);
+    const frame = new VideoFrame(canvas, { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
+    encoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
     frame.close();
     if (err) throw err;
     while (encoder.encodeQueueSize > 6 && !err) await new Promise((r) => setTimeout(r, 4));
@@ -84,9 +85,14 @@ export async function encodeVideo({ paint, duration, music, width, bitrate, onPr
   encoder.close();
 
   const audio = { codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, bitrate: AUDIO_BITRATE };
-  let silent = !music || !window.AudioEncoder;
-  if (!silent) silent = !(await AudioEncoder.isConfigSupported(audio).catch(() => ({ supported: false }))).supported;
-  if (!silent) {
+  if (track) {
+    for (const d of track.samples) A.push({ d, key: true });
+    asc = track.description;
+  }
+  let silent = !track && (!music || !window.AudioEncoder);
+  if (!track && !silent)
+    silent = !(await AudioEncoder.isConfigSupported(audio).catch(() => ({ supported: false }))).supported;
+  if (!track && !silent) {
     const ae = new AudioEncoder({
       output: (c, m) => {
         if (m?.decoderConfig?.description) asc = new Uint8Array(m.decoderConfig.description);
@@ -127,11 +133,11 @@ export async function encodeVideo({ paint, duration, music, width, bitrate, onPr
     }
   }
   onProgress(1);
-  return { blob: mux(V, A, avcC, asc, width, height, duration), silent };
+  return { blob: mux(V, A, avcC, asc, width, height, duration, fps), silent };
 }
 
 // Packs the encoded video and audio into one MP4 file.
-function mux(V, A, avcC, asc, W, H, duration) {
+function mux(V, A, avcC, asc, W, H, duration, fps) {
   const cat = (a) => {
     let n = 0;
     for (const x of a) n += x.length;
@@ -237,17 +243,18 @@ function mux(V, A, avcC, asc, W, H, duration) {
     u16(24, 0xffff),
     box("avcC", avcC)
   );
+  const step = 15360 / fps; // length of one frame, in 1/15360 s
   const traks = [
     trak(
       1,
       true,
       15360,
-      V.length * 512,
+      V.length * step,
       stbl(
         avc1,
         V,
         vo,
-        512,
+        step,
         V.flatMap((x, i) => (x.key ? [i + 1] : []))
       )
     ),

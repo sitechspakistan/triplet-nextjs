@@ -4,7 +4,7 @@
 //
 // Browser only: load it with import() from an effect or an event handler.
 import { TEMPLATES } from "@/data/christmas-gift";
-import { encodeVideo, loadMusic } from "./mp4";
+import { encodeVideo, loadMusic } from "@/lib/mp4";
 
 const W = 1080,
   H = 1920,

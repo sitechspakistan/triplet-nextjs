@@ -20,6 +20,13 @@ const nextConfig = {
       { source: "/homepage", destination: "/", permanent: true },
       // The booking page moved from the misspelled /book-a-metting.
       { source: "/book-a-metting", destination: "/book-a-meeting", permanent: true },
+      // The Christmas campaign is archived (see src/app/(redesign)/_archive). Temporary, because
+      // the pages may return next year. Our private /christmas-gift/workshop stays.
+      {
+        source: "/:slug(christmas-gift|christmas-present|free-christmas-present)",
+        destination: "/new-year",
+        permanent: false,
+      },
     ];
   },
   // The form emails embed the logo, so ship the file with those server functions.

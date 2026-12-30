@@ -2,7 +2,7 @@
 // the original design. mp4.js turns its frames into the video.
 import { PRESENTS } from "@/data/free-christmas-present";
 import FONT from "./caprasimo";
-import { encodeVideo, loadMusic } from "./mp4";
+import { encodeVideo, loadMusic } from "@/lib/mp4";
 
 /** Length in seconds, and the moment that shows the greeting with the company name. */
 export const DURATION = 20.4;
